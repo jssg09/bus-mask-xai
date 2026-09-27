@@ -1,0 +1,28 @@
+# Datos (no versionar imágenes/pesos pesados)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Modelos y checkpoints
+*.pt
+*.pth
+*.h5
+*.ckpt
+
+# Entorno / SO
+.DS_Store
+.env
+
+# Notas personales / guías internas
+PROJECT_SETUP.md
