@@ -1,0 +1,43 @@
+{
+  "_comment": "Registro de procedencia de los archivos originales tal como se descargaron. No es el manifiesto por imagen (eso es un entregable aparte, todavía no construido). Generado manualmente el 2026-10-09 a partir de hashes calculados sobre data/raw/, que no se versiona en git.",
+  "datasets": [
+    {
+      "name": "bus_bra",
+      "role": "development (train/val/test interno)",
+      "citation": "Gomez-Flores, W., Gregorio-Calas, M. J., & Coelho de Albuquerque Pereira, W. BUS-BRA: A Breast Ultrasound Dataset for Assessing Computer-aided Diagnosis Systems. Medical Physics.",
+      "citation_status_per_license_file": "LICENSE.txt local dice 'Medical Physics, 2023. (In revision)'; la memoria interna y el borrador del TFM citan 2024. Verificar version final publicada antes de citar en el TFM.",
+      "source": "Descarga facilitada por el usuario (origen exacto de descarga -Zenodo u otro- pendiente de confirmar; el borrador del TFM menciona Zenodo registro 8231412, no verificado por el agente por fallo de red)",
+      "local_path": "data/raw/bus_bra/ (no versionado en git, ver .gitignore)",
+      "license": "Ver bus_bra/LICENSE.txt (licencia tipo MIT-like sobre el dataset, exige citar el articulo)",
+      "retrieved_by_user_on": "antes de 2026-10-09",
+      "files": [
+        {"path": "bus_bra/BUSBRA.zip", "sha256": "BA3E6ED19CC37C682D8D39E25435BBF8A555A12CB7E641B5F2117685C95580FF", "size_bytes": 133917740},
+        {"path": "bus_bra/bus_data.csv", "sha256": "F218D0F10B0AEEB14FF4B2CFED8631B2F4A7CF608E564548B35BDDD55F3AAFB3", "size_bytes": 180163},
+        {"path": "bus_bra/5-fold-cv.csv", "sha256": "8BED2D2EFDF6EA370AB82A3CBDA4C213F498274A68B434828CEEB636CE43A68D", "size_bytes": 63756},
+        {"path": "bus_bra/10-fold-cv.csv", "sha256": "E4B788A1073B51179E2D1E501A1E87EBBFF8C743248787B8F1641AEA51E9E242", "size_bytes": 82728},
+        {"path": "bus_bra/LICENSE.txt", "sha256": "E9E3EA607A53575D9D17C07CDB35972D9506A19DCAFDE49383FB0F875F01B92D", "size_bytes": 1338}
+      ],
+      "extracted_folder_file_counts": {
+        "bus_bra/Images": 1875,
+        "bus_bra/Masks": 1875
+      }
+    },
+    {
+      "name": "breast_external",
+      "role": "evaluacion externa, CONGELADA. No usar para decisiones de desarrollo.",
+      "citation": "Pawlowska, A., Cwierz-Pienkowska, A., Domalik, A., Jagus, D., Kasprzak, P., Matkowski, R., Fura, L., Nowicki, A., & Zolek, N. (2024). A Curated Benchmark Dataset for Ultrasound Based Breast Lesion Analysis (Breast-Lesions-USG). Sci Data 11, 148. https://doi.org/10.1038/s41597-024-02984-z",
+      "source": "The Cancer Imaging Archive (TCIA), coleccion Breast-Lesions-USG, DOI 10.7937/9WKK-Q141, version 1 (actualizada 2024/01/08)",
+      "local_path": "data/raw/breast_external/ (no versionado en git, ver .gitignore)",
+      "license": "CC BY 4.0 (segun pagina de TCIA)",
+      "retrieved_by_user_on": "2026-10-09",
+      "note": "Descargado inicialmente por error bajo el nombre 'BUS-BRA'; identidad real confirmada el 2026-10-09 contra la pagina de TCIA (cita de datos, enlace a github.com/best-ippt-pan-pl/BrEaST, 256 pacientes/256 scans, nomenclatura caseNNN).",
+      "files": [
+        {"path": "breast_external/BrEaST-Lesions-USG-clinical-data-Dec-15-2023.xlsx", "sha256": "AB1E45DA78AA9AF44DC3AC63DEC328F25274F711EC5D592E902C5F5C5566F50B", "size_bytes": 39887},
+        {"path": "breast_external/BrEaST-Lesions_USG-images_and_masks-Dec-15-2023.zip", "sha256": "C32E49CDFA54042E065582D0CB35978B5FC5E5B5E461B33BF773FB50CFDAD355", "size_bytes": 69862076}
+      ],
+      "extracted_folder_file_counts": {
+        "breast_external/BrEaST-Lesions_USG-images_and_masks-Dec-15-2023/BrEaST-Lesions_USG-images_and_masks": 522
+      }
+    }
+  ]
+}

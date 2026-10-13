@@ -46,4 +46,9 @@ reports/        # resultados, figuras, documentos
 
 ## Estado
 
-En desarrollo inicial.
+En desarrollo inicial. Auditoría reproducible de BUS-BRA completada en una
+primera pasada (manifiesto, incidencias, inventario de archivos, corrección
+documentada de 4 casos con dimensión declarada incorrecta): ver
+[reports/data_audit/README.md](reports/data_audit/README.md) para el detalle,
+los artefactos generados y las limitaciones/pendientes conocidos.
+

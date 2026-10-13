@@ -1,0 +1,5 @@
+incident_type,affected_ids,description,status
+dimension_mismatch,bus_0856-l,"CSV declara 387x405, imagen real 387x353",pendiente de revision
+dimension_mismatch,bus_0857-r,"CSV declara 384x409, imagen real 384x393",pendiente de revision
+dimension_mismatch,bus_0912-l,"CSV declara 360x354, imagen real 360x352",pendiente de revision
+dimension_mismatch,bus_0990-l,"CSV declara 540x354, imagen real 540x352",pendiente de revision

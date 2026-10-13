@@ -10,3 +10,4 @@ seaborn
 jupyter
 grad-cam
 albumentations
+pytest
