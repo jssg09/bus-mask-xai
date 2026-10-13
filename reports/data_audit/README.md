@@ -50,6 +50,54 @@ manifiesto), así que no se tocó.
 corregido es un artefacto nuevo y separado, pensado para sustituir al
 original en el pipeline una vez el equipo lo valide.
 
+## HALLAZGO IMPORTANTE, SIN RESOLVER: marcas y texto grabados en las imágenes de BUS-BRA
+
+Al hacer el muestreo visual que faltaba del checklist original de auditoría
+(ver `src/data/visual_spotcheck.py`, semilla fija `20261013`, 48 imágenes
+estratificadas benigno/maligno), la gran mayoría muestran **texto e
+indicadores grabados directamente en el píxel**, no en una capa separable:
+
+- Texto en portugués identificando mama/cuadrante (`MAMA DIR`, `MAMA
+  ESQUERDA`, `QSE`, `QIE`, `UQQINF`...), a veces con la **edad de la
+  paciente** (`37 ANOS`, `51 ANOS`, `34 ANOS`).
+- **Cruces de calibre (`+`) que marcan la posición exacta de la lesión**,
+  frecuentemente acompañadas de la medida en mm (p. ej. `0 8.7MM 9.2MM`).
+- Un logotipo del fabricante (`GE`) en una esquina en buena parte de las
+  imágenes.
+
+Evidencia: [visual_spotcheck/bus_bra_contact_sheet_seed20261013.png](visual_spotcheck/bus_bra_contact_sheet_seed20261013.png).
+De 48 imágenes muestreadas, se estima a ojo que unas 38-40 presentan algún
+tipo de marca visible; es una estimación de una muestra, no un recuento
+exhaustivo de las 1.875.
+
+**Por qué importa especialmente para este TFM:** las cruces de calibre
+marcan la lesión con precisión. Un mapa de atribución (Grad-CAM) o una
+cabeza de segmentación podrían aprender a localizar la cruz en vez del
+patrón de tejido real, lo que invalidaría tanto el eje Q1 (supervisión
+espacial) como el Q2 (estabilidad de explicaciones) sin que las métricas lo
+delaten. El logotipo del fabricante, además, correlaciona con `Device`, y
+podría actuar como atajo de aprendizaje no clínico frente a BrEaST en la
+validación externa.
+
+Revisé el artículo de BrEaST (Pawłowska et al., 2024, texto completo en
+PMC10830496) y confirma que ellos sí recortaron explícitamente el texto de
+configuración del dispositivo y las marcas antes de publicar el dataset
+("All images have been cropped to remove text annotations with device
+settings on the image sides... the final dataset includes only B-mode
+breast images... without measurement markers, pictograms, artifacts, and
+text annotations"). No he podido acceder al texto completo del artículo de
+BUS-BRA (Gómez-Flores et al., 2024, Medical Physics, de pago; sólo el
+resumen es público) para comprobar si ellos hicieron algo equivalente — la
+evidencia visual de esta muestra sugiere que no, o no de forma completa.
+
+**No he tocado ninguna imagen.** Recortar, inpintar o enmascarar estas
+marcas es exactamente el tipo de transformación que, según el protocolo,
+requiere tu aprobación previa y debe estudiarse antes de aplicarse (afecta
+potencialmente ratio de aspecto, alineación con las máscaras existentes y
+comparabilidad con BrEaST). Esto queda registrado también en la memoria
+interna (ver `TFM_Memoria_Interna_Maestra_v7_2026-10-13.docx`) como hallazgo
+pendiente de decisión, no como incidencia resuelta.
+
 ## Limitación conocida: duplicados visuales (`near_duplicates`)
 
 El hash perceptual (average hash 8×8) usado para detectar posibles
@@ -70,12 +118,25 @@ hash de mayor resolución) — pendiente, no resuelto.
 
 ## Qué queda pendiente de la auditoría original
 
-- Confirmar contra la publicación de BUS-BRA que `Case` equivale a paciente
-  (se usa como tal provisionalmente).
+- **Decidir qué hacer con las marcas/texto grabados** (ver sección de
+  arriba): es la decisión pendiente más importante, afecta directamente al
+  diseño metodológico de Q1/Q2.
+- Confirmar contra la publicación de BUS-BRA que `Case` equivale a paciente.
+  Revisé el resumen público del artículo (Gómez-Flores et al., 2024, Med
+  Phys 51(4):3110-3123, PMID 37937827): confirma 1.875 imágenes, 1.064
+  pacientes, 722 benignos, 342 malignos, 4 ecógrafos — coincide con nuestros
+  recuentos — pero el resumen no define explícitamente la columna `Case`; el
+  texto completo (método/data records) está detrás de un muro de pago de
+  Wiley y no pude acceder. Como referencia indirecta, el dataset hermano
+  BrEaST sí usa `CaseID` = paciente 1:1, lo que hace plausible la misma
+  convención aquí, pero no es prueba.
 - Confirmar la semántica de las columnas `valid_i` de los ficheros de
-  validación cruzada (se registran en el manifiesto sin usarse).
-- No se ha hecho una revisión sistemática de calcos/texto/marcas ajenas al
-  tejido en las imágenes (requeriría inspección manual por muestreo, no
-  automatizable de forma fiable con las herramientas actuales).
+  validación cruzada (se registran en el manifiesto sin usarse). Tampoco
+  está en el resumen público de BUS-BRA; requiere el texto completo.
 - `breast_external` (BrEaST) solo tiene procedencia e inventario de archivos;
-  sigue congelado, sin auditoría de contenido, tal como se acordó.
+  sigue congelado, sin auditoría de contenido, tal como se acordó. Su propio
+  artículo (texto completo accesible, Sci Data, PMC10830496) indica que SÍ
+  pasaron un algoritmo de detección de duplicados propio y que recortaron
+  texto/marcas antes de publicar, lo cual reduce (pero no elimina) la
+  prioridad de repetir esas dos comprobaciones nosotros mismos cuando le
+  toque su turno de auditoría.
