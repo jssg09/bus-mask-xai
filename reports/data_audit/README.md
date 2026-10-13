@@ -104,6 +104,43 @@ directamente, con cita textual, que el hallazgo de marcas grabadas **no está
 cubierto por el procesamiento de anonimización descrito** y sigue sin
 resolver.
 
+### Cuantificación (2026-10-13): la hipótesis de colocalización se confirma
+
+`src/data/marker_mask_correlation.py` detecta componentes conexas pequeñas y
+muy brillantes (candidatas a cruz de calibre/texto/logo; umbral de
+intensidad + filtro de tamaño, heurístico sin validar contra verdad de
+terreno) y mide la distancia de cada una a la máscara de la lesión, en las
+1.875 imágenes reales. Resultado (`bus_bra_marker_mask_distance.csv`):
+
+- **1.022/1.875 (54,5%)** imágenes tienen al menos un blob candidato
+  detectado (probablemente una cuenta por defecto: el umbral es
+  conservador y no captura texto tenue o antialiasing).
+- De esas, el blob más cercano está **a ≤5 px de la máscara en 468 imágenes
+  (25,0% del total)**, **a ≤2 px en 242 (12,9%)**, y **literalmente dentro de
+  la máscara en 126 (6,7%)**.
+- Mediana de la distancia mínima por imagen: **5,9 px** (en imágenes de unos
+  270-580 px de lado, es prácticamente "tocando" la lesión).
+
+Comprobé visualmente 4 casos con blob dentro de la máscara para descartar
+que fuera ruido del heurístico — no lo es. Ejemplo representativo:
+[marker_mask_review/bus_0008-l_marker_review.png](marker_mask_review/bus_0008-l_marker_review.png)
+(contorno verde = máscara real, puntos rojos = blobs detectados): se ven
+**cruces de calibre situadas literalmente sobre el contorno de la lesión**,
+tal como predice la hipótesis (el sonografista mide el diámetro máximo
+colocando los calibres en los extremos de la lesión). Segundo ejemplo:
+[marker_mask_review/bus_0019-l_marker_review.png](marker_mask_review/bus_0019-l_marker_review.png).
+
+**Conclusión de esta cuantificación**: la hipótesis de que las cruces de
+calibre coinciden con el borde de la lesión deja de ser una sospecha visual
+sobre una muestra de 48 imágenes y pasa a ser un hallazgo cuantificado sobre
+el dataset completo, con al menos 1 de cada 4 imágenes mostrando una marca
+casi tocando la máscara (y probablemente más, dado que el heurístico
+subestima). El riesgo de atajo de aprendizaje para Q1/Q2 es real y medible,
+no solo teórico. Esto no implica automáticamente descartar el dataset (ver
+discusión de alternativas más abajo), pero sí que cualquier evaluación de
+localización/explicabilidad con las imágenes tal cual debe tratarse con
+mucha cautela.
+
 **No he tocado ninguna imagen.** Recortar, inpintar o enmascarar estas
 marcas es exactamente el tipo de transformación que, según el protocolo,
 requiere tu aprobación previa y debe estudiarse antes de aplicarse (afecta
