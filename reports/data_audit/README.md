@@ -19,6 +19,9 @@ reproducir los hallazgos sin tener que volver a ejecutar nada.
 | `dimension_mismatch_review/*.png` | `python -m src.data.visualize_incidents` | copias de trabajo anotadas (nunca el original) para revisar a ojo cada `dimension_mismatch` |
 | `corrected_metadata/bus_data_corrected.xlsx` | `python -m src.data.apply_corrections` | copia de `bus_data.csv` con las 4 celdas corregidas, resaltadas en amarillo y con comentario |
 | `corrected_metadata/bus_data_corrections_log.csv` | `python -m src.data.apply_corrections` | registro fila a fila de qué se corrigió, por qué, quién lo decidió y cuándo |
+| `bus_bra_marker_mask_distance.csv` | `python -m src.data.marker_mask_correlation` | distancia de cada marca brillante candidata a la máscara, para las 1.875 imágenes |
+| `marker_mask_review/*.png` | `python -m src.data.marker_mask_correlation` (función `render_review_example`) | comprobación visual de que el heurístico detecta marcas reales, no ruido |
+| `caliper_treatment_experiment/` | `python -m src.data.caliper_treatment_experiment` | experimento completo de tratamiento (ver sección dedicada más abajo) |
 
 ## Incidencia resuelta: `dimension_mismatch` (4 imágenes)
 
@@ -149,6 +152,65 @@ comparabilidad con BrEaST). Esto queda registrado también en la memoria
 interna (ver `TFM_Memoria_Interna_Maestra_v7_2026-10-13.docx`) como hallazgo
 pendiente de decisión, no como incidencia resuelta.
 
+### Experimento de tratamiento (2026-10-13): ¿el preprocesado de Diptho et al. resuelve el problema?
+
+Diptho, Ghosh, Chowdhury y Basak (2026, *NDT* 4(3):28, sección 3.5) proponen
+un preprocesado de ecografía mamaria —recorte de intensidad a los
+percentiles 1/99 de cada imagen, remapeo a [0,255] y CLAHE
+(`clipLimit=2.0`, rejilla 8×8)— y afirman que *"percentile clipping
+suppresses extreme intensity values associated with calipers, annotation
+overlays, and transducer artifacts"*, sin demostrar que los elimine ni que
+un modelo deje de usarlos. Diseñamos (`src/data/caliper_treatment_experiment.py`,
+`src/data/bus_preprocessing.py`) una comparación antes/después, sin entrenar
+modelos y sin usar la máscara para modificar píxeles, sobre una muestra
+estratificada de 48 imágenes (12 por estrato, 6 benignas/6 malignas): marcas
+sobre el contorno (≤2 px), próximas ((2,10] px), alejadas ((10,30] px) y sin
+marca detectada.
+
+**Resultado cuantitativo** (`caliper_treatment_experiment/metrics.csv`):
+
+| Estrato | % reducción de contraste marca-entorno (mediana) | Fracción de píxeles de marca que siguen saturados (≥250) tras el preprocesado |
+|---|---|---|
+| Sobre el contorno | +0,04% (prácticamente nulo) | **100%** |
+| Próximas | −1,1% | **100%** |
+| Alejadas | −12,8% (aumenta el contraste, no lo reduce) | **100%** |
+
+**En las 36 imágenes con marca analizadas, el 100% de los píxeles de la
+marca siguen saturados a máxima intensidad después del preprocesado.** El
+contraste marca-vs-entorno no se reduce de forma sistemática: la mediana
+está cerca de cero en los tres estratos y en "alejadas" incluso aumenta. La
+razón técnica es sencilla una vez se piensa: el recorte de percentiles 1/99
+remapea el percentil 99 de **esa misma imagen** a 255; los píxeles de la
+marca ya forman parte de ese 1% superior, así que no se atenúan, se
+reafirman como máximo del rango. Confirmado visualmente en
+[caliper_treatment_experiment/panels/bus_0752-s_before_after.png](caliper_treatment_experiment/panels/bus_0752-s_before_after.png)
+y [.../bus_0540-r_before_after.png](caliper_treatment_experiment/panels/bus_0540-r_before_after.png):
+el texto, los calibres y el logotipo se ven exactamente igual de nítidos
+tras el preprocesado, mientras que el resto de la imagen gana mucha más
+textura (speckle) — si acaso, la marca se distingue igual de bien o mejor,
+nunca peor.
+
+Donde el preprocesado sí funciona como cabría esperar es en la señal
+diagnóstica general: el contraste lesión-vs-fondo casi se duplica en los 4
+estratos (p. ej. en "sobre el contorno" pasa de −9,5 a −20,7) y la nitidez
+local dentro de la lesión se multiplica por 2,5-4×. Es decir, **CLAHE mejora
+la señal diagnóstica real, pero no resuelve el problema de las marcas**; son
+dos efectos independientes, y el segundo no se puede dar por descontado
+solo porque el primero se cumpla.
+
+Plantilla de revisión humana en
+`caliper_treatment_experiment/human_review_template.csv` (3 filas ya
+valoradas por el agente como ejemplo, el resto en blanco para que el equipo
+las complete); hojas de contacto por estrato en
+`caliper_treatment_experiment/contact_sheets/`.
+
+**Conclusión de este experimento**: el preprocesado de Diptho et al., tal
+cual está descrito, **no es una solución al problema de las marcas
+grabadas**. Sirve para realzar contraste diagnóstico general, pero cualquier
+estrategia de mitigación real (detección + inpainting dirigido, o
+enmascarado en entrenamiento) sigue siendo necesaria si se quiere usar este
+dataset para los ejes Q1/Q2 con garantías.
+
 ## Limitación conocida: duplicados visuales (`near_duplicates`)
 
 El hash perceptual (average hash 8×8) usado para detectar posibles
@@ -215,3 +277,35 @@ estaban pendientes:
   texto/marcas antes de publicar, lo cual reduce (pero no elimina) la
   prioridad de repetir esas dos comprobaciones nosotros mismos cuando le
   toque su turno de auditoría.
+
+## ¿Merece la pena seguir con BUS-BRA? (2026-10-13)
+
+Tabla de valoración acordada con el equipo, con el estado de auditoría de cada dataset candidato:
+
+| Dataset | Tamaño aprox. | Máscaras | Etiquetas diagnósticas | Calcos/calibres auditados | Valoración |
+|---|---|---|---|---|---|
+| **BUS-BRA** | 1.875 imágenes; 1.064 pacientes | Sí | Sí | **Sí** (este informe: colocalización confirmada, preprocesado de Diptho no la resuelve) | En revisión |
+| **BUS-UCLM** | 683 imágenes; 38 pacientes (según publicación) | Sí | Sí, para lesiones | No verificado | Mejor como externo |
+| **BrEaST** | 256 exploraciones | Sí | Sí, con particularidades | No verificado (el propio artículo declara recorte de marcas) | Prioridad alta de auditoría |
+| **BUSI** | 780 imágenes | Sí | Sí | No verificado (BrEaST reporta >40% de defectos en este dataset) | Candidato secundario |
+| **UDIAT** | 163 imágenes | Sí | Sí | No verificado | Demasiado pequeño |
+
+Con los datos que tenemos ahora mismo (auditoría propia de BUS-BRA completa;
+el resto sin auditar), **BUS-BRA sigue siendo, con diferencia, el dataset
+más grande en pacientes para entrenamiento**, y es el único de la tabla con
+su problema de calcos ya cuantificado en vez de desconocido. Ningún otro
+candidato es automáticamente mejor: BUS-UCLM y UDIAT son demasiado pequeños
+para sostener el estudio de ablación de Q1 (4 niveles de supervisión
+espacial necesitan tamaño muestral por nivel); BUSI tiene, según la propia
+BrEaST, más del 40% de imágenes con defectos variados (duplicados, axila en
+vez de mama, marcadores visibles) sin que nosotros lo hayamos comprobado
+todavía; BrEaST es la cohorte externa congelada, no un sustituto de
+desarrollo.
+
+**Recomendación**: seguir con BUS-BRA como conjunto de desarrollo, con el
+problema de calcos documentado como limitación activa a tratar (no resuelta
+por el preprocesado estándar) antes de apoyar en él las métricas de
+localización/explicabilidad de Q1/Q2. Antes de dar esto por cerrado, audite
+el equipo BrEaST con la misma profundidad (es la "prioridad alta" de la
+tabla) para no descubrir tarde un problema equivalente en la cohorte
+externa. Decisión final, como siempre, del equipo y la directora.
