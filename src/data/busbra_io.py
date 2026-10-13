@@ -40,8 +40,12 @@ def read_bus_data(root: Path | None = None) -> pd.DataFrame:
 
 def read_cv_folds(filename: str, root: Path | None = None) -> pd.DataFrame:
     """Lee 5-fold-cv.csv o 10-fold-cv.csv. Las columnas valid_* se dejan tal
-    cual (no se interpreta su significado, ver incidencia registrada en la
-    memoria del proyecto: semantica de valid_i pendiente de confirmar)."""
+    cual, sin usarlas para construir particiones todavia (decision
+    pendiente del equipo). Semantica confirmada contra el texto completo de
+    Gomez-Flores et al. (2024): kFold indica en que fold la fila es test;
+    para el resto de folds, valid_i=1 -> se usa para entrenar en el fold i,
+    valid_i=0 -> se usa para validar en el fold i, NaN en la columna del
+    propio fold de test (no aplica)."""
     root = root or default_busbra_root()
     path = root / filename
     df = pd.read_csv(path, dtype=str)

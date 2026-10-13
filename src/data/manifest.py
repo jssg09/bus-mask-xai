@@ -15,10 +15,10 @@ archivo que falte o no se pueda leer, se registra como incidencia
 debe terminar y mostrar todas las anomalias encontradas, no solo la primera.
 
 La union con los folds de validacion cruzada (5-fold-cv.csv, 10-fold-cv.csv)
-se deja como columnas `cv5_*` / `cv10_*` sin interpretar su significado: la
-semantica exacta de las columnas `valid_i` no esta confirmada todavia contra
-la publicacion original (ver memoria del proyecto) y no debe usarse para
-construir particiones mientras siga pendiente.
+se deja como columnas `cv5_*` / `cv10_*` sin usarlas para construir
+particiones (decision pendiente del equipo), aunque su semantica ya esta
+confirmada contra el texto completo de Gomez-Flores et al. (2024): ver
+docstring de busbra_io.read_cv_folds.
 """
 
 from __future__ import annotations

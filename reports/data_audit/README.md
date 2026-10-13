@@ -85,10 +85,24 @@ configuración del dispositivo y las marcas antes de publicar el dataset
 ("All images have been cropped to remove text annotations with device
 settings on the image sides... the final dataset includes only B-mode
 breast images... without measurement markers, pictograms, artifacts, and
-text annotations"). No he podido acceder al texto completo del artículo de
-BUS-BRA (Gómez-Flores et al., 2024, Medical Physics, de pago; sólo el
-resumen es público) para comprobar si ellos hicieron algo equivalente — la
-evidencia visual de esta muestra sugiere que no, o no de forma completa.
+text annotations").
+
+**Actualización 2026-10-13 (tarde): el usuario consiguió el PDF completo de
+BUS-BRA** (Gómez-Flores et al., 2024, *Medical Physics* 51(4):3110-3123,
+extracción en texto en `_bus_bra_paper_extracted.txt`, fuera del repo). La
+sección 2.2.2 "Data preparation" dice textualmente: *"all the images were
+anonymized to protect the patient's identity by manually eliminating the
+frame around the ultrasound image that contained sensitive information and
+metadata. Thus, only valid ultrasound data were extracted from the original
+images."* Es decir: el artículo solo reclama haber eliminado el **marco
+exterior** con metadatos identificativos (nombre, fecha...), no las marcas
+**dentro** de la región activa del ecógrafo (texto de cuadrante/mama, cruces
+de calibre, logo del fabricante) que es justo lo que vemos en la muestra. No
+hay ninguna mención en el artículo a recorte de calcos, calibres ni
+pictogramas (sí la hay, en cambio, en el artículo de BrEaST). Esto confirma
+directamente, con cita textual, que el hallazgo de marcas grabadas **no está
+cubierto por el procesamiento de anonimización descrito** y sigue sin
+resolver.
 
 **No he tocado ninguna imagen.** Recortar, inpintar o enmascarar estas
 marcas es exactamente el tipo de transformación que, según el protocolo,
@@ -116,23 +130,47 @@ manual, no una prueba de duplicado real. Antes de confiar en este chequeo
 habría que probar un hash más discriminativo (p. ej. difference hash o un
 hash de mayor resolución) — pendiente, no resuelto.
 
+## Confirmado con el texto completo de BUS-BRA (2026-10-13)
+
+Con el PDF que aportó el usuario pudimos cerrar varias preguntas que antes
+estaban pendientes:
+
+- **`Case` = número de paciente**, confirmado textualmente ("Case: patient
+  number"). Cada paciente es un caso; el 76% de los pacientes aporta 2
+  imágenes (vistas ortogonales izquierda/derecha) y el 24% aporta 1 sola
+  imagen (`single`). `Case` es la unidad correcta de partición.
+- **DOI de Zenodo confirmado**: `10.5281/zenodo.8231412` — coincide
+  exactamente con el que ya citaba el borrador del TFM.
+- **`BBOX` confirmado** como `[xmin, ymin, width, height]`, igual que
+  asumimos en `parse_bbox`.
+- **Semántica de `valid_i` resuelta**, con un ejemplo del propio artículo
+  idéntico en estructura a lo que vimos en los datos reales: `kFold` indica
+  en qué fold el caso es *test*; para el resto de folds (donde no es test),
+  `valid_i` = 1 significa que se usa para *entrenar* en el fold *i*, `valid_i`
+  = 0 significa que se usa para *validar* (ajuste de hiperparámetros) dentro
+  del fold *i*, y `NaN` en la columna del propio fold de test (no aplica).
+  Ya no hace falta dejarla "registrada sin usar": si en el futuro se quiere
+  reproducir los splits oficiales del paper, esto ya está documentado.
+- **La deduplicación ya la hicieron los autores**: "The first step was to
+  remove duplicated images by checking filenames and patient names." Es un
+  método distinto al nuestro (nombre de archivo/paciente, no hash
+  perceptual), pero da contexto de por qué nuestros 22 candidatos a
+  duplicado visual (distancia 0, `Case` distinto) probablemente **no** sean
+  duplicados reales, sino similitud visual genérica entre ecografías de
+  pacientes distintos.
+- **Detalle curioso, no bloqueante**: el cuerpo del artículo dice "725
+  benign and 345 malignant cases" (suma 1.070, no cuadra con los 1.064
+  pacientes), mientras que el resumen dice "722 benign and 342 malignant"
+  (suma 1.064, sí cuadra, y coincide con la memoria interna/TFM). Parece una
+  errata del cuerpo del artículo; usamos la cifra del resumen, consistente
+  con nuestros propios recuentos agregados por `Case`.
+
 ## Qué queda pendiente de la auditoría original
 
 - **Decidir qué hacer con las marcas/texto grabados** (ver sección de
-  arriba): es la decisión pendiente más importante, afecta directamente al
-  diseño metodológico de Q1/Q2.
-- Confirmar contra la publicación de BUS-BRA que `Case` equivale a paciente.
-  Revisé el resumen público del artículo (Gómez-Flores et al., 2024, Med
-  Phys 51(4):3110-3123, PMID 37937827): confirma 1.875 imágenes, 1.064
-  pacientes, 722 benignos, 342 malignos, 4 ecógrafos — coincide con nuestros
-  recuentos — pero el resumen no define explícitamente la columna `Case`; el
-  texto completo (método/data records) está detrás de un muro de pago de
-  Wiley y no pude acceder. Como referencia indirecta, el dataset hermano
-  BrEaST sí usa `CaseID` = paciente 1:1, lo que hace plausible la misma
-  convención aquí, pero no es prueba.
-- Confirmar la semántica de las columnas `valid_i` de los ficheros de
-  validación cruzada (se registran en el manifiesto sin usarse). Tampoco
-  está en el resumen público de BUS-BRA; requiere el texto completo.
+  arriba): sigue siendo la decisión pendiente más importante, y ahora con
+  más fundamento (el propio artículo de BUS-BRA confirma que solo se quitó
+  el marco exterior con metadatos, no las marcas dentro de la imagen).
 - `breast_external` (BrEaST) solo tiene procedencia e inventario de archivos;
   sigue congelado, sin auditoría de contenido, tal como se acordó. Su propio
   artículo (texto completo accesible, Sci Data, PMC10830496) indica que SÍ
