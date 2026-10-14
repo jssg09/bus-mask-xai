@@ -846,3 +846,215 @@ localización/explicabilidad de Q1/Q2. Antes de dar esto por cerrado, audite
 el equipo BrEaST con la misma profundidad (es la "prioridad alta" de la
 tabla) para no descubrir tarde un problema equivalente en la cohorte
 externa. Decisión final, como siempre, del equipo y la directora.
+
+## Etapas A y B: BUS-UCLM y BrEaST como alternativas (2026-10-14)
+
+Auditoría de contenido de solo lectura, sin modelos ni rendimiento
+diagnóstico (BrEaST sigue congelada para decisiones de desarrollo). Las cifras
+de esta sección salen de un script exploratorio que reutilizaba
+`marker_mask_correlation.detect_bright_blobs` y **no forma parte del repo**:
+no hay código ni CSV versionados que las reproduzcan.
+
+**Procedencia de BUS-UCLM — importante:** se usó el espejo de Hugging Face
+`MedOtter/BUS-UCLM` (parquet, 683 imágenes), no el original de Mendeley (el
+enlace directo del repositorio de los autores devolvió 403). El espejo
+binariza las máscaras (el original las codifica en RGB: verde benigno, rojo
+maligno) y trae un indicador `has_marks` propio. **Ninguno de los dos está
+contrastado con el original**; pendiente antes de citar cifras en la memoria.
+Falta registrar ambas descargas, con hash, en `provenance.json`.
+
+### Resultados
+
+| Medida | BUS-BRA (referencia) | BrEaST | BUS-UCLM |
+|---|---|---|---|
+| Imágenes con lesión | 1.875 | 252 (98 malignas) | 264 (90 malignas) |
+| Pacientes con lesión | 1.064 | 252 | **36** (17 con maligno) |
+| Imágenes por paciente | 1-2 | 1 | 1-25 (mediana 6) |
+| Máscaras vacías / de tamaño distinto a la imagen | 0 / 4 dim. | 0 / 0 | 0 / — |
+| Escáneres | 4 | no declarado en la ficha | 1 (Siemens S2000) |
+| Tamaños de imagen distintos | varios | **52** (433-1024 px de ancho) | 1 (856×606) |
+| Referencia diagnóstica | biopsia | 98 malignos por biopsia; 99 benignos por biopsia y 55 por seguimiento | biopsia (según publicación) |
+| Detector de blobs brillantes, ≥1 blob | 54,5 % | 36,1 % | 84,5 % |
+| Blob a ≤5 px de la máscara | 25,0 % | 7,9 % | 20,1 % |
+
+### BrEaST: limpia de calibres y texto, con matices
+
+- Revisión visual de 16 imágenes aleatorias (sin texto ni calibres) y de las
+  16 con más blobs o con blob más cercano a la máscara: los blobs detectados
+  son **interfaces de tejido brillantes** (fascia, ligamentos), no cruces.
+  Recorte ampliado de las 10 imágenes con un blob *dentro* de la máscara: las
+  10 son líneas de tejido. No se vio ninguna cruz, letra ni logotipo.
+- Por tanto el 36,1 % es la **tasa de falsos positivos del detector en un
+  dataset sin marcas** y sirve de control negativo aproximado para BUS-BRA:
+  54,5 % y 25,0 % frente a 36,1 % y 7,9 %. La diferencia en "≤5 px" (25,0 vs
+  7,9) es mayor que en presencia general, pero **no es una cifra limpia** (el
+  mix de escáneres y la anatomía difieren) y el detector sobreestima en ambos.
+- Aviso: las 252 lesiones tienen máscara y todos los malignos tienen biopsia;
+  la referencia débil (seguimiento, 55 casos) es solo de benignos.
+- Defectos propios que BUS-BRA no tiene: 52 tamaños distintos (hay que decidir
+  remuestreo/relleno), 17,9 % con bordes negros >25 % (cono del ecógrafo o
+  bandas) y 0,4 % con máscara tocando el borde. Ninguna imagen supera 0,95
+  de correlación con otra (sin duplicados visuales evidentes).
+- Es una inspección parcial (32 imágenes revisadas a ojo de 252); los
+  porcentajes de blobs son del detector, no de calibres verificados.
+
+### BUS-UCLM: calibres presentes pero finos y tenues; tamaño insuficiente para desarrollo
+
+- Lesiones: 174 imágenes benignas de 24 pacientes y 90 malignas de 17.
+  Con 17 pacientes malignos no hay base para los 4 niveles de máscara de Q1
+  (cada nivel entrenaría con 2-4 pacientes malignos).
+- Sin texto de cuadrante ni edad en la muestra; sí un **pictograma de sonda
+  fijo, abajo a la derecha, en todas las imágenes** (detectado en el 33 % de
+  las imágenes, recortable por posición), recuadros ROI/Doppler (13,6 %
+  Doppler) y 6,1 % de máscaras con más de una componente.
+- Calibres: se ven como **cruces grises finas de ~9 px** (p. ej. `ASSC_003`),
+  claramente por debajo de 250 de intensidad. Los blobs que dispara el
+  detector en las 16 imágenes ampliadas son, otra vez, tejido. Contrastado con
+  `has_marks`: el detector acierta lo mismo en imágenes con y sin indicador
+  (26/120 sin marca y 35/144 con marca tienen un blob a ≤10 px de la máscara),
+  es decir, **no discrimina**; es el mismo fallo de umbral absoluto que en
+  Toshiba/GE Logiq 7. La prevalencia real de calibres en BUS-UCLM no está
+  medida; la cifra del indicador (54,5 %) es la del espejo, sin verificar.
+- Imágenes por paciente muy desiguales (hasta 25) y el 13,3 % tiene otra
+  imagen del mismo paciente con correlación >0,95: hay que dividir por
+  paciente y el tamaño muestral efectivo es menor que 264.
+- Los autores sugieren una partición 33/5 pacientes, pero no hay partición
+  oficial en el conjunto original.
+
+### Veredicto de las etapas A y B
+
+- **B (BrEaST): adecuada como cohorte externa principal.** Limpia en lo
+  inspeccionado, máscaras completas, referencia fuerte en malignos. No
+  sirve para desarrollo (252 pacientes, congelada por diseño).
+- **A (BUS-UCLM): adecuada solo como cohorte externa secundaria.** Escáner
+  distinto y calibres tenues útiles como control, pero 36 pacientes impiden
+  usarla para desarrollo o ablación. Requiere antes verificar el espejo
+  contra el original y decidir tratamiento de pictograma y calibres tenues.
+- **Ninguna reemplaza a BUS-BRA como desarrollo**: sigue siendo la única con
+  tamaño suficiente para Q1. La mitigación de marcas en BUS-BRA sigue siendo
+  necesaria.
+- **Etapa C (BUSI): no necesaria según el criterio acordado** ("solo si A y B
+  no resultan adecuadas"), porque A y B sirven para su papel externo. BUSI
+  tampoco resolvería el hueco real (cohorte de desarrollo limpia): su ficha
+  en la tabla anterior sigue sin auditar y la propia BrEaST reporta defectos
+  en >40 % de sus imágenes (no verificado por nosotros).
+- **Riesgo a controlar**: entrenar en BUS-BRA con marcas y evaluar en BrEaST
+  sin marcas confunde cambio de dominio con cambio de marcas; comparar
+  BUS-BRA tratada y sin tratar evaluadas en BrEaST, y estratificar BUS-UCLM
+  por `has_marks`, permite separarlos.
+
+---
+
+## Respuesta a Pablo: alternativas A-D y tratamiento de marcas en BUS-BRA (2026-10-14)
+
+Pablo, revisé A y B directamente con los datos, y C y D a partir de la literatura. Ninguna sustituye a BUS-BRA como cohorte de desarrollo. A y B sí pueden utilizarse como cohortes externas.
+
+
+### 1. EVALUACIÓN DE LAS COHORTES
+
+
+
+#### A. BUS-UCLM
+
+Solo tiene 36 pacientes con lesión, 17 de ellos malignos. Q1 requiere 4 niveles de máscara, por lo que cada nivel se entrenaría con apenas 2-4 pacientes malignos.  
+Presenta calibres tenues (cruces grises finas), pictogramas fijos y recuadros Doppler. Solo hay un escáner.  
+Algunos pacientes tienen hasta 25 imágenes y el 13 % presenta otra imagen casi idéntica del mismo paciente.  
+Conclusión: sirve como cohorte externa secundaria. La auditoría se hizo sobre el espejo de Hugging Face (máscaras binarizadas y has_marks propio), no sobre el original de Mendeley, que devuelve error 403. Falta contrastar ambos.
+
+
+#### B. BrEaST
+
+En la revisión visual de 32 imágenes no encontré problemas relevantes. Tiene máscaras para las 252 lesiones y biopsia para los 98 casos malignos (la referencia por seguimiento, 55 casos, es solo de benignos).  
+Cuenta con 252 pacientes y sería la cohorte externa congelada. Si la usamos para entrenar, perdemos la validación externa independiente.  
+Presenta 52 tamaños de imagen diferentes y el 18 % tiene bordes negros grandes.  
+Conclusión: es la candidata a validación externa principal.
+
+
+#### C. BUSI
+
+Según la literatura, no incluye identificadores de paciente y tiene duplicados documentados. Sin patient_id, no se puede garantizar una separación por paciente. Tiene aproximadamente 780 imágenes, menos que BUS-BRA.  
+Conclusión: no la priorizaría sin resolver primero los identificadores y los duplicados.
+
+
+#### D. ISIC 2017
+
+Tiene suficiente volumen, pero cambia la modalidad de imagen y el dominio clínico. La decisión de incluirla depende de la tutora.  
+ISIC 2017 está incluido en ISIC 2018, y este en ISIC 2019, por lo que cualquier validación externa exige deduplicar por lesión. No hay un equivalente a BrEaST confirmado para Q2.  
+Conclusión: queda como alternativa condicionada a la decisión metodológica.
+
+
+### 2. CONCLUSIÓN Y PROPUESTA
+
+
+El problema principal sigue siendo la falta de una cohorte de desarrollo limpia, y ninguna de las alternativas lo resuelve. Propongo mantener BUS-BRA para desarrollo, tratar explícitamente las marcas, usar BrEaST como cohorte externa principal y BUS-UCLM como externa secundaria.
+
+### 3. QUÉ HICIERON LOS AUTORES DE BUS-BRA (Gómez-Flores et al., 2024)
+
+Resumen según la auditoría del repo, que cita el PDF completo (sección 2.2.2). No pude releer el artículo desde PubMed (bloquea la lectura automática) ni abrir BUSBRA-Codes.zip, así que conviene confirmarlo antes de citarlo.
+- Solo eliminaron a mano el marco exterior de la ecografía con información sensible y metadatos. No limpiaron nada dentro de la región activa.
+- "Caliper" y "pictogram" no aparecen en el texto. Tampoco discuten las marcas como limitación.
+- Eliminaron duplicados por nombre de archivo y de paciente. El split es aleatorio estratificado por patología a nivel de paciente, sin criterio de calidad ni de presencia de marcas.
+- Su clasificador (ResNet) recorta por el bounding box de la máscara real, lo que da la localización gratis y concentra las marcas. Su segmentador usa la imagen completa, con las marcas intactas.
+- Contraste: el artículo de BrEaST sí declara haber recortado el texto del dispositivo y excluido marcas y pictogramas. Por eso BrEaST salió limpia y BUS-BRA no.
+Conclusión: lo que vemos no es un error nuestro ni algo cubierto por su anonimización. La limpieza de marcas internas nos corresponde a nosotros.
+
+
+### 4. TRATAMIENTO DE LAS MARCAS EN BUS-BRA
+
+
+Lo que ya se probó y no funciona: recorte por percentiles (el 100 % de los píxeles de marca sigue saturado), umbral global de intensidad y detector actual (valor predictivo negativo del 36 %: los calibres oscuros de GE Logiq 7 y Toshiba no superan el umbral fijo de 250). Cuatro rediseños clásicos tampoco lograron separar las cruces del speckle. La propuesta parte de que existen tres tipos de marca con propiedades diferentes, por lo que conviene tratarlos por separado. Ninguna de estas técnicas está probada todavía sobre BUS-BRA.
+
+
+#### A. Texto, logo de GE y pictogramas (posición fija por escáner)
+
+Técnica: construir un mapa de frecuencia por dispositivo, identificando los píxeles saturados en una proporción alta de las imágenes (por ejemplo, más del 30 %).  
+Justificación: permite detectar superposiciones estáticas sin distinguir entre cruces y letras. Hay suficientes imágenes por escáner: GE Logiq 7 (902), GE Logiq 5 (809) y Toshiba (139).  
+Tratamiento: inpainting con Telea o Navier-Stokes de OpenCV, restringido a la máscara estática y dilatada 1-2 píxeles.  
+Riesgo: el texto varía entre pacientes (edad, cuadrante), así que solo se eliminaría la parte repetida; el resto quedaría como residuo.  
+Atención al texto con la edad (p. ej. "37 ANOS"): la edad es un predictor clínico de malignidad. Si queda grabada en el píxel, es un atajo de clasificación no visual. Conviene tratarla como prioridad aunque no esté en posición fija, y medir cuánto residuo queda.
+
+
+#### B. Calibres (posición variable y, en ocasiones, oscuros)
+
+Es el caso más difícil. Propongo evaluar tres alternativas, de menor a mayor coste:
+- Censo manual dirigido: empezar por Toshiba (139 imágenes), usando una herramienta de clics para marcar el centro de cada cruz y aplicar inpainting local. Para GE Logiq 7 (902), habría que priorizar.
+- Detector entrenado con calibres sintéticos: superponer cruces sintéticas de distintos tamaños, intensidades y grosores, incluidas las tenues, sobre imágenes limpias de BrEaST y entrenar un segmentador de parches. No requiere etiquetas humanas, pero existe riesgo de brecha de dominio entre las cruces sintéticas y las reales. Debe validarse con las etiquetas ciegas ya realizadas (100 de 219).
+- Aumento de datos con calibres sintéticos aleatorios: durante el entrenamiento, añadir cruces en posiciones aleatorias para evitar que el modelo asocie la presencia de una cruz con una lesión. No elimina las marcas reales, pero puede reducir este atajo. Es una medida complementaria, no un sustituto de la eliminación.
+
+
+#### C. Precauciones al tratar las marcas
+
+- No usar la máscara de la lesión para decidir dónde aplicar inpainting, según la regla del protocolo.
+- Como los calibres pueden estar sobre el borde de la lesión, el inpainting podría alterar ligeramente el contorno. Hay que comprobar que el IoU entre la máscara y la lesión no cambie sistemáticamente.
+- Evitar el recorte como solución: modifica el aspecto y la alineación con las máscaras, y recortar por bounding box concentra las marcas en lugar de eliminarlas.
+- Trazabilidad: los originales de data/raw no se modifican. Las imágenes tratadas van en una carpeta aparte, con registro de qué se cambió, el método y la versión, y con una prueba automática que garantice que solo cambian los píxeles de la máscara de marca.
+- Aplicar el tratamiento antes de generar los splits y de forma determinista, y definir el mismo remuestreo y la misma gestión de bordes negros para BUS-BRA, BrEaST y BUS-UCLM, para que la comparación entre cohortes sea justa.
+- Según el protocolo, cualquier transformación de imágenes requiere aprobación previa del equipo y de la directora.
+
+
+#### D. Cómo comprobar si el tratamiento funciona
+
+- Residuo: repetir el etiquetado ciego en una muestra de imágenes tratadas y medir cuántas marcas siguen visibles.
+- Grad-CAM: comparar la fracción de atribución sobre los píxeles de marca antes y después del tratamiento, con el mismo modelo y la misma configuración congelada.
+- Prueba contrafactual: añadir una cruz sintética en una posición aleatoria y medir cuánto se desplaza el mapa de atribución y cuánto cambia la probabilidad.
+- Control negativo: usar BrEaST, que no tiene marcas, para separar el efecto del dominio del efecto de las marcas.
+- Análisis de sensibilidad: reportar todos los resultados de Q1 y Q2 también sobre las imágenes sin tratar.
+
+
+#### E. Qué vigilar en los resultados
+
+- El escáner es un confusor: el número de marcas varía enormemente entre dispositivos (GE Logiq 5 con unas 53 candidatas por imagen, Toshiba con 0 según el detector) y Toshiba tiene más proporción de malignos (48,9 % frente a ~31 %). Estratificar los splits y los análisis de error por escáner.
+- La cola de mayor riesgo es la marca dentro de la lesión: 6,7 % del total, 9,6 % en malignos frente a 5,4 % en benignos, y 14 % en BIRADS 5. Reportar la sensibilidad sobre ese subconjunto por separado.
+- Las cifras de marcas por clase salen de un detector de brillo que mezcla cruces y tejido, así que son una cota y no tasas de calibres verificados. La comparación por clase con etiquetas humanas sigue pendiente (hay 100 de 219 etiquetadas; la clave no debe abrirse hasta terminar de etiquetar).
+
+
+#### F. Orden de ejecución propuesto
+
+1. Construir el mapa de frecuencia por escáner: es barato y se puede probar inmediatamente.
+2. Hacer el censo manual de calibres en Toshiba.
+3. Evaluar el detector sintético y validarlo contra las etiquetas ciegas.
+4. Cuando haya un modelo, verificar el efecto mediante Grad-CAM y las demás pruebas definidas.
+
+Si el censo manual y el detector sintético no funcionan, la alternativa es entrenar con las marcas presentes y reportar explícitamente el riesgo como limitación.
+
+Todo el detalle está en reports/data_audit/README.md.
