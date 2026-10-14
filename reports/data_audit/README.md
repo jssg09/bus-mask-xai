@@ -27,6 +27,7 @@ reproducir los hallazgos sin tener que volver a ejecutar nada.
 | `marker_characterization_by_{pathology,device,birads}.csv` | `python -m src.data.marker_characterization` | caracterización completa de las marcas (tarea 1, ver sección dedicada) |
 | `marker_predictive_power.csv` | `python -m src.data.marker_predictive_power` | capacidad predictiva de rasgos de marca sobre Pathology (tarea 2, ver sección dedicada) |
 | `marker_sensitivity_probe.csv` | `python -m src.data.marker_sensitivity_probe` | sensibilidad de un clasificador a eliminar las marcas, con control placebo (tarea 3, ver sección dedicada) |
+| `marker_identity_spotcheck/` | `python -m src.data.marker_identity_spotcheck` | auditoría visual manual: ¿la marca más cercana a la máscara es realmente una cruz de calibre? (ver sección dedicada) |
 
 ## Incidencia resuelta: `dimension_mismatch` (4 imágenes)
 
@@ -274,6 +275,71 @@ solución y refuerza que la única vía con sentido es una detección
 `marker_mask_correlation.py`) seguida de una corrección localizada
 (inpainting) o de un tratamiento específico en el pipeline de
 entrenamiento — no un ajuste global de contraste.
+
+### ¿El detector distingue cruces de calibre de texto/logo? (2026-10-14)
+
+Pregunta directa del usuario: ¿las tasas de proximidad (25% ≤5px, 6,7%
+dentro de la máscara) son de cruces de calibre verificadas, o siguen
+mezclando texto y logo bajo "marca candidata"? Respuesta corta: **no, no
+se distingue** — confirmado releyendo `marker_mask_correlation.py`:
+`detect_bright_blobs` es umbral de brillo (≥250) + filtro de área de
+componente conexa (5-400px), **sin ningún filtro de forma/geometría**. No
+hay manera de que el heurístico sepa si una componente conexa brillante es
+una cruz, una letra o un logo; todos los módulos derivados (tarea 1, 2 y 3
+de la sección anterior) heredan esta misma limitación porque reutilizan el
+mismo detector o su CSV de salida.
+
+Para cuantificar el impacto real sobre las tasas de proximidad concretas
+(no solo razonarlo), se generó una auditoría visual dirigida
+(`src/data/marker_identity_spotcheck.py`): 20 detecciones (10 con
+distancia=0 "dentro de la máscara", 10 con distancia 1-5px "cerca"),
+recortadas con zoom alrededor del blob detectado y con el contorno de la
+máscara superpuesto, revisadas una a una por el agente
+(`marker_identity_spotcheck/sample.csv`, columna `clasificacion_manual`):
+
+| Estrato | Cruz de calibre clara en la posición marcada | Cruz visible pero en OTRA posición del recorte | Sin forma reconocible (posible artefacto de tejido) |
+|---|---|---|---|
+| Dentro de la máscara (n=10) | 2 claras + 4 trazos pequeños plausibles | — | 4 |
+| Cerca, 1-5px (n=10) | 1 | **6** | 2 (+1 ambiguo) |
+
+El resultado más importante está en el estrato "cerca": en 6 de 10 casos
+había una cruz de calibre claramente visible dentro del recorte, **pero en
+una posición distinta** a la que el algoritmo marcó como "blob más
+cercano a la máscara". Es decir, el detector no solo confunde tipos de
+marca entre sí — en el margen más ajustado (1-5px), a menudo elige como
+"más cercano" un punto brillante de tejido (probable reflector especular)
+en lugar de la cruz real, que sigue estando cerca pero pierde la
+comparación por un margen de pocos píxeles. 9 de esas 10 detecciones en
+este estrato proceden de GE Logiq 5, el aparato que ya sabíamos que tiene
+~53 componentes brillantes candidatas por imagen (sección anterior) — con
+tantos candidatos por imagen, es plausible que alguno gane la comparación
+de "más cercano" por azar, aunque no esta cuantificado el mecanismo exacto.
+
+**Implicación para la confianza en las tasas**: el 25% (≤5px) y el 6,7%
+(dentro) deben leerse como **cotas superiores** de la prevalencia real de
+cruces de calibre verdaderas cerca de la lesión, no como el porcentaje
+verificado de cruces. Una parte de esas detecciones son probablemente
+reflectores de tejido brillante, no marcas puestas por el sonografista.
+Esto no invalida el riesgo de atajo de aprendizaje documentado en la
+sección anterior: un reflector de tejido brillante cerca de la lesión
+sigue siendo una señal de píxel que una CNN podría explotar igual que una
+cruz real, aunque previsiblemente de forma más ruidosa/menos sistemática
+(un reflector no está colocado a propósito por el operador para marcar la
+lesión, una cruz sí). Tampoco invalida los resultados de las tareas 2 y 3:
+se calcularon sobre la misma salida del detector, así que ya incorporan
+este ruido — de hecho, que el modelo B de la tarea 2 encuentre señal
+significativa (AUC 0,55) **a pesar de** este ruido de etiquetado sugiere
+que la señal real podría ser más fuerte de lo medido con un detector que
+sí distinguiera forma.
+
+**Siguiente paso posible, no implementado todavía**: un detector que
+exija además una geometría compatible con cruz/calibre (p. ej. relación de
+aspecto, extensión, patrón de brazos perpendiculares) permitiría repetir
+las tres tareas con una señal más limpia. Pendiente de decisión del
+usuario si se prioriza frente a otras líneas de trabajo, dado que la
+propia revisión visual de esta auditoría muestra que distinguir cruz de
+reflector no es trivial ni siquiera para un ojo humano en varias de las
+20 muestras.
 
 ### Evaluación completa del riesgo de atajo de aprendizaje (2026-10-14)
 
