@@ -441,6 +441,43 @@ cualitativa. Decisión pendiente del usuario: ¿terminar las 119 igualmente
 a rediseñar el detector (umbral adaptativo + forma) antes de retomar la
 construcción de la subcohorte?
 
+#### Intento de rediseño del detector (2026-10-14): resultado negativo, pero informativo
+
+El usuario pidió rediseñarlo y validarlo contra las 100 etiquetas reales
+ya disponibles, con pistas útiles: casi siempre son cruces en zonas
+delimitantes de la lesión, a veces blancas y brillantes, otras más
+oscuras, y aparecen en grupos de 1, 2 o 4. Se probaron 4 diseños
+distintos (exploratorios, no forman parte del repo):
+
+1. Top-hat morfológico + umbral absoluto bajo + filtro de forma: dispara
+   en el 100% de las imágenes (especificidad 0%).
+2. Top-hat + umbral Otsu adaptativo por imagen + relación de relleno:
+   especificidad solo 6,7%. Diagnóstico clave: el umbral de Otsu y el
+   valor máximo del top-hat son **estadísticamente idénticos** entre
+   imágenes con y sin calibre (medianas ~27,5 vs 32, y ~195 vs 198) — el
+   speckle natural del ultrasonido genera manchas localmente brillantes
+   constantemente, haya o no marca. El contraste local no es la señal.
+3. Template matching (correlación normalizada con plantillas de cruz,
+   4 escalas): el mejor-ajuste por imagen muestra algo de separación
+   (media 0,73 sin marca vs 0,76 con marca) pero con solape tan grande
+   que no existe un umbral limpio.
+4. Agrupación de candidatos en conjuntos de 1/2/4 (la pista más directa
+   del usuario): inviable con este generador de candidatos, porque cada
+   imagen produce ~150-180 "candidatos" de speckle independientemente de
+   la clase real — el ruido ahoga la señal de grupo pequeño.
+
+**Conclusión**: ninguno de estos 4 enfoques clásicos logra separar cruces
+reales de speckle natural a nivel de componente conexa; ambos producen
+manchas pequeñas y de forma parecida. El detector original (umbral fijo
+≥250) funciona razonablemente en especificidad/VPP (80%/82%)
+precisamente porque exigir intensidad casi máxima es, con herramientas
+simples, la única forma de excluir el speckle — pero eso es justo lo que
+falla con calibres oscuros. Vías no probadas: un clasificador aprendido
+(parche/CNN, requiere aprobación aparte por ser "entrenar un modelo"), o
+un censo manual casi completo de los aparatos problemáticos (Toshiba,
+139 imágenes, es factible; GE Logiq 7, 902, mucho más costoso) en lugar
+de perfeccionar un detector automático.
+
 **Pregunta abierta, a confirmar cuando termine esta auditoría**: ¿cuántas
 imágenes "limpias" tenemos en BUS-BRA frente a BrEaST? Lectura
 preliminar, sin verificar: BrEaST declara en su propio paper (Pawłowska
