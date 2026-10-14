@@ -1,0 +1,220 @@
+blind_id,ID,Device,Pathology,has_blob_detector,cell_target_n,cell_available_n
+blind_001,bus_0173-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_002,bus_0842-s,GE Logiq 5 @10-12MHz,malignant,False,todas,1
+blind_003,bus_1048-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_004,bus_1048-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_005,bus_0320-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_006,bus_0849-l,U-Systems @10-14MHz,benign,False,todas,8
+blind_007,bus_0069-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_008,bus_0984-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_009,bus_0352-l,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_010,bus_0065-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_011,bus_0568-l,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_012,bus_0557-l,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_013,bus_0043-s,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_014,bus_1023-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_015,bus_0913-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_016,bus_0981-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_017,bus_1042-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_018,bus_1011-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_019,bus_0851-s,U-Systems @10-14MHz,benign,True,todas,6
+blind_020,bus_0858-r,U-Systems @10-14MHz,malignant,True,todas,3
+blind_021,bus_1019-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_022,bus_1028-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_023,bus_0295-l,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_024,bus_1025-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_025,bus_0951-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_026,bus_1043-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_027,bus_0715-s,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_028,bus_0861-r,U-Systems @10-14MHz,benign,True,todas,6
+blind_029,bus_1011-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_030,bus_0123-l,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_031,bus_0289-l,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_032,bus_0074-s,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_033,bus_1045-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_034,bus_0310-l,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_035,bus_0628-r,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_036,bus_1047-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_037,bus_0036-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_038,bus_0857-l,U-Systems @10-14MHz,malignant,False,todas,8
+blind_039,bus_0955-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_040,bus_0855-l,U-Systems @10-14MHz,benign,False,todas,8
+blind_041,bus_1053-s,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_042,bus_0972-s,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_043,bus_0451-r,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_044,bus_1054-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_045,bus_0139-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_046,bus_0050-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_047,bus_0645-r,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_048,bus_0083-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_049,bus_0860-r,U-Systems @10-14MHz,malignant,False,todas,8
+blind_050,bus_0847-s,GE Logiq 5 @10-12MHz,benign,False,todas,3
+blind_051,bus_1038-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_052,bus_0674-l,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_053,bus_0001-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_054,bus_0100-l,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_055,bus_0789-s,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_056,bus_0852-s,U-Systems @10-14MHz,benign,False,todas,8
+blind_057,bus_1035-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_058,bus_0530-l,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_059,bus_0857-r,U-Systems @10-14MHz,malignant,False,todas,8
+blind_060,bus_0231-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_061,bus_0461-l,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_062,bus_0996-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_063,bus_0102-r,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_064,bus_0003-r,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_065,bus_1064-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_066,bus_0087-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_067,bus_0719-s,GE Logiq 5 @10-12MHz,benign,False,todas,3
+blind_068,bus_1016-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_069,bus_1036-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_070,bus_0331-s,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_071,bus_0980-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_072,bus_0858-l,U-Systems @10-14MHz,malignant,True,todas,3
+blind_073,bus_0855-r,U-Systems @10-14MHz,benign,False,todas,8
+blind_074,bus_0946-s,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_075,bus_1012-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_076,bus_1010-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_077,bus_0319-l,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_078,bus_0002-l,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_079,bus_0853-r,U-Systems @10-14MHz,malignant,False,todas,8
+blind_080,bus_0213-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_081,bus_0859-l,U-Systems @10-14MHz,benign,False,todas,8
+blind_082,bus_0308-l,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_083,bus_0279-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_084,bus_1002-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_085,bus_1019-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_086,bus_1050-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_087,bus_0329-l,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_088,bus_0602-r,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_089,bus_1039-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_090,bus_1040-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_091,bus_0621-r,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_092,bus_0218-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_093,bus_0666-l,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_094,bus_0586-r,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_095,bus_0701-s,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_096,bus_1020-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_097,bus_1052-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_098,bus_1044-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_099,bus_0695-r,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_100,bus_0856-r,U-Systems @10-14MHz,malignant,False,todas,8
+blind_101,bus_0006-s,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_102,bus_0187-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_103,bus_0318-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_104,bus_1007-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_105,bus_1003-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_106,bus_1002-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_107,bus_0618-l,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_108,bus_1055-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_109,bus_0171-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_110,bus_1049-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_111,bus_1022-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_112,bus_1051-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_113,bus_1024-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_114,bus_0013-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_115,bus_1058-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_116,bus_0298-r,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_117,bus_0592-r,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_118,bus_1037-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_119,bus_0849-r,U-Systems @10-14MHz,benign,False,todas,8
+blind_120,bus_1028-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_121,bus_0078-s,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_122,bus_0861-l,U-Systems @10-14MHz,benign,True,todas,6
+blind_123,bus_0964-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_124,bus_0759-s,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_125,bus_0978-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_126,bus_0183-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_127,bus_1005-s,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_128,bus_0850-l,U-Systems @10-14MHz,benign,True,todas,6
+blind_129,bus_0005-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_130,bus_1043-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_131,bus_0185-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_132,bus_0008-l,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_133,bus_0993-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_134,bus_0245-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_135,bus_1017-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_136,bus_0601-l,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_137,bus_1056-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_138,bus_0071-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_139,bus_0987-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_140,bus_0848-l,U-Systems @10-14MHz,benign,False,todas,8
+blind_141,bus_0647-l,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_142,bus_0856-l,U-Systems @10-14MHz,malignant,False,todas,8
+blind_143,bus_1061-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_144,bus_0692-s,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_145,bus_1010-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_146,bus_0481-r,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_147,bus_0931-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_148,bus_0537-l,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_149,bus_0933-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_150,bus_0001-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_151,bus_1029-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_152,bus_0263-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_153,bus_0859-r,U-Systems @10-14MHz,benign,True,todas,6
+blind_154,bus_0302-s,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_155,bus_1018-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_156,bus_0189-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_157,bus_1059-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_158,bus_0848-r,U-Systems @10-14MHz,benign,False,todas,8
+blind_159,bus_1045-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_160,bus_0034-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_161,bus_0307-l,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_162,bus_0853-l,U-Systems @10-14MHz,malignant,False,todas,8
+blind_163,bus_0289-r,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_164,bus_1013-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_165,bus_0985-l,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_166,bus_0854-s,U-Systems @10-14MHz,malignant,False,todas,8
+blind_167,bus_1033-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_168,bus_0674-r,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_169,bus_0929-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_170,bus_1059-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_171,bus_0240-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_172,bus_0977-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_173,bus_0154-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_174,bus_0063-s,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_175,bus_0983-r,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_176,bus_0356-r,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_177,bus_0905-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_178,bus_1030-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_179,bus_1014-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_180,bus_0968-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_181,bus_0535-l,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_182,bus_0308-r,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_183,bus_0338-l,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_184,bus_0860-l,U-Systems @10-14MHz,malignant,True,todas,3
+blind_185,bus_0037-s,GE Logiq 7 @10-14MHz,malignant,False,30,215
+blind_186,bus_0813-s,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_187,bus_1013-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_188,bus_0625-l,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_189,bus_0053-r,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_190,bus_1052-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_191,bus_1022-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_192,bus_0837-s,GE Logiq 5 @10-12MHz,benign,True,15,563
+blind_193,bus_0994-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_194,bus_0291-r,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_195,bus_0127-s,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_196,bus_0134-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_197,bus_0103-s,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_198,bus_0002-r,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_199,bus_1062-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_200,bus_0204-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_201,bus_0348-r,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_202,bus_0999-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_203,bus_0113-s,GE Logiq 7 @10-14MHz,benign,True,15,138
+blind_204,bus_0850-r,U-Systems @10-14MHz,benign,True,todas,6
+blind_205,bus_0342-l,GE Logiq 7 @10-14MHz,malignant,True,15,70
+blind_206,bus_0896-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_207,bus_0844-s,GE Logiq 5 @10-12MHz,benign,False,todas,3
+blind_208,bus_1025-r,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_209,bus_1032-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_210,bus_1047-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_211,bus_1009-l,Toshiba Aplio 300 @12-14 MHz,malignant,False,35,68
+blind_212,bus_0926-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_213,bus_1041-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_214,bus_1030-l,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_215,bus_0079-l,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_216,bus_0507-r,GE Logiq 5 @10-12MHz,malignant,True,15,242
+blind_217,bus_0276-r,GE Logiq 7 @10-14MHz,benign,False,30,479
+blind_218,bus_1006-r,Toshiba Aplio 300 @12-14 MHz,benign,False,35,71
+blind_219,bus_0964-r,GE Logiq 7 @10-14MHz,benign,False,30,479

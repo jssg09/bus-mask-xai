@@ -28,6 +28,7 @@ reproducir los hallazgos sin tener que volver a ejecutar nada.
 | `marker_predictive_power.csv` | `python -m src.data.marker_predictive_power` | capacidad predictiva de rasgos de marca sobre Pathology (tarea 2, ver sección dedicada) |
 | `marker_sensitivity_probe.csv` | `python -m src.data.marker_sensitivity_probe` | sensibilidad de un clasificador a eliminar las marcas, con control placebo (tarea 3, ver sección dedicada) |
 | `marker_identity_spotcheck/` | `python -m src.data.marker_identity_spotcheck` | auditoría visual manual: ¿la marca más cercana a la máscara es realmente una cruz de calibre? (ver sección dedicada) |
+| `caliper_blind_labeling/` | `python -m src.data.caliper_blind_labeling` | conjunto ciego (219 imágenes, sin metadatos ni overlays) para que el usuario etiquete manualmente presente/ausente/ambiguo (parte 1 de la auditoría de elegibilidad, ver sección dedicada) |
 
 ## Incidencia resuelta: `dimension_mismatch` (4 imágenes)
 
@@ -340,6 +341,56 @@ usuario si se prioriza frente a otras líneas de trabajo, dado que la
 propia revisión visual de esta auditoría muestra que distinguir cruz de
 reflector no es trivial ni siquiera para un ojo humano en varias de las
 20 muestras.
+
+### Auditoría de elegibilidad para una subcohorte sin calipers visibles (2026-10-14) — EN CURSO
+
+Alternativa al inpainting propuesta por el usuario: en vez de corregir las
+marcas, estudiar si se puede construir una subcohorte de BUS-BRA sin
+calipers visibles y usarla como posible conjunto **principal** (no solo de
+sensibilidad) para Q1/Q2. Protocolo acordado en 5 partes antes de
+implementar nada (propuesto por el agente, aprobado parcialmente por el
+usuario el mismo día):
+
+1. **Etiquetado manual ciego** presente/ausente/ambiguo, muestra
+   estratificada por Device × Pathology × resultado del detector actual
+   (`has_blob`). Aprobado por el usuario. **Implementado**:
+   `src/data/caliper_blind_labeling.py` genera 219 imágenes (copias
+   anónimas `blind_NNN.png`, sin nombre original, sin Device/Pathology/
+   BIRADS visibles, orden aleatorio) en `caliper_blind_labeling/images/`,
+   una plantilla `labeling_template.csv` para rellenar, y una clave
+   `key_NO_ABRIR_hasta_etiquetar.csv` que **no debe consultarse** hasta
+   terminar de etiquetar (para no sesgar el juicio humano). Reparto por
+   celda (mayor peso en Toshiba y GE Logiq 7 "ausente", las celdas más
+   críticas para la subcohorte candidata): ver `CELL_TARGETS` en el
+   script. Los casos `ambiguo` los revisará y clasificará el propio
+   usuario manualmente (no se aplica una regla por defecto).
+2. Evaluar sensibilidad/especificidad/VPP/VPN del detector actual frente a
+   esas etiquetas, y decidir si compensa un filtro geométrico — **pendiente**,
+   una vez haya etiquetas.
+3. Construir la subcohorte sin usar la máscara para seleccionar (solo
+   para describir después) — **pendiente**.
+4. Análisis de representatividad (Device/Pathology/BIRADS/histología/
+   características de lesión) — **pendiente**.
+5. Estimación de tamaño disponible y de errores/falsos negativos
+   esperados para Q2 — cálculo preliminar ya hecho con el detector sin
+   calibrar: 839 imágenes / 448 pacientes candidatos (cota superior,
+   bajará tras el etiquetado), con un sesgo fuerte hacia GE Logiq 7/Toshiba
+   y una reducción del 54% en pacientes malignos disponibles frente al
+   dataset completo. Detalle completo en la conversación del 2026-10-14.
+
+**Pregunta abierta, a confirmar cuando termine esta auditoría**: ¿cuántas
+imágenes "limpias" tenemos en BUS-BRA frente a BrEaST? Lectura
+preliminar, sin verificar: BrEaST declara en su propio paper (Pawłowska
+et al., 2024) haber eliminado calibres/pictogramas/texto de las 256
+imágenes antes de publicar — si esa afirmación es cierta, BrEaST aportaría
+~100% de imágenes limpias (256/256) frente al ~44,8% pre-auditoría de
+BUS-BRA (839/1875), aunque en términos absolutos BUS-BRA seguiría
+aportando más imágenes limpias (839 vs 256). Esta cifra de BrEaST es una
+afirmación de los autores **sin verificar por nosotros** — dado que ya
+hemos refutado una afirmación de preprocesado similar (Diptho et al.), no
+debería darse por buena sin al menos una comprobación visual ligera,
+pendiente de hacer después de cerrar esta auditoría (BrEaST sigue
+congelado mientras tanto).
 
 ### Evaluación completa del riesgo de atajo de aprendizaje (2026-10-14)
 
