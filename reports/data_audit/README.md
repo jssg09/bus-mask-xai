@@ -23,6 +23,7 @@ reproducir los hallazgos sin tener que volver a ejecutar nada.
 | `marker_mask_review/*.png` | `python -m src.data.marker_mask_correlation` (función `render_review_example`) | comprobación visual de que el heurístico detecta marcas reales, no ruido |
 | `caliper_treatment_experiment/` | `python -m src.data.caliper_treatment_experiment` | experimento completo de tratamiento (ver sección dedicada más abajo) |
 | `intensity_threshold_tradeoff/*.png` | `python -m src.data.intensity_threshold_tradeoff` | ejemplo de por qué ningún umbral de intensidad global suprime la marca sin dañar tejido/lesión (ver sección dedicada) |
+| `marker_pathology_bias.csv` | `python -m src.data.marker_pathology_bias` | ¿las marcas se reparten distinto entre benigno/maligno? (ver sección dedicada) |
 
 ## Incidencia resuelta: `dimension_mismatch` (4 imágenes)
 
@@ -270,6 +271,89 @@ solución y refuerza que la única vía con sentido es una detección
 `marker_mask_correlation.py`) seguida de una corrección localizada
 (inpainting) o de un tratamiento específico en el pipeline de
 entrenamiento — no un ajuste global de contraste.
+
+### Qué dice realmente Diptho et al. (2026) sobre las marcas (2026-10-14)
+
+El usuario preguntó por "Cross-Dataset Evaluation of the Lightweight YOLO
+Family for Breast Ultrasound Lesion Segmentation..." (DOI
+10.3390/ndt4030028) creyendo que era un paper distinto. **Es exactamente el
+mismo Diptho et al. (2026) ya analizado** en la sección "Experimento de
+tratamiento" (mismos autores, mismo DOI, misma sección 3.5). No hay un
+paper nuevo que leer; esto es una relectura dirigida de ese mismo texto
+completo para responder a la pregunta: ¿tratan de verdad las marcas?
+
+Tarea del paper: segmentación/detección de instancias con YOLO (5
+arquitecturas ligeras), entrenando SOLO con BUS-BRA (split 80/10/10 por
+paciente, `StratifiedGroupKFold`) y evaluando externamente en BUS-UCLM.
+Cada instancia detectada lleva una etiqueta benigno/maligno tomada de los
+metadatos de BUS-BRA, así que el riesgo de atajo no es solo de
+localización (encontrar la lesión) sino también de **clasificación**
+(acertar benigno/maligno) si la marca correlaciona con la clase.
+
+Confirmado leyendo el texto completo (§3.5 y §5.5 Limitations):
+- El único tratamiento de las marcas es el preprocesado de percentil-clip +
+  CLAHE, con la misma frase ya citada y nunca demostrada: *"Percentile
+  clipping suppresses extreme intensity values associated with calipers,
+  annotation overlays, and transducer artifacts"*. Sin cita, sin
+  experimento de verificación propio — y ya demostramos experimentalmente
+  (sección anterior) que esta afirmación es falsa: el 100% de los píxeles
+  de marca siguen saturados tras ese preprocesado.
+- La sección 5.5 "Limitations and Future Work" (seis limitaciones
+  numeradas, bastante exhaustiva en otros aspectos: varianza entre
+  semillas, tamaño del test externo, umbral fijo de confianza, alcance de
+  Optuna, benchmarking de CPU, ausencia de comparación con U-Net/Mask
+  R-CNN) **no menciona en ningún momento** el riesgo de atajo de
+  aprendizaje por marcas/calibres ni lo trata como limitación.
+- El análisis de Grad-CAM++ (§5.4) es cualitativo, no cuantitativo (sin
+  pointing-game ni deletion test, según ellos mismos admiten), y se limita
+  a ejemplos correctamente detectados de una sola arquitectura — no está
+  diseñado para detectar ni descartar este atajo.
+
+**Conclusión**: el paper no verifica ni discute el riesgo; simplemente
+asume (incorrectamente, según nuestro experimento) que su preprocesado lo
+resuelve. Esto no invalida sus resultados principales (la degradación
+interna→externa que reportan es consistente con otros mecanismos: cambio
+de dominio/escáner, tamaño de lesión, etc.), pero sí significa que **no
+hay garantía en su metodología** de que el modelo no esté usando la marca
+como atajo, ni de localización ni de clasificación.
+
+### ¿Las marcas están sesgadas hacia benigno o hacia maligno? (2026-10-14)
+
+Pregunta del usuario: si las marcas aparecieran mayoritariamente en una
+sola clase, un clasificador podría usar su mera presencia como atajo de
+clasificación; si están repartidas de forma pareja, ese atajo concreto no
+existe (aunque el atajo de *localización* ya cuantificado sigue siendo
+independiente de esto). Cruce de `bus_bra_marker_mask_distance.csv` con la
+columna `Pathology` de `bus_data.csv`, a nivel de imagen (1268 benignas,
+607 malignas) — `src/data/marker_pathology_bias.py`, resultado en
+`marker_pathology_bias.csv`:
+
+| Métrica | Benigno | Maligno | χ² (1 g.l.) |
+|---|---|---|---|
+| % con ≥1 blob candidato | 55,8% | 51,9% | 2,47 (n.s., p≈0,12) |
+| % con blob a ≤5px de la máscara | 26,0% | 22,7% | 2,37 (n.s., p≈0,12) |
+| % con blob **dentro** de la máscara (dist=0) | 5,4% | **9,6%** | **11,51 (p<0,001)** |
+
+**Lectura**: la presencia general de marcas y su cercanía moderada (≤5px)
+a la lesión son parecidas entre clases — no hay indicio fuerte de que la
+mera presencia de una marca sea un atajo de clasificación útil. Pero hay
+una asimetría real y estadísticamente significativa en el caso más
+extremo: una marca cae **literalmente dentro** del contorno de la lesión
+casi el doble de veces en malignos (9,6%, 58/607) que en benignos (5,4%,
+68/1268). Es plausible clínicamente (lesiones malignas, con biopsia,
+posiblemente miden/marcan con más precisión el centro del nódulo), pero no
+deja de ser una correlación real entre una marca grabada en píxel y la
+etiqueta de clase. Es una magnitud moderada, no dominante (sigue sin marca
+dentro el 90%+ de ambas clases), pero sí añade un segundo vector de atajo
+de clasificación, además del ya conocido de localización, concentrado
+en la cola de casos "marca justo sobre el tumor".
+
+**Implicación para Q1/Q2**: esto refuerza (no cambia) la recomendación ya
+dada — la mitigación necesaria no es ajustar contraste global (ya
+descartado) sino detección espacial + corrección localizada o enmascarado
+en entrenamiento, y conviene vigilar específicamente el subconjunto
+"marca dentro de la máscara" al interpretar métricas por clase (sensibilidad
+en malignos en particular), no solo las métricas de localización global.
 
 ## Limitación conocida: duplicados visuales (`near_duplicates`)
 
