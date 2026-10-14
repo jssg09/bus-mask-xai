@@ -355,6 +355,45 @@ en entrenamiento, y conviene vigilar específicamente el subconjunto
 "marca dentro de la máscara" al interpretar métricas por clase (sensibilidad
 en malignos en particular), no solo las métricas de localización global.
 
+### El paper original de BUS-BRA no menciona las marcas en ningún sitio (2026-10-14)
+
+El usuario preguntó si el paper de Gómez-Flores et al. (2024, el propio
+paper del dataset, no el de Diptho) discute las cruces de calibre/texto —
+¿son deliberadas? ¿las imágenes marcadas se reservan para test? Releído el
+PDF completo (14 páginas) buscando explícitamente "caliper", "pictogram",
+"marker", "frame", "crop", "split", etc.:
+
+- **"Caliper" y "pictogram" no aparecen ni una sola vez en todo el texto.**
+  Ninguna mención en métodos, resultados, discusión ni limitaciones.
+- La única limpieza de imagen que describen (§2.2.2) es "manually
+  eliminating the **frame** around the ultrasound image that contained
+  sensitive information and metadata" — solo el marco exterior
+  identificativo, nada dentro de la región activa donde están las marcas.
+- La partición train/test (§2.2.4) es aleatoria estratificada por
+  Pathology a nivel de paciente (Case), **sin ningún criterio de calidad de
+  imagen ni de presencia de marcas** — descarta la hipótesis de que las
+  imágenes marcadas se reservaran a propósito para test/evaluación.
+- Las dos únicas limitaciones que admiten (§4.1) son: no incluir BI-RADS
+  categoría 1 (sin lesión), y que el BI-RADS depende de un único
+  especialista (sesgo inter-observador). Nada sobre marcas o atajos de
+  aprendizaje.
+- **Dato nuevo relevante**: su propio baseline de clasificación
+  (ResNet18/50, §2.3.1) recorta cada imagen a una ROI usando el bounding
+  box de la máscara **ground-truth** antes de clasificar benigno/maligno —
+  exactamente la alternativa que nosotros mismos descartamos para Q1 por
+  dar localización gratis. Como las marcas colocalizan con el borde de la
+  lesión, ese recorte no las elimina, las concentra más. Su baseline de
+  *segmentación*, en cambio, sí usa la imagen completa sin recortar, con
+  las marcas intactas y sin tratamiento alguno.
+
+**Conclusión**: el hallazgo de marcas grabadas no es una omisión nuestra ni
+algo contemplado por los autores — es un artefacto real del dataset,
+ausente de su discusión. Es coherente con que sean calibres clínicos
+reales (el sonografista los coloca al medir la lesión durante el examen
+rutinario, y la imagen se archiva ya con ellos quemados), no un artificio
+introducido por BUS-BRA; su anonimizado se limitó a proteger identidad, no
+a limpiar contenido diagnóstico dentro de la imagen.
+
 ## Limitación conocida: duplicados visuales (`near_duplicates`)
 
 El hash perceptual (average hash 8×8) usado para detectar posibles
