@@ -364,19 +364,82 @@ usuario el mismo día):
    críticas para la subcohorte candidata): ver `CELL_TARGETS` en el
    script. Los casos `ambiguo` los revisará y clasificará el propio
    usuario manualmente (no se aplica una regla por defecto).
+   **Progreso (2026-10-14): 100/219 revisadas por el usuario.**
 2. Evaluar sensibilidad/especificidad/VPP/VPN del detector actual frente a
-   esas etiquetas, y decidir si compensa un filtro geométrico — **pendiente**,
-   una vez haya etiquetas.
+   esas etiquetas, y decidir si compensa un filtro geométrico — **hecho
+   con los 100 primeros casos, resultado concluyente** (ver más abajo):
+   **NO compensa un filtro geométrico, el problema real es el umbral de
+   intensidad absoluto**, y la VPN es demasiado baja para sostener la
+   subcohorte tal como estaba planteada.
 3. Construir la subcohorte sin usar la máscara para seleccionar (solo
-   para describir después) — **pendiente**.
+   para describir después) — **en pausa**: no tiene sentido construirla
+   con el detector actual dado el resultado de la parte 2; requiere antes
+   corregir el detector o replantear el alcance.
 4. Análisis de representatividad (Device/Pathology/BIRADS/histología/
-   características de lesión) — **pendiente**.
+   características de lesión) — **pendiente**, bloqueado por la parte 3.
 5. Estimación de tamaño disponible y de errores/falsos negativos
-   esperados para Q2 — cálculo preliminar ya hecho con el detector sin
-   calibrar: 839 imágenes / 448 pacientes candidatos (cota superior,
-   bajará tras el etiquetado), con un sesgo fuerte hacia GE Logiq 7/Toshiba
-   y una reducción del 54% en pacientes malignos disponibles frente al
-   dataset completo. Detalle completo en la conversación del 2026-10-14.
+   esperados para Q2 — el cálculo preliminar de 839 imágenes/448
+   pacientes (hecho con el detector sin calibrar) **queda invalidado**
+   por el hallazgo de la parte 2: se basaba en confiar en los "ausente"
+   del detector, y acabamos de medir que la mayoría de esos "ausente"
+   son en realidad falsos negativos.
+
+#### Resultado de la parte 2 (2026-10-14, con 100/219 etiquetas): el detector NO sirve como filtro negativo
+
+Matriz de confusión (etiqueta humana × resultado del detector), sobre las
+100 imágenes revisadas hasta ahora:
+
+| | Detector dice "ausente" (n=67) | Detector dice "presente" (n=33) |
+|---|---|---|
+| Humano: ausente | 24 | 6 |
+| Humano: ambiguo | 6 | 1 |
+| Humano: presente | **37** | 26 |
+
+**VPN (fiabilidad de un "ausente" del detector) = 35,8%** (banda
+conservadora, ambiguo→presente; IC95% 25,4%-47,8%) — muy por debajo del
+95% que haría falta para construir una subcohorte fiándose del detector.
+Sensibilidad global 38,6%, especificidad 80%, VPP 81,8%: el detector casi
+nunca se equivoca cuando dice "presente", pero falla **la mayoría de las
+veces** que dice "ausente".
+
+Por aparato (VPN de los "ausente", banda conservadora):
+
+| Device | n revisadas | VPN | IC95% |
+|---|---|---|---|
+| GE Logiq 7 | 24 | 29,2% | 14,9%-49,2% |
+| Toshiba Aplio 300 | 30 | 23,3% | 11,8%-40,9% |
+| U-Systems | 10 | 100,0% | 72,2%-100% |
+| GE Logiq 5 | 3 | 0,0% | — (n casi nulo, apenas aporta a la subcohorte) |
+
+**Esto corrige un hallazgo previo**: habíamos reportado que Toshiba Aplio
+300 tenía "0% de marcas" porque el detector nunca disparaba en sus 139
+imágenes. Con etiquetado humano ciego, el 57% de la muestra Toshiba
+revisada tiene de hecho un caliper claramente visible. **No es que
+Toshiba no tenga marcas — es que el detector es ciego en ese aparato.**
+
+**Diagnóstico de la causa** (inspeccionado directamente en píxeles):
+en varios casos de GE Logiq 7 marcados "presente" por el humano pero
+"ausente" por el detector, la intensidad **máxima de toda la imagen**
+(no solo del caliper) es 232, 213, 217 — por debajo del umbral fijo de
+250 que usa el detector. **No es un problema de forma** (cruz vs texto vs
+reflector, que era la otra hipótesis del protocolo); es que el **umbral
+absoluto de brillo es demasiado alto para el rango dinámico de estos
+aparatos/imágenes concretas**. Un filtro geométrico no arregla esto —
+haría falta un umbral relativo/adaptativo por imagen (p. ej. percentil
+alto de esa imagen en vez de un valor fijo de 250), combinado con el
+filtro de forma para no heredar el problema de GE Logiq 5 (donde ya
+vimos que un umbral relativo sobre-detecta texto).
+
+**¿Son suficientes 100 revisiones?** Sí, para esta conclusión concreta:
+el intervalo de confianza ya descarta con holgura cualquier escenario de
+VPN aceptable (el límite superior del IC95% global es 47,8%, muy lejos
+del 95% necesario) y la causa está diagnosticada directamente en los
+píxeles, no es una cuestión de más muestra. Revisar las 119 restantes
+afinaría las cifras exactas por aparato pero no cambiaría la conclusión
+cualitativa. Decisión pendiente del usuario: ¿terminar las 119 igualmente
+(para tener cifras finales limpias y documentadas), o pasar directamente
+a rediseñar el detector (umbral adaptativo + forma) antes de retomar la
+construcción de la subcohorte?
 
 **Pregunta abierta, a confirmar cuando termine esta auditoría**: ¿cuántas
 imágenes "limpias" tenemos en BUS-BRA frente a BrEaST? Lectura
