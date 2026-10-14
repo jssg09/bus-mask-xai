@@ -22,6 +22,7 @@ reproducir los hallazgos sin tener que volver a ejecutar nada.
 | `bus_bra_marker_mask_distance.csv` | `python -m src.data.marker_mask_correlation` | distancia de cada marca brillante candidata a la máscara, para las 1.875 imágenes |
 | `marker_mask_review/*.png` | `python -m src.data.marker_mask_correlation` (función `render_review_example`) | comprobación visual de que el heurístico detecta marcas reales, no ruido |
 | `caliper_treatment_experiment/` | `python -m src.data.caliper_treatment_experiment` | experimento completo de tratamiento (ver sección dedicada más abajo) |
+| `intensity_threshold_tradeoff/*.png` | `python -m src.data.intensity_threshold_tradeoff` | ejemplo de por qué ningún umbral de intensidad global suprime la marca sin dañar tejido/lesión (ver sección dedicada) |
 
 ## Incidencia resuelta: `dimension_mismatch` (4 imágenes)
 
@@ -210,6 +211,65 @@ grabadas**. Sirve para realzar contraste diagnóstico general, pero cualquier
 estrategia de mitigación real (detección + inpainting dirigido, o
 enmascarado en entrenamiento) sigue siendo necesaria si se quiere usar este
 dataset para los ejes Q1/Q2 con garantías.
+
+### Por qué el recorte de percentiles no puede funcionar (2026-10-14)
+
+El usuario preguntó, con buen criterio, qué intensidad habría que recortar
+para eliminar de verdad la marca. Análisis sobre `bus_0752-s`
+(474×568 = 269.232 píxeles): la cruz de calibre más cercana a la lesión
+ocupa solo **11 píxeles**, con intensidad 252-255 (prácticamente blanco
+puro). El percentil 99,8 de **toda la imagen** ya vale 255 por sí solo —
+es decir, al menos el 0,2% de los píxeles de la imagen (~540) ya son blanco
+puro antes de tocar nada.
+
+**Razón conceptual, no solo empírica**: el recorte de percentiles seguido
+de reescalado siempre mapea los píxeles más brillantes de la imagen a 255,
+sea cual sea el percentil elegido — por definición, "recortar en el
+percentil P y reescalar" fuerza a que el valor del percentil P se convierta
+en el nuevo techo (255). Nunca "apaga" el extremo superior; solo decide qué
+valor bruto pasa a ocupar ese techo. Para que una marca deje de verse
+blanca pura haría falta algo distinto: recortar (capar) el valor **sin**
+reescalarlo después al máximo, y hacerlo por debajo de la intensidad propia
+de la marca (aquí, por debajo de 252).
+
+**Y ahí aparece el problema real**, medido en esta misma imagen:
+
+| Umbral | Píxeles totales ≥ umbral | ...en la marca (de 11) | ...dentro de la lesión (de 13.978) | ...en el resto del tejido |
+|---|---|---|---|---|
+| 252 (mínimo de la marca) | 1.309 | 11 | 2 (0,01%) | 1.296 |
+| 230 | 2.368 | 11 | 22 (0,16%) | 2.335 |
+| 200 | 5.433 | 11 | 82 (0,59%) | 5.340 |
+| 150 | 20.107 | 11 | 183 (1,31%) | 19.913 |
+
+Incluso al umbral más ajustado posible (252, el propio mínimo de la marca),
+ya se capturan **1.296 píxeles ajenos a la marca** en el resto de la imagen
+— de hecho, esta única imagen tiene **55 componentes brillantes aisladas**
+distintas a intensidad ≥250 (la mayoría, trazos de las letras del texto
+grabado: "1", "2", "3H", "MAMA ESQ RETROAREOLAR", "D 15.0MM 7.3MM"). Un
+umbral de intensidad no distingue "la marca que quiero quitar" de
+"cualquier otro trazo igual de blanco en la imagen". Y según se baja el
+umbral para intentar capturar marcas menos nítidas (antialiasing, bordes),
+se empieza a destruir señal real de la lesión: al bajar a 150, ya se ve
+afectado el 1,3% de los píxeles del tumor.
+
+Comprobación visual —
+[intensity_threshold_tradeoff/bus_0752-s_threshold_tradeoff.png](intensity_threshold_tradeoff/bus_0752-s_threshold_tradeoff.png)
+(rojo = se recortaría fuera de la lesión, cian = se recortaría dentro de la
+lesión, verde = contorno real): a umbral ≥200 ya aparece speckle de tejido
+recortado por toda la imagen, no solo texto; a umbral ≥150 se pierde la
+mayor parte del contraste diagnóstico de la imagen completa.
+
+**Conclusión**: ningún umbral de intensidad global (percentil o fijo)
+puede suprimir selectivamente las marcas sin dañar señal real, porque
+marca y tejido brillante comparten el mismo rango de intensidad y solo se
+distinguen por **forma y contexto espacial** (una cruz pequeña y aislada,
+trazos de texto con geometría de letra), no por su valor de píxel. Esto
+descarta cualquier variante de "ajustar mejor los percentiles" como
+solución y refuerza que la única vía con sentido es una detección
+**espacial** dirigida (forma/tamaño/aislamiento, como ya hace
+`marker_mask_correlation.py`) seguida de una corrección localizada
+(inpainting) o de un tratamiento específico en el pipeline de
+entrenamiento — no un ajuste global de contraste.
 
 ## Limitación conocida: duplicados visuales (`near_duplicates`)
 
