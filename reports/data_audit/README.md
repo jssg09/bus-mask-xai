@@ -24,6 +24,9 @@ reproducir los hallazgos sin tener que volver a ejecutar nada.
 | `caliper_treatment_experiment/` | `python -m src.data.caliper_treatment_experiment` | experimento completo de tratamiento (ver sección dedicada más abajo) |
 | `intensity_threshold_tradeoff/*.png` | `python -m src.data.intensity_threshold_tradeoff` | ejemplo de por qué ningún umbral de intensidad global suprime la marca sin dañar tejido/lesión (ver sección dedicada) |
 | `marker_pathology_bias.csv` | `python -m src.data.marker_pathology_bias` | ¿las marcas se reparten distinto entre benigno/maligno? (ver sección dedicada) |
+| `marker_characterization_by_{pathology,device,birads}.csv` | `python -m src.data.marker_characterization` | caracterización completa de las marcas (tarea 1, ver sección dedicada) |
+| `marker_predictive_power.csv` | `python -m src.data.marker_predictive_power` | capacidad predictiva de rasgos de marca sobre Pathology (tarea 2, ver sección dedicada) |
+| `marker_sensitivity_probe.csv` | `python -m src.data.marker_sensitivity_probe` | sensibilidad de un clasificador a eliminar las marcas, con control placebo (tarea 3, ver sección dedicada) |
 
 ## Incidencia resuelta: `dimension_mismatch` (4 imágenes)
 
@@ -271,6 +274,140 @@ solución y refuerza que la única vía con sentido es una detección
 `marker_mask_correlation.py`) seguida de una corrección localizada
 (inpainting) o de un tratamiento específico en el pipeline de
 entrenamiento — no un ajuste global de contraste.
+
+### Evaluación completa del riesgo de atajo de aprendizaje (2026-10-14)
+
+El usuario encargó tres tareas concretas para decidir si el riesgo de las
+marcas es manejable o exige replantear el dataset. Las tres están
+implementadas, ejecutadas y versionadas (`src/data/marker_characterization.py`,
+`marker_predictive_power.py`, `marker_sensitivity_probe.py`). Solo lectura:
+ninguna imagen ni etiqueta original se modifica; las intervenciones de la
+tarea 3 se hacen sobre copias en memoria, nunca sobre `data/raw/`.
+
+#### Tarea 1 — Caracterización
+
+Sobre las 1.875 imágenes reales (test de independencia chi-cuadrado y
+Kruskal-Wallis, scipy):
+
+| Variable | Resultado |
+|---|---|
+| % imágenes con ≥1 marca candidata | 54,5% (1022/1875) |
+| % con marca a ≤5px de la máscara | 25,0% (468/1875) |
+| % con marca literalmente dentro de la máscara | 6,7% (126/1875) |
+| Marcas individuales detectadas en total | 44.386 (de ellas, 0,5% caen dentro de alguna máscara) |
+
+Asociación con **Pathology**: presencia general no significativa
+(chi2=2,32, p=0,128); pero "marca dentro de la máscara" sí (chi2=10,85,
+p=0,001) — coherente con el hallazgo ya documentado (9,6% maligno vs 5,4%
+benigno).
+
+Asociación con **Device**: **enorme** (chi2 para presencia = 1190,3,
+p<0,0001; Kruskal-Wallis para nº de marcas, H=1475,3, p<0,0001). GE Logiq 5
+tiene marca en el 99,5% de sus imágenes con una media de **53 marcas por
+imagen**; GE Logiq 7 solo el 23,1% (media 1,8); Toshiba Aplio 300 el
+**0%** (ninguna de sus 139 imágenes tiene marca detectada); U-Systems el
+36% (media 0,6). Comprobado visualmente (`marker_mask_review/bus_0358-l_*`,
+`bus_0359-r_*`): en GE Logiq 5 la inmensa mayoría de esas ~53 marcas por
+imagen son **trazos de texto** (cuadrante de mama, logo "GE", valores
+numéricos), no cruces de calibre — el heurístico de blobs brillantes sigue
+sin distinguir ambos tipos, así que esta cifra caracteriza "marcas
+candidatas" en sentido amplio, no calibres verificados uno a uno. El
+Device también correlaciona con Pathology (chi2=21,19, p<0,0001; Toshiba
+tiene más proporción de malignos, 48,9%, que los dos GE, ~31%) — un
+**confusor real** que la tarea 2 controla explícitamente.
+
+Asociación con **BIRADS**: también significativa (presencia chi2=121,5,
+p<0,0001; "dentro de la máscara" chi2=16,19, p=0,001). La categoría 5
+("altamente sugestiva de malignidad") tiene la tasa más alta de marca
+dentro de la máscara (14,0%), frente a 5,0-6,8% en las categorías 2-4 — un
+patrón dosis-respuesta coherente con el hallazgo por Pathology.
+
+#### Tarea 2 — Capacidad predictiva
+
+Tres modelos de regresión logística, validación cruzada agrupada por
+paciente (GroupKFold, 5 folds) + test de permutación a nivel de
+**paciente** (barajar qué Case recibe qué Pathology, 200 repeticiones,
+para no romper que ambas imágenes de un caso comparten clase):
+
+| Modelo | Variables | AUC observado | AUC nulo (media) | p-valor |
+|---|---|---|---|---|
+| A | solo Device (one-hot) | 0,497 | 0,501 | 0,577 (n.s.) |
+| B | solo rasgos de marca (presencia, nº, área, distancia, posición, separación) | 0,547 | 0,501 | 0,015 |
+| C | marca + Device | 0,575 | 0,500 | 0,005 |
+
+El Device por sí solo **no** predice la clase de forma generalizable
+(AUC≈0,50 fuera de muestra, pese a la asociación marginal de la tarea 1 —
+un efecto demasiado pequeño y ruidoso para explotarlo). Los rasgos de
+marca **sí** superan el azar, aunque con un efecto modesto (AUC 0,55).
+Combinando marca+Device sube a 0,575. Los coeficientes más influyentes del
+modelo B: `has_blob` (negativo: los malignos tienen algo menos de
+presencia general de marca), `min_dist_norm` (negativo: cuanto más cerca
+está la marca de la máscara, más probable es maligno) y
+`max_pairwise_separation_norm` (positivo). Conclusión: hay una vía de
+atajo de **clasificación** real pero débil, concentrada en la señal de
+cercanía/colocalización, no en la mera presencia o cantidad de marcas.
+
+#### Tarea 3 — Evaluación de sensibilidad
+
+Se entrenó un clasificador de sondeo (bosque aleatorio sobre rasgos
+clásicos de textura GLCM, intensidad y forma/contraste de la lesión;
+**no** es el modelo final de Q1/Q2, que sigue pendiente de protocolo) con
+partición por paciente (70/30, 744/320 pacientes). AUC en test: **0,899**
+— cifra que hay que leer con cautela: las variables de forma (área,
+aspect ratio, compacidad) se calculan directamente sobre la **máscara
+ground-truth**, igual que el propio baseline de clasificación de
+Gómez-Flores et al. que ya criticamos por dar localización gratis; este
+sondeo asume que el modelo YA sabe dónde está la lesión, así que no dice
+nada sobre si un modelo que tiene que encontrarla por sí mismo (como un
+detector/segmentador real) usaría las marcas para localizarla.
+
+Sobre las 314 imágenes de test con alguna marca candidata (313 con hueco
+válido para el parche placebo), se comparó la predicción original frente
+a dos intervenciones — inpainting restringido a la máscara exacta de cada
+marca, y un placebo del mismo área en fondo lejos de lesión y marca real
+(para aislar el efecto específico de la marca del efecto genérico de
+"editar píxeles cualquiera"):
+
+| Intervención | Delta probabilidad (media / mediana) | % predicciones que cambian de clase | Wilcoxon vs 0 |
+|---|---|---|---|
+| Quitar marca real | +0,0026 / +0,0018 | 0,6% (2/313) | p<0,0001 |
+| Placebo | -0,0001 / +0,0000 | 0,3% (1/313) | p=0,233 (n.s.) |
+| Marca vs placebo (pareado) | — | — | p<0,0001 |
+
+Las predicciones no están saturadas (mediana 0,21; 23% de los casos en la
+zona de incertidumbre 0,3-0,7), así que la falta de movimiento no es un
+simple efecto techo/suelo. Lectura: el efecto de quitar la marca es
+**estadísticamente distinguible de cero y del placebo** (gracias al
+tamaño de muestra), pero su magnitud es **prácticamente insignificante**
+(variación media de 0,26 puntos porcentuales en la probabilidad, 2 de 313
+predicciones cambian de clase). Para este clasificador concreto —que ya
+tiene acceso privilegiado a la máscara real— las marcas no son una
+palanca de decisión relevante.
+
+#### Decisión según el marco acordado con el usuario
+
+De las tres situaciones que planteó el usuario, la evidencia encaja con
+la **segunda**: las marcas son frecuentes (54,5%) y colocalizan con la
+lesión (25% ≤5px, 6,7% dentro), pero no "codifican malignidad" de forma
+decisiva (tarea 2: señal real pero débil, AUC 0,55-0,58) ni mueven de
+forma relevante las predicciones de un clasificador que ya conoce la
+lesión (tarea 3: efecto real pero ínfimo). No se cumple la primera
+situación (las marcas no son escasas) ni la tercera con claridad (ni la
+geometría predice la clase de forma decisiva, ni el modelo de sondeo
+depende de ellas de forma considerable).
+
+**Conclusión**: BUS-BRA sigue siendo defendible para Q1/Q2, pero el
+riesgo de **localización** (no de clasificación) para Q1 es real y
+exige mitigación obligatoria antes de entrenar cualquier modelo de
+segmentación — detección espacial dirigida + corrección localizada o
+enmascarado en entrenamiento, tal como ya se recomendaba. Se añaden dos
+puntos de vigilancia nuevos y concretos: (1) el Device es un confusor
+fuerte en la cantidad de marcas y tiene asociación propia (débil) con
+Pathology — conviene estratificar/monitorizar por Device en splits y en
+el análisis de errores; (2) la subpoblación "marca dentro de la máscara"
+(6,7% del total, pero 14,0% en BIRADS 5 y 9,6% en malignos) es la cola de
+mayor riesgo real y merece seguimiento específico de sensibilidad en
+malignos al evaluar cualquier mitigación futura.
 
 ### Qué dice realmente Diptho et al. (2026) sobre las marcas (2026-10-14)
 
