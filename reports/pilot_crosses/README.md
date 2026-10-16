@@ -97,8 +97,25 @@ e imágenes tratadas: no versionados por tamaño, se regeneran con `python -m sr
 **Revisión ciega del residuo** (`blind_review/revisar_residuo.html`): las 40 imágenes de desarrollo
 con el tratamiento desplegable completo (T+R, telea), mezcladas las que tenían cruces con las que
 solo reciben R, sin original y en orden aleatorio. Por imagen: residuo de cruz, de símbolos y
-artefacto visible (sí/no/dudoso). La clave (`key_NO_ABRIR_hasta_revisar.csv`) no se abre hasta
-tener las dos revisiones.
+artefacto visible (sí/no/dudoso).
+
+Resultado del primer revisor (usuario, `python -m src.pilot.blind_review_analysis`):
+
+| | Tenía cruces (n=24) | Solo relleno R (n=16) |
+|---|---|---|
+| Queda cruz: sí / dudoso | 7 / 3 (29 % / 42 % con dudosos) | 1 / 1 |
+| Quedan dígitos | 6 (25 %) | 0 |
+| Artefacto: sí / dudoso | 10 / 4 (42 % / 58 %) | **0 / 0** |
+
+De las 78 marcas del revisor, 53 caen en sitios tratados, 2 en ediciones aleatorias y 23 fuera de
+toda edición (17 en una sola imagen Toshiba con texto no anotado). **T no supera los criterios de
+la nota** (≥ 95 % sin residuo). Causas vistas en los recortes: calibres con adornos que el ajuste en
+`+`/`x` no cubre (círculos, ⊕/⊗, muescas, puntos), dígitos borrados a medias y cruces cortadas por
+el borde de la imagen. Además, **el relleno R no camufla los sitios tratados**: el revisor no vio
+ninguna edición aleatoria, pero sí la mitad de los sitios tratados, que están en el borde de la
+lesión, son más grandes y tienen restos. Capturar los adornos (`CROSS_DECORATIONS`) baja el
+contraste residual en los sitios marcados (mediana z 4,7 → 3,9) a costa de un 27 % más de píxeles
+editados; no lo resuelve. Falta el segundo revisor.
 
 ## R — ediciones de relleno aleatorias
 

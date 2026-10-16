@@ -20,6 +20,7 @@ SYMBOL_RADIUS = 6
 MIN_STROKE_PX = 2
 FALLBACK_HALF_ARM = 4
 DILATE_PX = 1
+CROSS_DECORATIONS = False
 NOISE_CORRELATION_SIGMA = 1.0
 NOISE_AMPLITUDE = 1.0
 METHODS = ("telea", "ns", "biharmonic", "telea_speckle")
@@ -68,8 +69,10 @@ def seeded_mark_mask(image: np.ndarray, x: float, y: float) -> tuple[np.ndarray,
 
 
 def mark_mask_from_points(image: np.ndarray, points: list[tuple[float, float]], dilate_px: int = DILATE_PX,
-                          kinds: list[str] | None = None) -> tuple[np.ndarray, int]:
-    """'cruz' -> ajuste paramétrico de cruz; 'otro' (dígitos, asteriscos) -> componente semilla."""
+                          kinds: list[str] | None = None,
+                          cross_decorations: bool = CROSS_DECORATIONS) -> tuple[np.ndarray, int]:
+    """'cruz' -> ajuste paramétrico de cruz (+ adornos: círculos, puntos y muescas que
+    algunos calibres llevan alrededor); 'otro' (dígitos, asteriscos) -> caja semilla."""
     kinds = kinds or ["cruz"] * len(points)
     mask = np.zeros_like(image, dtype=bool)
     n_fallback = 0
@@ -77,6 +80,10 @@ def mark_mask_from_points(image: np.ndarray, points: list[tuple[float, float]], 
         if kind == "cruz":
             m = fit_cross_mask(image, x, y)
             used_fallback = False
+            if cross_decorations:
+                decorations, no_symbol = seeded_mark_mask(image, x, y)
+                if not no_symbol:
+                    m |= decorations
         else:
             m, used_fallback = seeded_mark_mask(image, x, y)
         mask |= m

@@ -1,0 +1,79 @@
+review_id,cruces,Device,lugar
+R01,si,Toshiba Aplio 300 @12-14 MHz,edicion_aleatoria
+R01,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R01,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R02,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R02,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R02,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R03,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R03,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R03,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R03,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R05,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R05,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R05,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R05,si,GE Logiq 7 @10-14MHz,fuera_de_ediciones
+R08,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R09,si,GE Logiq 7 @10-14MHz,fuera_de_ediciones
+R09,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R10,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R10,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R11,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R11,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R13,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R13,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R13,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R13,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R17,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R17,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R17,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R17,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R18,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R18,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R18,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R18,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R23,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R24,no,GE Logiq 7 @10-14MHz,fuera_de_ediciones
+R24,no,GE Logiq 7 @10-14MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R25,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R25,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R25,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R25,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R26,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R26,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R27,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R27,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R27,si,Toshiba Aplio 300 @12-14 MHz,fuera_de_ediciones
+R27,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R27,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R28,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R28,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R30,no,Toshiba Aplio 300 @12-14 MHz,edicion_aleatoria
+R31,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R31,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R31,si,GE Logiq 7 @10-14MHz,sitio_tratado
+R33,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R37,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R37,si,Toshiba Aplio 300 @12-14 MHz,sitio_tratado
+R38,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R38,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R38,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R38,si,GE Logiq 5 @10-12MHz,sitio_tratado
+R39,si,GE Logiq 7 @10-14MHz,sitio_tratado
