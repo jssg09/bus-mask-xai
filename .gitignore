@@ -20,6 +20,11 @@ venv/
 *.h5
 *.ckpt
 
+# Salidas voluminosas y reproducibles del piloto de cruces (python -m src.pilot.<módulo>)
+reports/pilot_crosses/real_treatment/*/*/
+reports/pilot_crosses/real_treatment/*/*_revision.png
+reports/pilot_crosses/blind_review/images/
+
 # Entorno / SO
 .DS_Store
 .env

@@ -1,0 +1,120 @@
+pilot_id,Device,Pathology,kind,posicion
+P01,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P01,GE Logiq 7 @10-14MHz,malignant,cruz,exterior
+P01,GE Logiq 7 @10-14MHz,malignant,cruz,exterior
+P01,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P09,GE Logiq 7 @10-14MHz,benign,cruz,exterior
+P09,GE Logiq 7 @10-14MHz,benign,otro,exterior
+P09,GE Logiq 7 @10-14MHz,benign,cruz,borde
+P09,GE Logiq 7 @10-14MHz,benign,cruz,borde
+P10,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P10,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P10,GE Logiq 5 @10-12MHz,benign,otro,exterior
+P10,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P10,GE Logiq 5 @10-12MHz,benign,otro,exterior
+P10,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P12,GE Logiq 7 @10-14MHz,benign,cruz,exterior
+P12,GE Logiq 7 @10-14MHz,benign,cruz,borde
+P12,GE Logiq 7 @10-14MHz,benign,otro,exterior
+P12,GE Logiq 7 @10-14MHz,benign,otro,exterior
+P12,GE Logiq 7 @10-14MHz,benign,cruz,borde
+P12,GE Logiq 7 @10-14MHz,benign,cruz,borde
+P13,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,exterior
+P13,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior
+P13,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P13,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior
+P20,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P20,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P20,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P20,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P21,Toshiba Aplio 300 @12-14 MHz,benign,cruz,exterior
+P21,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P21,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P21,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P22,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P22,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P22,GE Logiq 5 @10-12MHz,benign,otro,exterior
+P22,GE Logiq 5 @10-12MHz,benign,otro,exterior
+P22,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P22,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P23,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P23,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P23,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior
+P23,Toshiba Aplio 300 @12-14 MHz,malignant,otro,borde
+P23,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior
+P23,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P23,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,exterior
+P23,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior
+P24,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P24,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P24,GE Logiq 7 @10-14MHz,malignant,otro,borde
+P27,GE Logiq 5 @10-12MHz,benign,otro,exterior
+P27,GE Logiq 5 @10-12MHz,benign,cruz,exterior
+P27,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P27,GE Logiq 5 @10-12MHz,benign,cruz,interior
+P27,GE Logiq 5 @10-12MHz,benign,cruz,borde
+P28,GE Logiq 7 @10-14MHz,benign,cruz,borde
+P28,GE Logiq 7 @10-14MHz,benign,otro,exterior
+P28,GE Logiq 7 @10-14MHz,benign,cruz,borde
+P29,GE Logiq 5 @10-12MHz,benign,cruz,exterior
+P29,GE Logiq 5 @10-12MHz,benign,otro,exterior
+P29,GE Logiq 5 @10-12MHz,benign,cruz,interior
+P29,GE Logiq 5 @10-12MHz,benign,cruz,exterior
+P29,GE Logiq 5 @10-12MHz,benign,otro,exterior
+P29,GE Logiq 5 @10-12MHz,benign,cruz,exterior
+P34,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P34,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P34,GE Logiq 7 @10-14MHz,malignant,otro,exterior
+P35,GE Logiq 5 @10-12MHz,malignant,cruz,interior
+P35,GE Logiq 5 @10-12MHz,malignant,cruz,borde
+P35,GE Logiq 5 @10-12MHz,malignant,cruz,interior
+P35,GE Logiq 5 @10-12MHz,malignant,cruz,borde
+P36,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P36,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P36,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P36,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P36,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P36,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P36,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P36,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P40,GE Logiq 5 @10-12MHz,malignant,cruz,borde
+P40,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P40,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P40,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P43,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P43,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P43,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P43,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P43,Toshiba Aplio 300 @12-14 MHz,malignant,otro,borde
+P43,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior
+P43,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior
+P43,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior
+P44,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P44,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P44,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P44,GE Logiq 7 @10-14MHz,malignant,otro,exterior
+P44,GE Logiq 7 @10-14MHz,malignant,cruz,borde
+P44,GE Logiq 7 @10-14MHz,malignant,otro,borde
+P50,GE Logiq 5 @10-12MHz,malignant,cruz,borde
+P50,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P50,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P50,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P52,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P52,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P52,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P52,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P52,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P52,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P52,Toshiba Aplio 300 @12-14 MHz,benign,cruz,borde
+P52,Toshiba Aplio 300 @12-14 MHz,benign,otro,exterior
+P53,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P53,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P53,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P53,GE Logiq 5 @10-12MHz,malignant,cruz,exterior
+P57,GE Logiq 7 @10-14MHz,benign,cruz,borde
+P57,GE Logiq 7 @10-14MHz,benign,cruz,exterior
+P57,GE Logiq 7 @10-14MHz,benign,otro,exterior
+P58,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P58,Toshiba Aplio 300 @12-14 MHz,malignant,cruz,borde
+P58,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior
+P58,Toshiba Aplio 300 @12-14 MHz,malignant,otro,exterior

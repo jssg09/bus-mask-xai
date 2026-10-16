@@ -1,3 +1,4 @@
+import cv2
 import numpy as np
 import pytest
 
@@ -7,7 +8,9 @@ from src.pilot.cross_treatment import (
     inpaint,
     mark_mask_from_points,
     placebo_mask,
+    random_edit_mask,
     render_synthetic_cross,
+    treat_with_random_edits,
 )
 
 
@@ -41,3 +44,17 @@ def test_placebo_has_same_area_and_avoids_forbidden(speckle_image):
     assert placebo is not None
     assert placebo.sum() == mask.sum()
     assert not (placebo & mask).any()
+
+
+def test_random_edits_avoid_marks_and_only_touch_edited_pixels(speckle_image):
+    marked, _ = render_synthetic_cross(speckle_image, 60, 50, 4, "+", 220)
+    marks, _ = mark_mask_from_points(marked, [(60, 50)])
+    rng = np.random.default_rng(3)
+    random_only = random_edit_mask(marked.shape, rng, forbidden=marks, n_sites=4)
+    n_components = cv2.connectedComponents(random_only.astype(np.uint8), connectivity=8)[0] - 1
+    assert n_components == 4
+    assert not (random_only & marks).any()
+
+    treated, edits = treat_with_random_edits(marked, marks, np.random.default_rng(4))
+    assert (edits & marks).sum() == marks.sum()
+    assert (treated[~edits] == marked[~edits]).all()

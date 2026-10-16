@@ -12,11 +12,12 @@ import cv2
 import numpy as np
 from skimage.restoration import inpaint_biharmonic
 
-SEED_WINDOW = 15
 BACKGROUND_MEDIAN = 9
+SYMBOL_BACKGROUND_MEDIAN = 15
 MIN_RESIDUAL = 10.0
 RESIDUAL_MAD_K = 3.0
-SEED_RADIUS = 2
+SYMBOL_RADIUS = 6
+MIN_STROKE_PX = 2
 FALLBACK_HALF_ARM = 4
 DILATE_PX = 1
 NOISE_CORRELATION_SIGMA = 1.0
@@ -36,32 +37,32 @@ def _cross_stencil(shape: tuple[int, int], x: int, y: int, half_arm: int) -> np.
     return mask
 
 
-def seeded_mark_mask(image: np.ndarray, x: float, y: float, window: int = SEED_WINDOW) -> tuple[np.ndarray, bool]:
-    """Píxeles de la marca alrededor de (x, y): residuo respecto a la mediana local,
-    componente conexa que toca el punto. Si no hay nada claro, plantilla en cruz.
-    Devuelve (máscara, usó_plantilla)."""
+def seeded_mark_mask(image: np.ndarray, x: float, y: float) -> tuple[np.ndarray, bool]:
+    """Símbolo junto a la cruz (dígito, asterisco): píxeles de la caja de radio
+    SYMBOL_RADIUS cuyo residuo supera el ruido del anillo exterior, cerrando huecos
+    entre trazos. Si no hay nada claro, plantilla en cruz. Devuelve (máscara, usó_plantilla)."""
     h, w = image.shape
     xi, yi = int(round(x)), int(round(y))
-    half = window // 2
-    x0, x1 = max(0, xi - half), min(w, xi + half + 1)
-    y0, y1 = max(0, yi - half), min(h, yi + half + 1)
+    outer = 2 * SYMBOL_RADIUS
+    x0, x1 = max(0, xi - outer), min(w, xi + outer + 1)
+    y0, y1 = max(0, yi - outer), min(h, yi + outer + 1)
 
-    background = cv2.medianBlur(image, BACKGROUND_MEDIAN).astype(np.float32)
+    # mediana ancha: con 9x9 el propio dígito sube el fondo y se pierden trazos
+    background = cv2.medianBlur(image, SYMBOL_BACKGROUND_MEDIAN).astype(np.float32)
     residual = np.abs(image.astype(np.float32) - background)[y0:y1, x0:x1]
-    mad = np.median(np.abs(residual - np.median(residual))) * 1.4826
-    threshold = max(MIN_RESIDUAL, float(np.median(residual) + RESIDUAL_MAD_K * mad))
+    yy, xx = np.ogrid[y0 - yi: y1 - yi, x0 - xi: x1 - xi]
+    box = (np.abs(yy) <= SYMBOL_RADIUS) & (np.abs(xx) <= SYMBOL_RADIUS)
+    ring = residual[~box]
+    threshold = max(MIN_RESIDUAL, float(np.median(ring) + RESIDUAL_MAD_K * ring.std()))
 
-    candidate = (residual > threshold).astype(np.uint8)
-    n, labels = cv2.connectedComponents(candidate, connectivity=8)
-    cy, cx = yi - y0, xi - x0
-    yy, xx = np.ogrid[: labels.shape[0], : labels.shape[1]]
-    near_seed = (yy - cy) ** 2 + (xx - cx) ** 2 <= SEED_RADIUS ** 2
-    touching = set(np.unique(labels[near_seed & (labels > 0)]))
+    candidate = ((residual > threshold) & box).astype(np.uint8)
+    candidate = cv2.morphologyEx(candidate, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)) & box
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(candidate.astype(np.uint8), connectivity=8)
+    keep = [lab for lab in range(1, n) if stats[lab, cv2.CC_STAT_AREA] >= MIN_STROKE_PX]
 
     mask = np.zeros_like(image, dtype=bool)
-    if touching:
-        local = np.isin(labels, list(touching))
-        mask[y0:y1, x0:x1] = local
+    if keep:
+        mask[y0:y1, x0:x1] = np.isin(labels, keep)
         return mask, False
     return _cross_stencil(image.shape, xi, yi, FALLBACK_HALF_ARM), True
 
@@ -171,6 +172,57 @@ def _telea_speckle_fill(image: np.ndarray, mask: np.ndarray, rng: np.random.Gene
     correlated *= NOISE_AMPLITUDE * sigma / (correlated.std() + 1e-6)
     noisy = smooth + correlated
     return np.clip(noisy, 0, 255).astype(np.uint8)
+
+
+# ---------------------------------------------------------------------------
+# Ediciones de relleno aleatorias (descorrelación de la firma de edición)
+# ---------------------------------------------------------------------------
+
+RANDOM_EDITS_RANGE = (3, 6)
+RANDOM_EDIT_HALF_ARM = (3, 6)
+RANDOM_EDIT_MARGIN = 10
+
+
+def random_edit_mask(shape: tuple[int, int], rng: np.random.Generator, forbidden: np.ndarray | None = None,
+                     n_sites: int | None = None) -> np.ndarray:
+    """Plantillas en cruz (+/x, 1 px, dilatadas como la máscara gráfica) en posiciones
+    uniformes de la imagen. Nunca recibe la máscara tumoral: la firma de edición deja de
+    concentrarse en el borde de la lesión. `forbidden` evita caer sobre marcas reales."""
+    h, w = shape
+    blocked = np.zeros(shape, dtype=bool) if forbidden is None else cv2.dilate(
+        forbidden.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=3).astype(bool)
+    n_sites = int(rng.integers(RANDOM_EDITS_RANGE[0], RANDOM_EDITS_RANGE[1] + 1)) if n_sites is None else n_sites
+    mask = np.zeros(shape, dtype=bool)
+    placed = 0
+    for _ in range(n_sites * 50):
+        if placed == n_sites:
+            break
+        half_arm = int(rng.integers(RANDOM_EDIT_HALF_ARM[0], RANDOM_EDIT_HALF_ARM[1] + 1))
+        lo = RANDOM_EDIT_MARGIN + half_arm
+        if h - lo <= lo or w - lo <= lo:
+            break
+        x, y = int(rng.integers(lo, w - lo)), int(rng.integers(lo, h - lo))
+        stencil = np.zeros(shape, dtype=np.uint8)
+        if rng.random() < 0.5:
+            cv2.line(stencil, (x - half_arm, y), (x + half_arm, y), 1, 1)
+            cv2.line(stencil, (x, y - half_arm), (x, y + half_arm), 1, 1)
+        else:
+            cv2.line(stencil, (x - half_arm, y - half_arm), (x + half_arm, y + half_arm), 1, 1)
+            cv2.line(stencil, (x - half_arm, y + half_arm), (x + half_arm, y - half_arm), 1, 1)
+        stencil = cv2.dilate(stencil, np.ones((3, 3), np.uint8), iterations=DILATE_PX).astype(bool)
+        if (stencil & (blocked | mask)).any():
+            continue
+        mask |= stencil
+        placed += 1
+    return mask
+
+
+def treat_with_random_edits(image: np.ndarray, mark_mask: np.ndarray, rng: np.random.Generator,
+                            method: str = "telea") -> tuple[np.ndarray, np.ndarray]:
+    """T+R: borra las marcas (mark_mask, puede estar vacía) y añade ediciones de relleno
+    aleatorias con el mismo método. Devuelve (imagen, máscara total editada)."""
+    edits = mark_mask | random_edit_mask(image.shape, rng, forbidden=mark_mask)
+    return inpaint(image, edits, method, rng), edits
 
 
 # ---------------------------------------------------------------------------

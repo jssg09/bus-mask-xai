@@ -10,10 +10,11 @@ pacientes) no se abre hasta congelar parámetros.
 |---|---|---|---|
 | 0 | Disponibilidad y asociación de las cruces reales | hecho | `src/pilot/labels.py`, `availability.py`, `sample.py` |
 | 1A | ¿Cuánto recupera cada método cuando la anatomía oculta es conocida? | hecho | `synthetic_insertion.py` |
-| 1B | Residuo y firma de edición en cruces reales, T frente a placebo | **espera anotación** | `annotation_tool.py`, `real_treatment.py` |
+| 1B | Residuo y firma de edición en cruces reales, T frente a placebo | hecho (desarrollo); **falta revisión ciega** | `annotation_tool.py`, `real_treatment.py`, `blind_review.py` |
 | 1C | ¿Se puede detectar dónde se editó? | hecho | `edit_detectability.py` |
 | 2 | ¿Aporta algo el recorte periférico (C)? | hecho | `peripheral_crop.py` |
-| 3 | Efecto en el modelo y en Q1/Q2 | diseñado, **pendiente de aprobación** | — |
+| R | Ediciones de relleno aleatorias para descorrelacionar la firma | implementado | `cross_treatment.random_edit_mask`, `treat_with_random_edits` |
+| 3 | Efecto en el modelo y en Q1/Q2 | aprobado y ejecutado | `model_probe.py` |
 
 ## Piloto 0 — disponibilidad (etiquetas visuales de las 1.875 imágenes)
 
@@ -67,17 +68,46 @@ en el 7,5 % de las imágenes; un 10 %, en el 25,7 % (5,5 % pierden más del 10 %
 las cruces están en el borde de la lesión, el recorte no reduce su residuo. **Se descarta C para
 cruces**; como mucho, un recorte mínimo específico de GE5 para el logo, a decidir aparte.
 
-## Piloto 1B — cruces reales (necesita anotación)
+## Piloto 1B — cruces reales (partición de desarrollo)
 
-1. Abrir `anotar_cruces.html` en el navegador. Clic en el centro de cada cruz; Mayús+clic en dígitos
-   o asteriscos junto a la lesión; clic derecho borra. Las imágenes sin cruces se recorren sin marcar.
-2. Exportar `cross_points.json` y guardarlo en esta carpeta.
-3. `python -m src.pilot.real_treatment` (solo desarrollo) genera, por imagen, la máscara gráfica, las
-   cuatro variantes tratadas, un panel de revisión (`real_treatment/desarrollo/Pxx_revision.png`) y
-   métricas sin verdad anatómica: residuo z, textura y salto de gradiente en el contorno editado,
-   T frente a P y frente al original; posición de cada cruz (interior/borde/exterior) y fracción
-   editada dentro/en el borde de la lesión.
-4. Revisión visual a ciego del residuo (dos revisores) sobre los paneles.
+Puntos anotados por el usuario en `anotar_cruces.html` (`cross_points.json`): coinciden al 100 % con
+la clasificación previa (36/36 con cruces, 24/24 sin). 171 puntos en total: 113 cruces y 58
+dígitos/asteriscos. En desarrollo (24 imágenes con cruces), las 79 cruces están en el borde de la
+lesión (53), fuera (22) o dentro (4); los símbolos, casi siempre fuera.
+
+Los dígitos se escapaban con la máscara inicial (quedaba medio "3" en P24): ahora los símbolos usan
+una caja de 13×13 alrededor del clic con mediana de fondo de 15 px y cierre entre trazos.
+
+Medianas por imagen (`real_treatment/results_desarrollo.csv`; z = residuo máximo frente al speckle del
+anillo; original 7,7):
+
+| Método | Residuo z, T | Residuo z, P | Textura T (P) | Salto de gradiente T (P) |
+|---|---|---|---|---|
+| telea | **2,0** | 2,3 | 0,50 (0,54) | 0,89 (0,81) |
+| ns | 2,5 | 2,7 | 0,64 (0,67) | 0,89 (0,80) |
+| biharmonic | 3,0 | 2,6 | 0,85 (0,73) | 1,05 (0,88) |
+| telea_speckle | 3,2 | 3,2 | 1,05 (1,04) | 1,21 (1,15) |
+
+Con telea, el residuo tras borrar cruces reales no supera al de editar tejido sin cruces; biharmonic,
+mejor con cruces sintéticas, deja más residuo en las reales. Mediana editada por imagen: 281 px, de
+los que el 17 % cae dentro de la lesión y el 45 % en la banda de ±3 px del borde. **Candidato
+provisional: telea**, pendiente de la revisión ciega. Paneles `real_treatment/desarrollo/Pxx_revision.png`
+e imágenes tratadas: no versionados por tamaño, se regeneran con `python -m src.pilot.real_treatment`.
+
+**Revisión ciega del residuo** (`blind_review/revisar_residuo.html`): las 40 imágenes de desarrollo
+con el tratamiento desplegable completo (T+R, telea), mezcladas las que tenían cruces con las que
+solo reciben R, sin original y en orden aleatorio. Por imagen: residuo de cruz, de símbolos y
+artefacto visible (sí/no/dudoso). La clave (`key_NO_ABRIR_hasta_revisar.csv`) no se abre hasta
+tener las dos revisiones.
+
+## R — ediciones de relleno aleatorias
+
+`random_edit_mask` coloca 3-6 plantillas en cruz (+/x, brazos de 3-6 px, misma dilatación que la
+máscara gráfica) en posiciones uniformes de la imagen, sin solaparse con las marcas reales y **sin
+recibir nunca la máscara tumoral**. `treat_with_random_edits` aplica T+R en una sola pasada con el
+mismo método. Se aplica igual a imágenes con y sin cruces, de modo que la presencia de ediciones
+deja de indicar cruces, clase o borde de lesión. Coste: más píxeles editados en tejido sano
+(no altera la lesión salvo que una plantilla caiga encima por azar).
 
 Pendiente fuera de alcance del agente: repetibilidad de contornos del experto (O frente a O) para
 fijar tolerancias de preservación, como pide la nota.
