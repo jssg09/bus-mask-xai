@@ -1,0 +1,10 @@
+Device,Pathology,mixto,solo_ambiguo,solo_no,solo_si,All
+GE Logiq 5 @10-12MHz,benign,0,1,5,344,350
+GE Logiq 5 @10-12MHz,malignant,0,0,9,131,140
+GE Logiq 7 @10-14MHz,benign,10,0,50,267,327
+GE Logiq 7 @10-14MHz,malignant,4,0,36,121,161
+Toshiba Aplio 300 @12-14 MHz,benign,1,0,1,35,37
+Toshiba Aplio 300 @12-14 MHz,malignant,2,1,2,30,35
+U-Systems @10-14MHz,benign,0,0,8,0,8
+U-Systems @10-14MHz,malignant,0,0,6,0,6
+All,,17,2,117,928,1064

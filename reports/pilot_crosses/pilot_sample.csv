@@ -1,0 +1,61 @@
+pilot_id,Case,ID,Device,Pathology,cruces,cell_device,split
+P01,939,bus_0939-s,GE Logiq 7 @10-14MHz,malignant,si,GE Logiq 7 @10-14MHz,desarrollo
+P02,558,bus_0558-l,GE Logiq 5 @10-12MHz,benign,no,GE Logiq 5 @10-12MHz,desarrollo
+P03,120,bus_0120-r,GE Logiq 7 @10-14MHz,benign,si,GE Logiq 7 @10-14MHz,comprobacion
+P04,1013,bus_1013-l,Toshiba Aplio 300 @12-14 MHz,malignant,no,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P05,808,bus_0808-s,GE Logiq 5 @10-12MHz,malignant,si,GE Logiq 5 @10-12MHz,comprobacion
+P06,855,bus_0855-l,U-Systems @10-14MHz,benign,no,U-Systems @10-14MHz,desarrollo
+P07,34,bus_0034-r,GE Logiq 7 @10-14MHz,malignant,si,GE Logiq 7 @10-14MHz,comprobacion
+P08,287,bus_0287-r,GE Logiq 7 @10-14MHz,malignant,no,GE Logiq 7 @10-14MHz,comprobacion
+P09,86,bus_0086-l,GE Logiq 7 @10-14MHz,benign,si,GE Logiq 7 @10-14MHz,desarrollo
+P10,678,bus_0678-s,GE Logiq 5 @10-12MHz,benign,si,GE Logiq 5 @10-12MHz,desarrollo
+P11,1038,bus_1038-r,Toshiba Aplio 300 @12-14 MHz,benign,no,Toshiba Aplio 300 @12-14 MHz,comprobacion
+P12,957,bus_0957-s,GE Logiq 7 @10-14MHz,benign,si,GE Logiq 7 @10-14MHz,desarrollo
+P13,1062,bus_1062-l,Toshiba Aplio 300 @12-14 MHz,malignant,si,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P14,859,bus_0859-l,U-Systems @10-14MHz,benign,no,U-Systems @10-14MHz,desarrollo
+P15,76,bus_0076-r,GE Logiq 7 @10-14MHz,benign,no,GE Logiq 7 @10-14MHz,comprobacion
+P16,145,bus_0145-r,GE Logiq 7 @10-14MHz,benign,si,GE Logiq 7 @10-14MHz,comprobacion
+P17,560,bus_0560-r,GE Logiq 5 @10-12MHz,malignant,no,GE Logiq 5 @10-12MHz,comprobacion
+P18,667,bus_0667-r,GE Logiq 5 @10-12MHz,malignant,si,GE Logiq 5 @10-12MHz,comprobacion
+P19,1053,bus_1053-s,Toshiba Aplio 300 @12-14 MHz,benign,no,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P20,1045,bus_1045-l,Toshiba Aplio 300 @12-14 MHz,benign,si,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P21,1010,bus_1010-r,Toshiba Aplio 300 @12-14 MHz,benign,si,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P22,745,bus_0745-s,GE Logiq 5 @10-12MHz,benign,si,GE Logiq 5 @10-12MHz,desarrollo
+P23,1017,bus_1017-r,Toshiba Aplio 300 @12-14 MHz,malignant,si,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P24,335,bus_0335-r,GE Logiq 7 @10-14MHz,malignant,si,GE Logiq 7 @10-14MHz,desarrollo
+P25,854,bus_0854-s,U-Systems @10-14MHz,malignant,no,U-Systems @10-14MHz,comprobacion
+P26,473,bus_0473-r,GE Logiq 5 @10-12MHz,benign,si,GE Logiq 5 @10-12MHz,comprobacion
+P27,841,bus_0841-s,GE Logiq 5 @10-12MHz,benign,si,GE Logiq 5 @10-12MHz,desarrollo
+P28,902,bus_0902-r,GE Logiq 7 @10-14MHz,benign,si,GE Logiq 7 @10-14MHz,desarrollo
+P29,770,bus_0770-s,GE Logiq 5 @10-12MHz,benign,si,GE Logiq 5 @10-12MHz,desarrollo
+P30,1033,bus_1033-r,Toshiba Aplio 300 @12-14 MHz,malignant,no,Toshiba Aplio 300 @12-14 MHz,comprobacion
+P31,1028,bus_1028-l,Toshiba Aplio 300 @12-14 MHz,malignant,no,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P32,975,bus_0975-l,GE Logiq 7 @10-14MHz,benign,no,GE Logiq 7 @10-14MHz,desarrollo
+P33,553,bus_0553-r,GE Logiq 5 @10-12MHz,benign,no,GE Logiq 5 @10-12MHz,comprobacion
+P34,950,bus_0950-r,GE Logiq 7 @10-14MHz,malignant,si,GE Logiq 7 @10-14MHz,desarrollo
+P35,471,bus_0471-r,GE Logiq 5 @10-12MHz,malignant,si,GE Logiq 5 @10-12MHz,desarrollo
+P36,1042,bus_1042-r,Toshiba Aplio 300 @12-14 MHz,benign,si,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P37,976,bus_0976-l,GE Logiq 7 @10-14MHz,benign,no,GE Logiq 7 @10-14MHz,desarrollo
+P38,1009,bus_1009-l,Toshiba Aplio 300 @12-14 MHz,malignant,si,Toshiba Aplio 300 @12-14 MHz,comprobacion
+P39,941,bus_0941-r,GE Logiq 7 @10-14MHz,malignant,si,GE Logiq 7 @10-14MHz,comprobacion
+P40,396,bus_0396-r,GE Logiq 5 @10-12MHz,malignant,si,GE Logiq 5 @10-12MHz,desarrollo
+P41,1044,bus_1044-r,Toshiba Aplio 300 @12-14 MHz,benign,si,Toshiba Aplio 300 @12-14 MHz,comprobacion
+P42,853,bus_0853-l,U-Systems @10-14MHz,malignant,no,U-Systems @10-14MHz,desarrollo
+P43,1025,bus_1025-l,Toshiba Aplio 300 @12-14 MHz,malignant,si,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P44,225,bus_0225-l,GE Logiq 7 @10-14MHz,malignant,si,GE Logiq 7 @10-14MHz,desarrollo
+P45,858,bus_0858-l,U-Systems @10-14MHz,malignant,no,U-Systems @10-14MHz,desarrollo
+P46,1057,bus_1057-l,Toshiba Aplio 300 @12-14 MHz,malignant,si,Toshiba Aplio 300 @12-14 MHz,comprobacion
+P47,850,bus_0850-r,U-Systems @10-14MHz,benign,no,U-Systems @10-14MHz,comprobacion
+P48,777,bus_0777-s,GE Logiq 5 @10-12MHz,benign,si,GE Logiq 5 @10-12MHz,comprobacion
+P49,463,bus_0463-r,GE Logiq 5 @10-12MHz,benign,no,GE Logiq 5 @10-12MHz,desarrollo
+P50,360,bus_0360-r,GE Logiq 5 @10-12MHz,malignant,si,GE Logiq 5 @10-12MHz,desarrollo
+P51,30,bus_0030-s,GE Logiq 7 @10-14MHz,malignant,no,GE Logiq 7 @10-14MHz,desarrollo
+P52,1015,bus_1015-s,Toshiba Aplio 300 @12-14 MHz,benign,si,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P53,403,bus_0403-r,GE Logiq 5 @10-12MHz,malignant,si,GE Logiq 5 @10-12MHz,desarrollo
+P54,14,bus_0014-s,GE Logiq 7 @10-14MHz,malignant,no,GE Logiq 7 @10-14MHz,desarrollo
+P55,674,bus_0674-l,GE Logiq 5 @10-12MHz,malignant,no,GE Logiq 5 @10-12MHz,desarrollo
+P56,1011,bus_1011-l,Toshiba Aplio 300 @12-14 MHz,benign,si,Toshiba Aplio 300 @12-14 MHz,comprobacion
+P57,299,bus_0299-l,GE Logiq 7 @10-14MHz,benign,si,GE Logiq 7 @10-14MHz,desarrollo
+P58,1036,bus_1036-r,Toshiba Aplio 300 @12-14 MHz,malignant,si,Toshiba Aplio 300 @12-14 MHz,desarrollo
+P59,274,bus_0274-r,GE Logiq 7 @10-14MHz,benign,no,GE Logiq 7 @10-14MHz,desarrollo
+P60,487,bus_0487-r,GE Logiq 5 @10-12MHz,malignant,no,GE Logiq 5 @10-12MHz,desarrollo

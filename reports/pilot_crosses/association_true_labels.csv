@@ -1,0 +1,5 @@
+variable,chi2,dof,p,pct_con_cruces
+Pathology,12.28462998328732,1,0.00045670393831782777,benign=90.0%; malignant=84.2%
+Device,278.95060099914963,3,3.571897136795335e-60,GE Logiq 5 @10-12MHz=96.8%; GE Logiq 7 @10-14MHz=82.0%; Toshiba Aplio 300 @12-14 MHz=93.7%; U-Systems @10-14MHz=0.0%
+BIRADS,25.228604097817616,3,1.3831074455565411e-05,2=92.1%; 3=89.6%; 4=85.9%; 5=79.0%
+Pathology | Device (Mantel-Haenszel),11.637465702076419,1,0.0006463660555903125,OR_MH=0.58 (estratos=3)
