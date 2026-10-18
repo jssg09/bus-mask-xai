@@ -69,7 +69,7 @@ def image_rng(image_id: str, salt: str) -> np.random.Generator:
     return np.random.default_rng(zlib.crc32(f"{image_id}|{salt}|{SEED}".encode()))
 
 
-def make_split(df: pd.DataFrame) -> pd.DataFrame:
+def make_split(df: pd.DataFrame, seed: int = SEED) -> pd.DataFrame:
     pilot = pd.read_csv(SAMPLE_CSV, dtype={"Case": str})
     excluded = set(pilot.query("split == 'comprobacion'")["Case"])
     forced_test = set(pilot.query("split == 'desarrollo'")["Case"])
@@ -77,7 +77,7 @@ def make_split(df: pd.DataFrame) -> pd.DataFrame:
         raise ValueError("Pacientes del piloto que no casan con bus_data.csv (¿tipo de Case?)")
     patients = df.groupby("Case").agg(Device=("Device", "first"), Pathology=("Pathology", "first")).reset_index()
     patients = patients[~patients["Case"].isin(excluded)]
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(seed)
     split = {}
     for _, g in patients.groupby(["Device", "Pathology"]):
         cases = list(g["Case"])
@@ -202,9 +202,9 @@ def batches(items, shuffle, rng):
         yield [items[j] for j in order[i:i + BATCH]]
 
 
-def train_arm(arm: str, split: pd.DataFrame, native: dict, log) -> ClassSegNet:
-    torch.manual_seed(SEED)
-    rng = np.random.default_rng(SEED)
+def train_arm(arm: str, split: pd.DataFrame, native: dict, log, seed: int = SEED, ckpt_path=None) -> ClassSegNet:
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
     rows = {s: split[split["split"] == s] for s in ("train", "val")}
     prepared = {}
     for s, g in rows.items():
@@ -244,8 +244,9 @@ def train_arm(arm: str, split: pd.DataFrame, native: dict, log) -> ClassSegNet:
             best_loss, best = val_loss, {k: v.clone() for k, v in model.state_dict().items()}
     model.load_state_dict(best)
     model.eval()
-    CKPT_DIR.mkdir(parents=True, exist_ok=True)
-    torch.save(best, CKPT_DIR / f"{arm}.pt")
+    ckpt_path = ckpt_path or CKPT_DIR / f"{arm}.pt"
+    ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(best, ckpt_path)
     return model
 
 
@@ -316,9 +317,9 @@ def build_probes(test: pd.DataFrame, native: dict) -> dict:
     return probes
 
 
-def build_removal(test: pd.DataFrame, native: dict) -> list:
+def build_removal(test: pd.DataFrame, native: dict, pilot_split: str = "desarrollo") -> list:
     annotations = json.loads(POINTS_JSON.read_text(encoding="utf-8"))
-    pilot = pd.read_csv(SAMPLE_CSV).query("split == 'desarrollo' and cruces == 'si'")
+    pilot = pd.read_csv(SAMPLE_CSV).query("split == @pilot_split and cruces == 'si'")
     out = []
     for p in pilot.itertuples():
         img, lesion = native[p.ID]
@@ -352,16 +353,22 @@ def evaluate_arm(arm, model, test, native, probes, removal) -> tuple[list[dict],
             rows.append({"brazo": arm, "sonda": kind, "ID": image_id,
                          "seg_sitio_antes": site_mean(base[image_id][1], sp), "seg_sitio_despues": site_mean(ps, sp),
                          "p_antes": base[image_id][0], "p_despues": float(pp)})
+    rows += evaluate_removal(arm, model, native, removal)
+    return metrics, rows
+
+
+def evaluate_removal(arm, model, native, removal, probe_name: str = "retirada_T_vs_P") -> list[dict]:
+    rows = []
     t_prob, t_seg = predict(model, [t for _, t, _, _ in removal])
     p_prob, p_seg = predict(model, [p for _, _, p, _ in removal])
     for (image_id, _, _, pts), tp, ts, pp, ps in zip(removal, t_prob, t_seg, p_prob, p_seg):
         sp = scale_points(pts, native[image_id][0].shape)
         lesion = native[image_id][1]
-        rows.append({"brazo": arm, "sonda": "retirada_T_vs_P", "ID": image_id,
+        rows.append({"brazo": arm, "sonda": probe_name, "ID": image_id,
                      "seg_sitio_antes": site_mean(ps, sp), "seg_sitio_despues": site_mean(ts, sp),
                      "p_antes": float(pp), "p_despues": float(tp),
                      "dice_antes": dice(ps, lesion), "dice_despues": dice(ts, lesion)})
-    return metrics, rows
+    return rows
 
 
 def summarize(probes: pd.DataFrame) -> pd.DataFrame:

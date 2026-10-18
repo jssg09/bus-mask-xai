@@ -172,3 +172,21 @@ de delimitar (mezcla de casos), no a un atajo.
 Limitaciones: una semilla y una partición, 24 imágenes en la sonda de retirada, T con residuo
 visible (ver revisión ciega), Grad-CAM y Q2 no evaluados. Antes de usar estas cifras para decidir,
 repetir con ≥ 3 semillas.
+
+## Piloto 3 ampliado — O frente a aug_cruces, 3 semillas (regla fijada el 18/10/2026, antes de ejecutar)
+
+`python -X utf8 -m src.pilot.model_probe_seeds` (reanudable; salidas en `model_probe_seeds/`).
+Semillas 20261101-20261103; cada una cambia partición, inicialización, orden y aumentos. Los 40
+pacientes de desarrollo del piloto van siempre a test; los 20 de comprobación nunca se entrenan y
+solo se usan como confirmación final (12 imágenes con cruces, ya anotadas).
+
+Criterio acordado con el usuario: Q1 y Q2 tratan de supervisión espacial, no de obtener el mejor
+modelo; si las cruces aleatorias impiden que el modelo use las reales como atajo, se adoptan aunque
+empeore el rendimiento (que solo se informa). Dependencia = efecto de quitar las cruces reales (T
+frente al placebo P) en cada imagen.
+
+- **Primaria (localización, Q1):** |ΔDice|. Se adopta aug_cruces si la diferencia media pareada
+  aug − O es negativa en **las 3 semillas** sobre las 24 imágenes de desarrollo **y**, agrupando
+  semillas, también lo es en las 12 de comprobación.
+- **Secundaria (clase):** |Δp(maligno)|; se informa y se señala si aug_cruces la empeora.
+- Resultado automático en `model_probe_seeds/decision.json`.
