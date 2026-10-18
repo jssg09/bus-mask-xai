@@ -1,0 +1,92 @@
+Partición: {'test': 219, 'train': 728, 'val': 97} pacientes; {'train': 1284, 'test': 388, 'val': 166} imágenes
+Sondas: {'edicion': 388, 'cruz_brillante': 388, 'cruz_tenue': 388}, retirada: 24 imágenes
+[O] época 1/10 train=1.542 val=1.056 (116s)
+[O] época 2/10 train=0.800 val=0.950 (183s)
+[O] época 3/10 train=0.566 val=1.104 (98s)
+[O] época 4/10 train=0.490 val=0.917 (131s)
+[O] época 5/10 train=0.353 val=1.000 (99s)
+[O] época 6/10 train=0.286 val=0.729 (108s)
+[O] época 7/10 train=0.295 val=0.735 (113s)
+[O] época 8/10 train=0.223 val=0.729 (102s)
+[O] época 9/10 train=0.203 val=0.747 (107s)
+[O] época 10/10 train=0.190 val=0.761 (139s)
+brazo          subgrupo   n  auroc  dice
+    O             todas 388  0.890 0.836
+    O        con_cruces 326  0.886 0.845
+    O        sin_cruces  57  0.895 0.789
+    O        GE Logiq 5 164  0.908 0.880
+    O        GE Logiq 7 177  0.854 0.813
+    O Toshiba Aplio 300  37  0.909 0.747
+    O         U-Systems  10  1.000 0.841
+[E_borde] época 1/10 train=1.543 val=1.311 (146s)
+[E_borde] época 2/10 train=0.825 val=0.878 (83s)
+[E_borde] época 3/10 train=0.573 val=0.922 (117s)
+[E_borde] época 4/10 train=0.438 val=0.945 (168s)
+[E_borde] época 5/10 train=0.360 val=1.018 (183s)
+[E_borde] época 6/10 train=0.279 val=0.997 (156s)
+[E_borde] época 7/10 train=0.307 val=0.967 (166s)
+[E_borde] época 8/10 train=0.237 val=0.837 (162s)
+[E_borde] época 9/10 train=0.206 val=0.911 (157610s)
+[E_borde] época 10/10 train=0.197 val=0.903 (132s)
+  brazo          subgrupo   n  auroc  dice
+E_borde             todas 388  0.893 0.847
+E_borde        con_cruces 326  0.890 0.858
+E_borde        sin_cruces  57  0.906 0.787
+E_borde        GE Logiq 5 164  0.907 0.885
+E_borde        GE Logiq 7 177  0.866 0.828
+E_borde Toshiba Aplio 300  37  0.927 0.771
+E_borde         U-Systems  10  1.000 0.826
+[E_borde_R] época 1/10 train=1.551 val=1.202 (180s)
+[E_borde_R] época 2/10 train=0.824 val=0.761 (191s)
+[E_borde_R] época 3/10 train=0.603 val=1.014 (176s)
+[E_borde_R] época 4/10 train=0.481 val=0.895 (181s)
+[E_borde_R] época 5/10 train=0.393 val=0.763 (188s)
+[E_borde_R] época 6/10 train=0.274 val=0.852 (183s)
+[E_borde_R] época 7/10 train=0.266 val=0.677 (183s)
+[E_borde_R] época 8/10 train=0.218 val=0.717 (189s)
+[E_borde_R] época 9/10 train=0.203 val=0.751 (181s)
+[E_borde_R] época 10/10 train=0.193 val=0.773 (177s)
+    brazo          subgrupo   n  auroc  dice
+E_borde_R             todas 388  0.894 0.832
+E_borde_R        con_cruces 326  0.887 0.844
+E_borde_R        sin_cruces  57  0.940 0.767
+E_borde_R        GE Logiq 5 164  0.912 0.878
+E_borde_R        GE Logiq 7 177  0.877 0.816
+E_borde_R Toshiba Aplio 300  37  0.891 0.735
+E_borde_R         U-Systems  10  1.000 0.746
+[aug_cruces] época 1/10 train=1.598 val=1.244 (197s)
+[aug_cruces] época 2/10 train=0.841 val=0.973 (191s)
+[aug_cruces] época 3/10 train=0.571 val=1.146 (198s)
+[aug_cruces] época 4/10 train=0.519 val=0.802 (242s)
+[aug_cruces] época 5/10 train=0.382 val=1.036 (240s)
+[aug_cruces] época 6/10 train=0.319 val=0.828 (243s)
+[aug_cruces] época 7/10 train=0.306 val=0.803 (246s)
+[aug_cruces] época 8/10 train=0.251 val=0.746 (239s)
+[aug_cruces] época 9/10 train=0.211 val=0.749 (243s)
+[aug_cruces] época 10/10 train=0.208 val=0.743 (234s)
+     brazo          subgrupo   n  auroc  dice
+aug_cruces             todas 388  0.892 0.840
+aug_cruces        con_cruces 326  0.895 0.853
+aug_cruces        sin_cruces  57  0.909 0.772
+aug_cruces        GE Logiq 5 164  0.920 0.880
+aug_cruces        GE Logiq 7 177  0.852 0.824
+aug_cruces Toshiba Aplio 300  37  0.879 0.741
+aug_cruces         U-Systems  10  1.000 0.821
+                              n  delta_seg_media  delta_seg_p90  frac_sitio_supera_0_5  delta_p_media  abs_delta_p_media  delta_dice_media
+sonda           brazo                                                                                                                     
+cruz_brillante  E_borde     388            0.007          0.008                  0.000          0.006              0.023               NaN
+                E_borde_R   388            0.008          0.010                  0.000          0.013              0.024               NaN
+                O           388            0.007          0.011                  0.000          0.004              0.021               NaN
+                aug_cruces  388            0.004          0.001                  0.000          0.015              0.020               NaN
+cruz_tenue      E_borde     388            0.002          0.001                  0.000          0.003              0.008               NaN
+                E_borde_R   388            0.002          0.000                  0.000          0.002              0.006               NaN
+                O           388            0.001          0.000                  0.000          0.001              0.005               NaN
+                aug_cruces  388            0.001          0.000                  0.000          0.002              0.006               NaN
+edicion         E_borde     388            0.000          0.000                  0.000         -0.000              0.003               NaN
+                E_borde_R   388            0.000          0.000                  0.000         -0.000              0.003               NaN
+                O           388            0.000          0.000                  0.000          0.000              0.003               NaN
+                aug_cruces  388            0.000          0.000                  0.000          0.000              0.003               NaN
+retirada_T_vs_P E_borde      24            0.002          0.080                  0.292          0.039              0.061            -0.059
+                E_borde_R    24           -0.002          0.039                  0.083          0.002              0.050            -0.047
+                O            24           -0.000          0.074                  0.167          0.023              0.085            -0.040
+                aug_cruces   24            0.021          0.063                  0.167          0.012              0.063            -0.022

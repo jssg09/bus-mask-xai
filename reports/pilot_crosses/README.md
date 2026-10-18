@@ -129,20 +129,46 @@ deja de indicar cruces, clase o borde de lesión. Coste: más píxeles editados 
 Pendiente fuera de alcance del agente: repetibilidad de contornos del experto (O frente a O) para
 fijar tolerancias de preservación, como pide la nota.
 
-## Piloto 3 — efecto en el modelo y en Q1/Q2 (propuesta)
+## Piloto 3 — efecto en el modelo (ejecutado 16/10/2026)
 
-Solo después de congelar T con los pilotos 1-2. No elige tratamiento; caracteriza el riesgo.
+`python -m src.pilot.model_probe` y `python -m src.pilot.model_probe_analysis`. ResNet-18 ImageNet +
+cabeza de clasificación + cabeza auxiliar de segmentación (supervisión espacial al 100 %, usada como
+lectura de localización), 224 px, 10 épocas, mejor época por pérdida de validación. Una partición
+por paciente (728 entrenamiento / 97 validación / 219 test; los 40 pacientes de desarrollo del piloto
+forzados a test y los 20 de comprobación excluidos) y **una sola semilla**: es un piloto, no la
+estimación de Q1. Cuatro brazos idénticos salvo el entrenamiento: O (original), E_borde (simula la
+firma de T: ediciones telea en 2-4 puntos aleatorios del contorno), E_borde_R (E_borde + relleno R) y
+aug_cruces (cruces sintéticas aleatorias en entrenamiento, sin máscara).
 
-- Modelo: ResNet-18 con cabeza auxiliar de segmentación, CV 5 pliegues por paciente, CPU.
-- Brazos: M_O (original), M_aug (inserción aleatoria de cruces sintéticas y ediciones placebo en
-  todas las imágenes, sin necesidad de anotar las 1.640), y, si el tratamiento se valida, M_T.
-- Pruebas contrafactuales en test, frente a placebo: (a) insertar cruces sintéticas en el borde de
-  lesiones sin cruces (221 imágenes); (b) quitar las cruces reales anotadas (T) frente a P.
-  Medidas: Δp(maligno), desplazamiento de la segmentación auxiliar y de la atribución hacia el sitio
-  de la cruz o de la edición.
-- Q1: localización (Dice de la cabeza auxiliar, pointing game) estratificada por presencia de cruces
-  y por dispositivo, con los cuatro presupuestos de máscara; si M_O localiza mucho peor sin cruces,
-  hay atajo de localización.
-- Q2: inestabilidad de las explicaciones (X) en sitios de cruz/edición frente a tejido, para que X
-  no mida la marca en vez del error.
-- Requiere instalar `torch`/`torchvision` (ya en `requirements.txt`) y del orden de horas de CPU.
+Rendimiento en test (388 imágenes): AUROC 0,89-0,89 y Dice 0,83-0,85 en los cuatro brazos; ningún
+brazo empeora la clasificación ni la localización.
+
+**Sondas lejos de la lesión (≥ 30 px, 388 imágenes):** insertar cruces brillantes o tenues, o
+ediciones, no hace aparecer lesión (Δ segmentación < 0,01; ningún sitio supera 0,5) ni mueve
+p(maligno) (|Δp| ≤ 0,02) en ningún brazo. Una cruz aislada no es, por sí sola, una "lesión" para el
+modelo, y E_borde no aprendió a tratar las ediciones como lesión.
+
+**Retirada de las cruces reales** (24 imágenes de desarrollo; T frente a placebo a la misma distancia
+del borde, media e IC95 % bootstrap por imagen):
+
+| Brazo | Δ Dice | \|Δ p(maligno)\| |
+|---|---|---|
+| O | −0,040 (−0,107 a 0,004) | **0,085** (0,036 a 0,144) |
+| E_borde | −0,059 (−0,116 a −0,017) | 0,061 (0,024 a 0,108) |
+| E_borde_R | −0,047 (−0,103 a −0,002) | 0,050 (0,023 a 0,083) |
+| aug_cruces | **−0,022** (−0,045 a −0,004) | 0,063 (0,024 a 0,112) |
+
+Quitar las cruces que están en el borde de la lesión mueve la probabilidad de malignidad del modelo
+original unos 8,5 puntos de media y empeora algo su segmentación: el modelo usa la cruz **en
+contexto**, junto a la lesión, no como objeto aislado. Parte del efecto puede ser la propia edición
+en el borde (el placebo la controla solo en parte). Entrenar con cruces aleatorias reduce a la mitad
+la caída de Dice, pero no el cambio de probabilidad; R reduce ligeramente ambos frente a E_borde.
+
+**Con/sin cruces dentro del mismo dispositivo** (GE Logiq 7, 144 frente a 33 imágenes; único con
+ambas): Dice 0,825 frente a 0,761 en O (IC solapados). La diferencia es igual en aug_cruces (0,068),
+que no debería depender de las cruces: apunta a que las lesiones medidas con calibre son más fáciles
+de delimitar (mezcla de casos), no a un atajo.
+
+Limitaciones: una semilla y una partición, 24 imágenes en la sonda de retirada, T con residuo
+visible (ver revisión ciega), Grad-CAM y Q2 no evaluados. Antes de usar estas cifras para decidir,
+repetir con ≥ 3 semillas.
