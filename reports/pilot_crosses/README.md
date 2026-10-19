@@ -10,11 +10,11 @@ pacientes) no se abre hasta congelar parámetros.
 |---|---|---|---|
 | 0 | Disponibilidad y asociación de las cruces reales | hecho | `src/pilot/labels.py`, `availability.py`, `sample.py` |
 | 1A | ¿Cuánto recupera cada método cuando la anatomía oculta es conocida? | hecho | `synthetic_insertion.py` |
-| 1B | Residuo y firma de edición en cruces reales, T frente a placebo | hecho (desarrollo); **falta revisión ciega** | `annotation_tool.py`, `real_treatment.py`, `blind_review.py` |
+| 1B | Residuo y firma de edición en cruces reales, T frente a placebo | hecho; revisión ciega con un revisor (resultado negativo); falta el segundo | `annotation_tool.py`, `real_treatment.py`, `blind_review.py` |
 | 1C | ¿Se puede detectar dónde se editó? | hecho | `edit_detectability.py` |
 | 2 | ¿Aporta algo el recorte periférico (C)? | hecho | `peripheral_crop.py` |
 | R | Ediciones de relleno aleatorias para descorrelacionar la firma | implementado | `cross_treatment.random_edit_mask`, `treat_with_random_edits` |
-| 3 | Efecto en el modelo y en Q1/Q2 | aprobado y ejecutado | `model_probe.py` |
+| 3 | Sensibilidad del modelo a las cruces (no estima el efecto de Q1) | ejecutado, 1 y 3 semillas | `model_probe.py`, `model_probe_seeds.py` |
 
 ## Piloto 0 — disponibilidad (etiquetas visuales de las 1.875 imágenes)
 
@@ -213,6 +213,25 @@ Lectura: el hallazgo más sólido es que **la dependencia del modelo original de
 pequeña** (quitarlas cambia el Dice 0,01-0,04 y la probabilidad 0,02-0,06). Las cruces aleatorias la
 reducen un 25 % de media en desarrollo, en la misma dirección en las tres semillas, pero en la
 comprobación el efecto es nulo y los intervalos incluyen el cero. La regla solo exigía el signo, no
-un tamaño mínimo: es una limitación del criterio que se registra aquí en lugar de cambiarlo a
-posteriori. Como el coste es bajo y el rendimiento no empeora de forma relevante, aug_cruces se
-mantiene como opción por defecto, y la sonda de retirada se conserva como control de Q1/Q2.
+un tamaño mínimo, así que puede aprobar una mejora despreciable: es una limitación del criterio que
+se registra aquí en lugar de cambiarlo a posteriori.
+
+### Estatus tras la revisión metodológica (19/10/2026)
+
+- **aug_cruces es viable, pero no está demostrado que reduzca de forma relevante la dependencia de
+  las cruces reales.** Para Q1 queda como configuración principal *provisional*, elegida por una
+  regla predefinida, con un **control obligatorio sin aumentación** (BUS-BRA original). Redacción
+  para la memoria: "La aumentación sintética fue seleccionada mediante una regla predefinida, aunque
+  su reducción de sensibilidad a las cruces reales fue pequeña e incierta, especialmente en la
+  muestra de comprobación".
+- **La partición de comprobación ya no es independiente.** Sus 12 imágenes con cruces se usaron para
+  decidir la adopción de aug_cruces; ahora forman parte de la evidencia de selección y no pueden
+  volver a presentarse como confirmación independiente de esa misma decisión.
+- **Los pacientes del piloto no son una muestra representativa**: se eligieron por cuotas de
+  dispositivo, clase y cruces, y los 40 de desarrollo se forzaron a test. Sus cifras no estiman el
+  rendimiento general, y las particiones de Q1 se definen sin tener en cuenta esa selección.
+- El piloto 3 estudia **sensibilidad a las cruces**, no el efecto de la supervisión espacial: no se
+  usa como estimación de Q1. Sus semillas cambian a la vez partición, inicialización, orden y
+  aumentos; en Q1 cada semilla será una repetición emparejada entre los cuatro presupuestos.
+- La retirada de cruces (T frente a P) se mantiene como análisis específico de atajos, separado de
+  las perturbaciones ordinarias de Q2.
