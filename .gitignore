@@ -24,6 +24,7 @@ venv/
 reports/pilot_crosses/real_treatment/*/*/
 reports/pilot_crosses/real_treatment/*/*_revision.png
 reports/pilot_crosses/blind_review/images/
+reports/pilot_crosses/model_probe_seeds/std*.txt
 
 # Entorno / SO
 .DS_Store

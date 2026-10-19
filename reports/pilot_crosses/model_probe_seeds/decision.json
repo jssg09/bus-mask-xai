@@ -1,0 +1,14 @@
+{
+  "semillas_completas": 3,
+  "primaria_desarrollo_todas_las_semillas": true,
+  "primaria_confirmacion": true,
+  "secundaria_empeora_p": false,
+  "adoptar_aug_cruces": true,
+  "dif_abs_delta_dice_por_semilla": {
+    "20261101": -0.011,
+    "20261102": -0.0009,
+    "20261103": -0.0141
+  },
+  "dif_abs_delta_dice_confirmacion": -0.0005,
+  "dif_abs_delta_p_desarrollo": -0.0069
+}

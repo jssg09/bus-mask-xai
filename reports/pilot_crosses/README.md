@@ -190,3 +190,29 @@ frente al placebo P) en cada imagen.
   semillas, también lo es en las 12 de comprobación.
 - **Secundaria (clase):** |Δp(maligno)|; se informa y se señala si aug_cruces la empeora.
 - Resultado automático en `model_probe_seeds/decision.json`.
+
+### Resultado (18/10/2026, 6 modelos sin errores)
+
+**La regla preregistrada se cumple: se adopta aug_cruces**, pero con un efecto pequeño e incierto.
+
+| Semilla | \|ΔDice\| O → aug (desarrollo, 24) | \|Δp\| O → aug (desarrollo) | \|ΔDice\| O → aug (comprobación, 12) | AUROC O / aug | Dice O / aug |
+|---|---|---|---|---|---|
+| 20261101 | 0,035 → 0,024 | 0,054 → 0,031 | 0,015 → 0,016 | 0,879 / 0,881 | 0,844 / 0,831 |
+| 20261102 | 0,026 → 0,025 | 0,057 → 0,032 | 0,016 → 0,013 | 0,893 / 0,915 | 0,801 / 0,818 |
+| 20261103 | 0,040 → 0,026 | 0,020 → 0,046 | 0,012 → 0,013 | 0,919 / 0,902 | 0,839 / 0,796 |
+
+- Diferencia pareada aug − O en |ΔDice|, agrupando semillas (IC95 % bootstrap por imagen):
+  desarrollo −0,009 (−0,021 a 0,002), mejora en 15/24 imágenes; comprobación −0,0005 (−0,006 a
+  0,004), mejora en 6/12. En |Δp|: −0,007 (−0,024 a 0,010) en desarrollo, no empeora de media pero
+  es inconsistente (peor en la semilla 3).
+- Cruces brillantes lejos de la lesión: la segmentación responde menos en aug (0,0065 → 0,0020) y
+  p(maligno) cambia algo menos (0,031 → 0,024).
+- Rendimiento: AUROC igual (0,897 frente a 0,899 de media); Dice algo menor en 2 de 3 semillas.
+
+Lectura: el hallazgo más sólido es que **la dependencia del modelo original de las cruces reales es
+pequeña** (quitarlas cambia el Dice 0,01-0,04 y la probabilidad 0,02-0,06). Las cruces aleatorias la
+reducen un 25 % de media en desarrollo, en la misma dirección en las tres semillas, pero en la
+comprobación el efecto es nulo y los intervalos incluyen el cero. La regla solo exigía el signo, no
+un tamaño mínimo: es una limitación del criterio que se registra aquí en lugar de cambiarlo a
+posteriori. Como el coste es bajo y el rendimiento no empeora de forma relevante, aug_cruces se
+mantiene como opción por defecto, y la sonda de retirada se conserva como control de Q1/Q2.

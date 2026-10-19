@@ -1,0 +1,85 @@
+2026-10-18 18:07:20 semilla 20261101: {'test': 222, 'train': 725, 'val': 97} pacientes; retirada 24 desarrollo / 12 comprobación; pendientes ['O', 'aug_cruces']
+2026-10-18 18:09:12 semilla 20261101 [O] época 1/10 train=1.640 val=1.163 (111s)
+2026-10-18 18:10:56 semilla 20261101 [O] época 2/10 train=0.896 val=0.935 (104s)
+2026-10-18 18:13:04 semilla 20261101 [O] época 3/10 train=0.635 val=0.751 (128s)
+2026-10-18 18:14:54 semilla 20261101 [O] época 4/10 train=0.466 val=0.779 (110s)
+2026-10-18 18:16:26 semilla 20261101 [O] época 5/10 train=0.466 val=1.119 (91s)
+2026-10-18 18:18:11 semilla 20261101 [O] época 6/10 train=0.326 val=0.772 (105s)
+2026-10-18 18:20:02 semilla 20261101 [O] época 7/10 train=0.322 val=0.858 (111s)
+2026-10-18 18:21:18 semilla 20261101 [O] época 8/10 train=0.259 val=0.756 (77s)
+2026-10-18 18:23:25 semilla 20261101 [O] época 9/10 train=0.229 val=0.740 (127s)
+2026-10-18 18:24:52 semilla 20261101 [O] época 10/10 train=0.206 val=0.775 (87s)
+2026-10-18 18:25:29 semilla 20261101 brazo O terminado en 18 min
+2026-10-18 18:27:22 semilla 20261101 [aug_cruces] época 1/10 train=1.621 val=1.242 (113s)
+2026-10-18 18:28:54 semilla 20261101 [aug_cruces] época 2/10 train=0.902 val=0.979 (92s)
+2026-10-18 18:30:36 semilla 20261101 [aug_cruces] época 3/10 train=0.624 val=0.973 (103s)
+2026-10-18 18:32:14 semilla 20261101 [aug_cruces] época 4/10 train=0.450 val=1.017 (97s)
+2026-10-18 18:34:07 semilla 20261101 [aug_cruces] época 5/10 train=0.361 val=0.884 (114s)
+2026-10-18 18:35:52 semilla 20261101 [aug_cruces] época 6/10 train=0.342 val=0.836 (105s)
+2026-10-18 18:37:14 semilla 20261101 [aug_cruces] época 7/10 train=0.277 val=0.819 (82s)
+2026-10-18 18:39:03 semilla 20261101 [aug_cruces] época 8/10 train=0.228 val=0.815 (108s)
+2026-10-18 18:40:23 semilla 20261101 [aug_cruces] época 9/10 train=0.216 val=0.871 (80s)
+2026-10-18 18:42:06 semilla 20261101 [aug_cruces] época 10/10 train=0.197 val=0.810 (103s)
+2026-10-18 18:42:51 semilla 20261101 brazo aug_cruces terminado en 17 min
+2026-10-18 18:43:02 semilla 20261102: {'test': 218, 'train': 725, 'val': 101} pacientes; retirada 24 desarrollo / 12 comprobación; pendientes ['O', 'aug_cruces']
+2026-10-18 18:44:23 semilla 20261102 [O] época 1/10 train=1.745 val=1.392 (81s)
+2026-10-18 18:46:09 semilla 20261102 [O] época 2/10 train=0.880 val=1.186 (106s)
+2026-10-18 18:47:24 semilla 20261102 [O] época 3/10 train=0.579 val=0.985 (75s)
+2026-10-18 18:49:12 semilla 20261102 [O] época 4/10 train=0.422 val=1.132 (108s)
+2026-10-18 18:50:28 semilla 20261102 [O] época 5/10 train=0.358 val=1.189 (75s)
+2026-10-18 18:52:13 semilla 20261102 [O] época 6/10 train=0.275 val=1.129 (106s)
+2026-10-18 18:53:29 semilla 20261102 [O] época 7/10 train=0.233 val=0.995 (76s)
+2026-10-18 18:55:16 semilla 20261102 [O] época 8/10 train=0.198 val=1.035 (107s)
+2026-10-18 18:56:27 semilla 20261102 [O] época 9/10 train=0.187 val=1.098 (70s)
+2026-10-18 18:58:14 semilla 20261102 [O] época 10/10 train=0.187 val=1.046 (108s)
+2026-10-18 18:58:51 semilla 20261102 brazo O terminado en 16 min
+2026-10-18 19:00:10 semilla 20261102 [aug_cruces] época 1/10 train=1.722 val=1.340 (79s)
+2026-10-18 19:02:01 semilla 20261102 [aug_cruces] época 2/10 train=0.893 val=1.273 (111s)
+2026-10-18 19:03:22 semilla 20261102 [aug_cruces] época 3/10 train=0.618 val=1.206 (81s)
+2026-10-18 19:05:14 semilla 20261102 [aug_cruces] época 4/10 train=0.458 val=1.466 (111s)
+2026-10-18 19:06:31 semilla 20261102 [aug_cruces] época 5/10 train=0.389 val=0.988 (78s)
+2026-10-18 19:19:31 semilla 20261102 [aug_cruces] época 6/10 train=0.299 val=1.222 (780s)
+2026-10-18 19:20:58 semilla 20261102 [aug_cruces] época 7/10 train=0.238 val=1.041 (86s)
+2026-10-18 19:22:54 semilla 20261102 [aug_cruces] época 8/10 train=0.209 val=1.049 (117s)
+2026-10-18 19:25:10 semilla 20261102 [aug_cruces] época 9/10 train=0.195 val=1.049 (136s)
+2026-10-18 19:27:19 semilla 20261102 [aug_cruces] época 10/10 train=0.189 val=1.058 (129s)
+2026-10-18 19:28:17 semilla 20261102 brazo aug_cruces terminado en 29 min
+2026-10-18 19:28:31 semilla 20261103: {'test': 217, 'train': 724, 'val': 103} pacientes; retirada 24 desarrollo / 12 comprobación; pendientes ['O', 'aug_cruces']
+2026-10-18 19:29:48 semilla 20261103 [O] época 1/10 train=1.637 val=1.307 (77s)
+2026-10-18 19:31:26 semilla 20261103 [O] época 2/10 train=0.841 val=1.162 (98s)
+2026-10-18 19:33:01 semilla 20261103 [O] época 3/10 train=0.577 val=1.478 (95s)
+2026-10-18 19:34:37 semilla 20261103 [O] época 4/10 train=0.450 val=1.163 (96s)
+2026-10-18 19:36:22 semilla 20261103 [O] época 5/10 train=0.342 val=1.190 (104s)
+2026-10-18 19:37:52 semilla 20261103 [O] época 6/10 train=0.271 val=1.133 (90s)
+2026-10-18 19:39:39 semilla 20261103 [O] época 7/10 train=0.223 val=1.080 (107s)
+2026-10-18 19:41:02 semilla 20261103 [O] época 8/10 train=0.199 val=1.184 (83s)
+2026-10-18 19:42:41 semilla 20261103 [O] época 9/10 train=0.186 val=1.080 (98s)
+2026-10-18 19:43:52 semilla 20261103 [O] época 10/10 train=0.181 val=1.171 (71s)
+2026-10-18 19:44:35 semilla 20261103 brazo O terminado en 16 min
+2026-10-18 19:46:04 semilla 20261103 [aug_cruces] época 1/10 train=1.665 val=1.762 (89s)
+2026-10-18 19:47:19 semilla 20261103 [aug_cruces] época 2/10 train=0.873 val=1.102 (75s)
+2026-10-18 19:48:51 semilla 20261103 [aug_cruces] época 3/10 train=0.561 val=1.086 (92s)
+2026-10-18 19:50:03 semilla 20261103 [aug_cruces] época 4/10 train=0.473 val=1.164 (72s)
+2026-10-18 19:51:35 semilla 20261103 [aug_cruces] época 5/10 train=0.359 val=1.634 (93s)
+2026-10-18 19:52:45 semilla 20261103 [aug_cruces] época 6/10 train=0.282 val=1.408 (69s)
+2026-10-18 19:54:23 semilla 20261103 [aug_cruces] época 7/10 train=0.230 val=1.232 (98s)
+2026-10-18 19:55:58 semilla 20261103 [aug_cruces] época 8/10 train=0.204 val=1.384 (95s)
+2026-10-18 19:57:58 semilla 20261103 [aug_cruces] época 9/10 train=0.186 val=1.255 (120s)
+2026-10-18 19:59:42 semilla 20261103 [aug_cruces] época 10/10 train=0.184 val=1.371 (104s)
+2026-10-18 20:00:22 semilla 20261103 brazo aug_cruces terminado en 16 min
+2026-10-18 20:00:22 dependencia por semilla:
+                sonda  semilla  dif_abs_delta_dice  dif_abs_delta_p  O_abs_delta_dice  aug_abs_delta_dice  O_abs_delta_p  aug_abs_delta_p
+retirada_comprobacion 20261101              0.0007           0.0511            0.0148              0.0155         0.0364           0.0875
+retirada_comprobacion 20261102             -0.0030          -0.0192            0.0164              0.0134         0.0413           0.0221
+retirada_comprobacion 20261103              0.0007          -0.0322            0.0117              0.0125         0.0436           0.0114
+  retirada_desarrollo 20261101             -0.0110          -0.0223            0.0353              0.0244         0.0537           0.0314
+  retirada_desarrollo 20261102             -0.0009          -0.0244            0.0258              0.0250         0.0567           0.0322
+  retirada_desarrollo 20261103             -0.0141           0.0261            0.0402              0.0261         0.0195           0.0456
+2026-10-18 20:00:22 rendimiento:
+          auroc              dice           
+brazo         O aug_cruces      O aug_cruces
+semilla                                     
+20261101  0.879      0.881  0.844      0.831
+20261102  0.893      0.915  0.801      0.818
+20261103  0.919      0.902  0.839      0.796
+2026-10-18 20:00:22 decisión: {"semillas_completas": 3, "primaria_desarrollo_todas_las_semillas": true, "primaria_confirmacion": true, "secundaria_empeora_p": false, "adoptar_aug_cruces": true, "dif_abs_delta_dice_por_semilla": {"20261101": -0.011, "20261102": -0.0009, "20261103": -0.0141}, "dif_abs_delta_dice_confirmacion": -0.0005, "dif_abs_delta_p_desarrollo": -0.0069}
