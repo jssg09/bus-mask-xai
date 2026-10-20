@@ -32,6 +32,12 @@ QUOTAS = (
 SAMPLE_CSV = PILOT_DIR / "pilot_sample.csv"
 
 
+def exclude_holdout_patients(df: pd.DataFrame) -> pd.DataFrame:
+    """Quita todas las vistas de los pacientes de comprobación, no solo su imagen del piloto."""
+    holdout = set(pd.read_csv(SAMPLE_CSV, dtype={"Case": str}).query("split == 'comprobacion'")["Case"])
+    return df[~df["Case"].astype(str).isin(holdout)]
+
+
 def eligible_patients(df: pd.DataFrame, device: str, pathology: str, label: str) -> list:
     sub = df[(df["Device"] == device) & (df["Pathology"] == pathology) & (df["cruces"] == label)]
     return sorted(sub["Case"].unique())

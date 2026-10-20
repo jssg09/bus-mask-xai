@@ -15,21 +15,43 @@ pacientes) no se abre hasta congelar parámetros.
 | 2 | ¿Aporta algo el recorte periférico (C)? | hecho | `peripheral_crop.py` |
 | R | Ediciones de relleno aleatorias para descorrelacionar la firma | implementado | `cross_treatment.random_edit_mask`, `treat_with_random_edits` |
 | 3 | Sensibilidad del modelo a las cruces (no estima el efecto de Q1) | ejecutado, 1 y 3 semillas | `model_probe.py`, `model_probe_seeds.py` |
+| — | Figuras para la memoria (sin entrenar) | hecho | `report_figures.py` → `figures/` |
+
+## Incidencia: reserva de pacientes en los pilotos sintéticos (detectada el 20/10/2026)
+
+1A y 1C excluían la imagen de comprobación por `ID`, no por paciente. Las 212 imágenes de 1A
+incluyen otras vistas de cuatro pacientes reservados sin cruces (casos 76, 553, 560 y 850), y el
+conjunto candidato de 1C (213 imágenes) incluye además una vista del caso 287. No afecta al
+entrenamiento de ningún clasificador ni a las 12 imágenes reservadas con cruces, pero los 20
+pacientes de comprobación no quedaron completamente apartados del desarrollo técnico. Corregido en
+`sample.exclude_holdout_patients` (exclusión por `Case`, con prueba); las cifras de 1A y 1C de este
+informe son las de la versión anterior y no se han recalculado.
 
 ## Piloto 0 — disponibilidad (etiquetas visuales de las 1.875 imágenes)
 
-Fuente: `clasificacion_cruces_bus_bra.xlsx` (revisión visual por IA calibrada por el usuario), copiada a
-`cross_labels.csv` con su hash. Concordancia con las 100 etiquetas ciegas humanas: 87/92 en casos
-definidos; el "No" del Excel coincide con el humano en 25/26.
+Fuente: `clasificacion_cruces_bus_bra.xlsx`, copiada a `cross_labels.csv` con su hash. Cómo se obtuvo:
+inspección visual por un agente de IA de OpenAI en Codex con capacidad de interpretar imágenes (el
+identificador y la versión exacta del modelo no quedaron registrados), en láminas de hasta 12
+imágenes, una decisión por archivo. Criterio: Sí = al menos una cruz de delimitación reconocible (+, X
+o asterisco), aunque sea tenue o esté cortada; No = ninguna (texto, flechas o escala no bastan);
+Ambiguo = no se puede confirmar. Los 34 dudosos tuvieron una segunda inspección por la misma IA con
+ampliación ×2 (columna `segunda_revision`; no es un segundo revisor humano) y quedaron 14 ambiguos.
+Intervención humana documentada: el usuario confirmó el criterio sobre ejemplos antes de aplicarlo;
+no revisó las 1.875 decisiones, los 34 ampliados ni las 221 "No". Comprobación posterior y separada:
+concordancia con las 100 etiquetas ciegas humanas de 87/92 en casos definidos en ambas fuentes; el
+"No" del Excel coincide con el humano en 25/26. No es una validación humana exhaustiva.
 
 - 1.640 Sí / 221 No / 14 Ambiguo. U-Systems: 0 % con cruces; GE5 96,8 %; Toshiba 93,7 %; GE7 82,0 %.
 - Con etiquetas reales, las cruces son **más frecuentes en benignas** (90,0 % frente a 84,2 %), también
   dentro de cada dispositivo (OR Mantel-Haenszel 0,58; p < 0,001), y bajan con el BI-RADS (92 % en 2,
-  79 % en 5). La presencia de cruces es, por tanto, un predictor débil de benignidad.
+  79 % en 5). La presencia de cruces es, por tanto, un predictor débil de benignidad. **Estas pruebas
+  son exploratorias**: χ² y Mantel-Haenszel se calculan por imagen, aunque 811 pacientes aportan dos
+  vistas, y estratificar por dispositivo no corrige esa dependencia. Pendiente: análisis por paciente
+  con una definición explícita de presencia (por paciente: 928 solo con cruces, 117 sin, 17 mixtos).
 - Muestra (`pilot_sample.csv`, semilla 20261016): 60 pacientes, una imagen cada uno, 36 con cruces
-  (GE5/GE7/Toshiba × clase, 6 por celda) y 24 sin cruces (4 dispositivos × clase, 3 por celda);
-  40 desarrollo / 20 comprobación. Toshiba benigno sin cruces solo tiene 2 pacientes: el tercero
-  viene de GE7.
+  (GE5/GE7/Toshiba × clase, 6 por celda) y 24 sin cruces (4 dispositivos × clase, 3 por celda de
+  cuota); 40 desarrollo / 20 comprobación. Toshiba benigno sin cruces solo tiene 2 pacientes: el
+  déficit se cubrió con GE7 benigno sin cruces, que queda con 4.
 
 ## Piloto 1A — inserción sintética (anatomía conocida)
 
@@ -144,8 +166,8 @@ Rendimiento en test (388 imágenes): AUROC 0,89-0,89 y Dice 0,83-0,85 en los cua
 brazo empeora la clasificación ni la localización.
 
 **Sondas lejos de la lesión (≥ 30 px, 388 imágenes):** insertar cruces brillantes o tenues, o
-ediciones, no hace aparecer lesión (Δ segmentación < 0,01; ningún sitio supera 0,5) ni mueve
-p(maligno) (|Δp| ≤ 0,02) en ningún brazo. Una cruz aislada no es, por sí sola, una "lesión" para el
+ediciones, no hace aparecer lesión (Δ segmentación media < 0,01; ningún sitio supera 0,5) y el cambio
+medio absoluto de p(maligno) va de 0,003 a 0,024 según sonda y brazo. Una cruz aislada no es, por sí sola, una "lesión" para el
 modelo, y E_borde no aprendió a tratar las ediciones como lesión.
 
 **Retirada de las cruces reales** (24 imágenes de desarrollo; T frente a placebo a la misma distancia
@@ -158,16 +180,15 @@ del borde, media e IC95 % bootstrap por imagen):
 | E_borde_R | −0,047 (−0,103 a −0,002) | 0,050 (0,023 a 0,083) |
 | aug_cruces | **−0,022** (−0,045 a −0,004) | 0,063 (0,024 a 0,112) |
 
-Quitar las cruces que están en el borde de la lesión mueve la probabilidad de malignidad del modelo
-original unos 8,5 puntos de media y empeora algo su segmentación: el modelo usa la cruz **en
-contexto**, junto a la lesión, no como objeto aislado. Parte del efecto puede ser la propia edición
-en el borde (el placebo la controla solo en parte). Entrenar con cruces aleatorias reduce a la mitad
-la caída de Dice, pero no el cambio de probabilidad; R reduce ligeramente ambos frente a E_borde.
+La sonda produjo cambios modestos en promedio, compatibles con sensibilidad a las anotaciones o a la
+edición de su entorno; su contribución específica no se aísla con este diseño (T edita tejido junto
+al borde, deja residuos y trata también dígitos y símbolos). El Dice es el de la cabeza auxiliar de
+segmentación, no Grad-CAM: no dice nada aún sobre las explicaciones de Q2.
 
-**Con/sin cruces dentro del mismo dispositivo** (GE Logiq 7, 144 frente a 33 imágenes; único con
-ambas): Dice 0,825 frente a 0,761 en O (IC solapados). La diferencia es igual en aug_cruces (0,068),
-que no debería depender de las cruces: apunta a que las lesiones medidas con calibre son más fáciles
-de delimitar (mezcla de casos), no a un atajo.
+**Con/sin cruces dentro del mismo dispositivo** (mínimo 5 por grupo: GE Logiq 5, 152 frente a 10, y
+GE Logiq 7, 144 frente a 33): Dice en O 0,880 frente a 0,869 (GE5) y 0,825 frente a 0,761 (GE7), con
+diferencias parecidas en aug_cruces. Es una comparación entre imágenes distintas, confundida por la
+mezcla de lesiones: no permite afirmar ni descartar un atajo.
 
 Limitaciones: una semilla y una partición, 24 imágenes en la sonda de retirada, T con residuo
 visible (ver revisión ciega), Grad-CAM y Q2 no evaluados. Antes de usar estas cifras para decidir,
@@ -201,18 +222,21 @@ frente al placebo P) en cada imagen.
 | 20261102 | 0,026 → 0,025 | 0,057 → 0,032 | 0,016 → 0,013 | 0,893 / 0,915 | 0,801 / 0,818 |
 | 20261103 | 0,040 → 0,026 | 0,020 → 0,046 | 0,012 → 0,013 | 0,919 / 0,902 | 0,839 / 0,796 |
 
-- Diferencia pareada aug − O en |ΔDice|, agrupando semillas (IC95 % bootstrap por imagen):
+- Diferencia pareada aug − O en |ΔDice|, agrupando semillas (media por imagen de las 3 semillas e
+  IC95 % bootstrap remuestreando imágenes, una por paciente; recalculado en `figures/piloto3_efectos.csv`):
   desarrollo −0,009 (−0,021 a 0,002), mejora en 15/24 imágenes; comprobación −0,0005 (−0,006 a
-  0,004), mejora en 6/12. En |Δp|: −0,007 (−0,024 a 0,010) en desarrollo, no empeora de media pero
+  0,004), mejora en 6/12. En |Δp|: −0,007 (−0,025 a 0,010) en desarrollo, no empeora de media pero
   es inconsistente (peor en la semilla 3).
 - Cruces brillantes lejos de la lesión: la segmentación responde menos en aug (0,0065 → 0,0020) y
   p(maligno) cambia algo menos (0,031 → 0,024).
 - Rendimiento: AUROC igual (0,897 frente a 0,899 de media); Dice algo menor en 2 de 3 semillas.
 
-Lectura: el hallazgo más sólido es que **la dependencia del modelo original de las cruces reales es
-pequeña** (quitarlas cambia el Dice 0,01-0,04 y la probabilidad 0,02-0,06). Las cruces aleatorias la
-reducen un 25 % de media en desarrollo, en la misma dirección en las tres semillas, pero en la
-comprobación el efecto es nulo y los intervalos incluyen el cero. La regla solo exigía el signo, no
+Lectura: la dependencia media del modelo original de las cruces reales es **pequeña pero heterogénea**
+(medias por semilla: |ΔDice| 0,026-0,040 en desarrollo y 0,012-0,016 en comprobación; |Δp| 0,020-0,057
+en desarrollo; en 8 de las 24 imágenes de desarrollo |ΔDice| > 0,05 y en 6 |Δp| > 0,10 en al menos una
+semilla, máximos 0,27 y 0,60). Un cambio medio pequeño no demuestra independencia. Las cruces
+aleatorias la reducen un 25 % de media en desarrollo, en la misma dirección en las tres semillas, pero
+ningún intervalo excluye el cero y en la comprobación el efecto es nulo (positivo en 2 de 3 semillas). La regla solo exigía el signo, no
 un tamaño mínimo, así que puede aprobar una mejora despreciable: es una limitación del criterio que
 se registra aquí en lugar de cambiarlo a posteriori.
 

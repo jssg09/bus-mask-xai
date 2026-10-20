@@ -127,6 +127,8 @@ def main(split: str) -> None:
                 r.update({f"P_{k}": v for k, v in edit_signature(inpaint(image, plc, method, rng), plc).items()})
             image_rows.append(r)
         cv2.imwrite(str(OUT_DIR / split / f"{row['pilot_id']}_mascara_grafica.png"), edit_mask.astype(np.uint8) * 255)
+        if plc is not None:
+            cv2.imwrite(str(OUT_DIR / split / f"{row['pilot_id']}_mascara_placebo.png"), plc.astype(np.uint8) * 255)
         render_review(image, edit_mask, treated_by_method, OUT_DIR / split / f"{row['pilot_id']}_revision.png")
 
     results = pd.DataFrame(image_rows)

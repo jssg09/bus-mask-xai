@@ -23,7 +23,7 @@ from src.data import busbra_io
 
 from .cross_treatment import METHODS, inpaint, mark_mask_from_points, render_synthetic_cross
 from .labels import load_labeled_metadata
-from .sample import SAMPLE_CSV
+from .sample import exclude_holdout_patients
 from .synthetic_insertion import OUT_DIR, caliper_points
 
 SEED = 20261017
@@ -43,9 +43,8 @@ def patch_features(image: np.ndarray, x: int, y: int) -> list[float] | None:
 
 def main() -> None:
     root = busbra_io.default_busbra_root()
-    df = load_labeled_metadata()
-    holdout = set(pd.read_csv(SAMPLE_CSV).query("split == 'comprobacion'")["ID"])
-    pool = df[(df["cruces"] == "no") & ~df["ID"].isin(holdout)]
+    df = exclude_holdout_patients(load_labeled_metadata())
+    pool = df[df["cruces"] == "no"]
     rng = np.random.default_rng(SEED)
 
     rows = []

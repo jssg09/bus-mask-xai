@@ -6,7 +6,9 @@ La máscara tumoral solo sirve para colocar las cruces simuladas cerca del borde
 (como hace el ecografista) y para medir daño; el tratamiento solo recibe los
 puntos (con error de clic simulado).
 
-Excluye las imágenes de la partición de comprobación del piloto.
+Excluye todas las imágenes de los pacientes de comprobación del piloto. Hasta el
+20/10/2026 solo se excluía su imagen del piloto: los resultados publicados (212
+imágenes) incluyen otras vistas de cuatro de esos pacientes (casos 76, 553, 560 y 850).
 """
 
 from __future__ import annotations
@@ -19,7 +21,7 @@ from src.data import busbra_io
 
 from .cross_treatment import METHODS, inpaint, mark_mask_from_points, placebo_mask, render_synthetic_cross
 from .labels import PILOT_DIR, load_labeled_metadata
-from .sample import SAMPLE_CSV
+from .sample import exclude_holdout_patients
 
 SEED = 20261016
 CLICK_JITTER_PX = 1.5
@@ -101,9 +103,8 @@ def run_one(row: pd.Series, root, rng: np.random.Generator):
 
 def main() -> None:
     root = busbra_io.default_busbra_root()
-    df = load_labeled_metadata()
-    holdout = set(pd.read_csv(SAMPLE_CSV).query("split == 'comprobacion'")["ID"])
-    pool = df[(df["cruces"] == "no") & ~df["ID"].isin(holdout)].reset_index(drop=True)
+    df = exclude_holdout_patients(load_labeled_metadata())
+    pool = df[df["cruces"] == "no"].reset_index(drop=True)
     rng = np.random.default_rng(SEED)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)

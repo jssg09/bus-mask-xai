@@ -1,0 +1,5 @@
+desenlace,review_id,pilot_id,ID,Device,cruz,simbolo,artefacto,sitio_x,sitio_y
+Sin residuo ni artefacto,R14,P29,bus_0770-s,GE Logiq 5 @10-12MHz,no,no,no,75,115
+Cruz residual,R03,P50,bus_0360-r,GE Logiq 5 @10-12MHz,sí,no,sí,55,172
+Dígito residual,R08,P28,bus_0902-r,GE Logiq 7 @10-14MHz,no,sí,no,113,49
+Artefacto visible,R02,P52,bus_1015-s,Toshiba Aplio 300 @12-14 MHz,no,no,sí,254,179

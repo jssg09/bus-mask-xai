@@ -1,0 +1,23 @@
+{
+  "ID":"bus_0860-l",
+  "puntos":[
+    [
+      32,
+      312
+    ],
+    [
+      255,
+      289
+    ]
+  ],
+  "contraste_visualizacion":[
+    3.0,
+    45.0
+  ],
+  "mae_Referencia":0.0,
+  "mae_Con cruz":40.5238095238,
+  "mae_Telea":6.8095238095,
+  "mae_Navier-Stokes":6.7142857143,
+  "mae_Biarmónico":5.3333333333,
+  "mae_Telea + speckle":10.9523809524
+}
