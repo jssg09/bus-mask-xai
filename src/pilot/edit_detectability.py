@@ -3,7 +3,8 @@
 marca el borde). Sobre las imágenes del piloto 1A, se comparan parches de 15x15
 centrados en cada cruz insertada: tratados (por método) frente al mismo parche de
 la imagen limpia. Clasificador logístico con rasgos de textura simples y CV
-agrupada por imagen: AUC 0,5 = edición indetectable con esos rasgos.
+agrupada por paciente (hasta el 20/10/2026, por imagen: así se obtuvieron las cifras
+publicadas, commit 935cf2c): AUC 0,5 = edición indetectable con esos rasgos.
 
 Es una métrica técnica de la imagen, no de diagnóstico.
 """
@@ -62,13 +63,13 @@ def main() -> None:
                 f_t, f_c = patch_features(treated, x, y), patch_features(clean, x, y)
                 if f_t is None:
                     continue
-                rows.append({"ID": row["ID"], "method": method, "edited": 1, "f": f_t})
-                rows.append({"ID": row["ID"], "method": method, "edited": 0, "f": f_c})
+                rows.append({"Case": row["Case"], "method": method, "edited": 1, "f": f_t})
+                rows.append({"Case": row["Case"], "method": method, "edited": 0, "f": f_c})
 
     data = pd.DataFrame(rows)
     out = []
     for method, g in data.groupby("method"):
-        X, y, groups = np.vstack(g["f"]), g["edited"].to_numpy(), g["ID"].to_numpy()
+        X, y, groups = np.vstack(g["f"]), g["edited"].to_numpy(), g["Case"].astype(str).to_numpy()
         aucs = []
         for tr, te in GroupKFold(n_splits=5).split(X, y, groups):
             model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(X[tr], y[tr])

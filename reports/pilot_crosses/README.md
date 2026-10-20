@@ -15,17 +15,19 @@ pacientes) no se abre hasta congelar parámetros.
 | 2 | ¿Aporta algo el recorte periférico (C)? | hecho | `peripheral_crop.py` |
 | R | Ediciones de relleno aleatorias para descorrelacionar la firma | implementado | `cross_treatment.random_edit_mask`, `treat_with_random_edits` |
 | 3 | Sensibilidad del modelo a las cruces (no estima el efecto de Q1) | ejecutado, 1 y 3 semillas | `model_probe.py`, `model_probe_seeds.py` |
-| — | Figuras para la memoria (sin entrenar) | hecho | `report_figures.py` → `figures/` |
+| — | Figuras para la memoria (sin entrenar) | hecho; el MAE de la figura sintética se calcula sobre las dos cruces insertadas, no solo la ampliada | `report_figures.py` → `figures/` |
 
 ## Incidencia: reserva de pacientes en los pilotos sintéticos (detectada el 20/10/2026)
 
 1A y 1C excluían la imagen de comprobación por `ID`, no por paciente. Las 212 imágenes de 1A
 incluyen otras vistas de cuatro pacientes reservados sin cruces (casos 76, 553, 560 y 850), y el
-conjunto candidato de 1C (213 imágenes) incluye además una vista del caso 287. No afecta al
-entrenamiento de ningún clasificador ni a las 12 imágenes reservadas con cruces, pero los 20
-pacientes de comprobación no quedaron completamente apartados del desarrollo técnico. Corregido en
-`sample.exclude_holdout_patients` (exclusión por `Case`, con prueba); las cifras de 1A y 1C de este
-informe son las de la versión anterior y no se han recalculado.
+conjunto candidato de 1C (213 imágenes) incluye además una vista del caso 287. No afectó al
+entrenamiento de los clasificadores diagnósticos del piloto 3 ni a las 12 imágenes reservadas con
+cruces, pero los 20 pacientes de comprobación no quedaron completamente apartados del desarrollo
+técnico. Corregido en `sample.exclude_holdout_patients` (exclusión por `Case`, con prueba). Las cifras
+de 1A y 1C de este informe no se han recalculado: las produjo el código del commit `935cf2c` (donde
+están también sus resultados); `cross_treatment.py` cambió después, así que para reproducirlas hay
+que usar ese commit.
 
 ## Piloto 0 — disponibilidad (etiquetas visuales de las 1.875 imágenes)
 
@@ -47,7 +49,8 @@ concordancia con las 100 etiquetas ciegas humanas de 87/92 en casos definidos en
   79 % en 5). La presencia de cruces es, por tanto, un predictor débil de benignidad. **Estas pruebas
   son exploratorias**: χ² y Mantel-Haenszel se calculan por imagen, aunque 811 pacientes aportan dos
   vistas, y estratificar por dispositivo no corrige esa dependencia. Pendiente: análisis por paciente
-  con una definición explícita de presencia (por paciente: 928 solo con cruces, 117 sin, 17 mixtos).
+  con una definición explícita de presencia (por paciente: 928 solo con cruces, 117 sin, 17 mixtos y
+  2 solo con imágenes ambiguas; total 1.064).
 - Muestra (`pilot_sample.csv`, semilla 20261016): 60 pacientes, una imagen cada uno, 36 con cruces
   (GE5/GE7/Toshiba × clase, 6 por celda) y 24 sin cruces (4 dispositivos × clase, 3 por celda de
   cuota); 40 desarrollo / 20 comprobación. Toshiba benigno sin cruces solo tiene 2 pacientes: el
@@ -81,6 +84,10 @@ indetectable**, y las cruces están en el borde de la lesión: inpaintar solo do
 puede sustituir un atajo (la cruz) por otro (la firma de edición en el borde). Para Q1 hace falta
 descorrelacionar: aplicar ediciones placebo de igual forma en posiciones aleatorias de todas las
 imágenes, con y sin cruces (se evalúa en el piloto 3).
+
+La validación cruzada de esos AUC se agrupó por imagen, no por paciente: otras vistas de una misma
+paciente pudieron caer en pliegues distintos. Son resultados técnicos exploratorios; el código agrupa
+ahora por paciente para cualquier repetición.
 
 ## Piloto 2 — recorte periférico
 
@@ -137,7 +144,10 @@ el borde de la imagen. Además, **el relleno R no camufla los sitios tratados**:
 ninguna edición aleatoria, pero sí la mitad de los sitios tratados, que están en el borde de la
 lesión, son más grandes y tienen restos. Capturar los adornos (`CROSS_DECORATIONS`) baja el
 contraste residual en los sitios marcados (mediana z 4,7 → 3,9) a costa de un 27 % más de píxeles
-editados; no lo resuelve. Falta el segundo revisor.
+editados; no lo resuelve. Falta el segundo revisor. **Cegamiento:** debe completar su valoración en
+`revisar_residuo.html` antes de consultar `figures/fig_tratamiento_real*`, las imágenes originales
+identificadas (`images_original/`, `real_treatment/`), `blind_review/resultado_*.csv`, la clave y esta
+sección, que revelan ejemplos y desenlaces del primer revisor.
 
 ## R — ediciones de relleno aleatorias
 
