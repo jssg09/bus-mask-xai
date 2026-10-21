@@ -118,6 +118,21 @@ Muestra el flujo de preprocesamiento con lotes reales de imágenes y las verific
 
 Para regenerar el resto de artefactos de preprocesamiento (`border_audit`, `checks`) y ver el detalle de cada decisión: [reports/preprocessing/README.md](reports/preprocessing/README.md).
 
+### Git LFS
+
+Los binarios pesados (pesos de modelos y datos crudos) se versionan con [Git LFS](https://git-lfs.com). Patrones en `.gitattributes`: `*.pt`, `*.pth`, `*.ckpt`, `*.h5`, `*.zip` y las imágenes (`png`, `jpg`, `jpeg`) bajo `data/raw/`. El resto de archivos (código, CSV, JSON, figuras de `reports/`) va en git normal.
+
+```bash
+brew install git-lfs && git lfs install      # una vez por equipo (en Linux: apt install git-lfs)
+git clone https://github.com/jssg09/bus-mask-xai.git
+git lfs pull                                 # descarga pesos y datos si no se bajaron al clonar
+git lfs ls-files                             # lista lo que está en LFS
+```
+
+- Sin `git lfs install`, esos archivos aparecen como punteros de texto de ~130 bytes y el entrenamiento falla al cargarlos.
+- Las reglas están configuradas, pero **ningún archivo está todavía en LFS**: los pesos (`checkpoints/`, ≈ 530 MB) y `data/raw/` siguen fuera del repositorio. Para subirlos hay que quitar `*.pt`, `*.pth`, `*.h5` y `*.ckpt` del `.gitignore`, o añadirlos con `git add -f`, y revisar la cuota de LFS del remoto (el plan gratuito de GitHub da 1 GB de almacenamiento y 1 GB de transferencia al mes).
+- Si ya hubiera binarios grandes en el historial, no basta con añadir `.gitattributes`: hay que migrarlos con `git lfs migrate import --include="*.pt"`, lo que reescribe el historial.
+
 ## Estructura
 
 ```
