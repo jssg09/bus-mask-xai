@@ -1,4 +1,4 @@
-# Datos (no versionar imágenes/pesos pesados)
+# Datos (no versionar imágenes/pesos pesados). BUS-BRA se baja con: python -m src.data.bus_bra.download
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
@@ -14,7 +14,8 @@ venv/
 # Notebooks
 .ipynb_checkpoints/
 
-# Modelos y checkpoints
+# Modelos y checkpoints (se regeneran con python -m src.q1.run_all)
+checkpoints/
 *.pt
 *.pth
 *.h5
@@ -25,6 +26,10 @@ reports/pilot_crosses/real_treatment/*/*/
 reports/pilot_crosses/real_treatment/*/*_revision.png
 reports/pilot_crosses/blind_review/images/
 reports/pilot_crosses/model_probe_seeds/std*.txt
+
+# Logs y salidas de depuración
+*.log
+reports/smoke_test/
 
 # Entorno / SO
 .DS_Store

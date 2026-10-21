@@ -11,11 +11,9 @@ Desde la raíz del repo (`bus-mask-xai/`):
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# 2. Datos (una vez): BUS-BRA en data/raw/bus_bra/ con bus_data.csv, Images/ y Masks/
+# 2. Datos (una vez): descarga y verifica BUS-BRA en data/raw/bus_bra/
 #    Fuente: https://zenodo.org/records/8231412  (BUSBRA.zip, SHA-256 BA3E6ED1...580FF)
-mkdir -p data/raw/bus_bra
-curl -L -o /tmp/BUSBRA.zip "https://zenodo.org/records/8231412/files/BUSBRA.zip?download=1"
-unzip -q /tmp/BUSBRA.zip -d /tmp && cp -R /tmp/BUSBRA/. data/raw/bus_bra/
+.venv/bin/python -m src.data.bus_bra.download
 
 # 3. Regenerar artefactos
 .venv/bin/python -m src.data.bus_bra.splits         # reports/splits/reference_split.csv

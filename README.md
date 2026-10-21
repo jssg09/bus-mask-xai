@@ -62,11 +62,9 @@ Todos los comandos se lanzan desde la raíz del repo. Requiere Python 3.10+. El 
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# Datos: BUS-BRA (Zenodo 8231412, licencia CC BY 4.0, ~134 MB)
-mkdir -p data/raw/bus_bra
-curl -L -o /tmp/BUSBRA.zip "https://zenodo.org/records/8231412/files/BUSBRA.zip?download=1"
-shasum -a 256 /tmp/BUSBRA.zip     # debe ser ba3e6ed19cc37c682d8d39e25435bbf8a555a12cb7e641b5f2117685c95580ff
-unzip -q /tmp/BUSBRA.zip -d /tmp && cp -R /tmp/BUSBRA/. data/raw/bus_bra/    # deja Images/, Masks/ y bus_data.csv
+# Datos: BUS-BRA (Zenodo 8231412, CC BY 4.0, ~134 MB). Descarga, verifica el SHA-256 y extrae en data/raw/bus_bra/
+.venv/bin/python -m src.data.bus_bra.download          # idempotente: si ya está completo, no hace nada
+.venv/bin/python -m src.data.bus_bra.download --check  # solo comprueba el contenido local (1.875 imágenes y máscaras + CSV)
 ```
 
 ### 2. Generar particiones y presupuestos (en este orden)
@@ -118,20 +116,11 @@ Muestra el flujo de preprocesamiento con lotes reales de imágenes y las verific
 
 Para regenerar el resto de artefactos de preprocesamiento (`border_audit`, `checks`) y ver el detalle de cada decisión: [reports/preprocessing/README.md](reports/preprocessing/README.md).
 
-### Git LFS
+### Qué se versiona y qué no
 
-Los binarios pesados (pesos de modelos y datos crudos) se versionan con [Git LFS](https://git-lfs.com). Patrones en `.gitattributes`: `*.pt`, `*.pth`, `*.ckpt`, `*.h5`, `*.zip` y las imágenes (`png`, `jpg`, `jpeg`) bajo `data/raw/`. El resto de archivos (código, CSV, JSON, figuras de `reports/`) va en git normal.
-
-```bash
-brew install git-lfs && git lfs install      # una vez por equipo (en Linux: apt install git-lfs)
-git clone https://github.com/jssg09/bus-mask-xai.git
-git lfs pull                                 # descarga pesos y datos si no se bajaron al clonar
-git lfs ls-files                             # lista lo que está en LFS
-```
-
-- Sin `git lfs install`, esos archivos aparecen como punteros de texto de ~130 bytes y el entrenamiento falla al cargarlos.
-- Las reglas están configuradas, pero **ningún archivo está todavía en LFS**: los pesos (`checkpoints/`, ≈ 530 MB) y `data/raw/` siguen fuera del repositorio. Para subirlos hay que quitar `*.pt`, `*.pth`, `*.h5` y `*.ckpt` del `.gitignore`, o añadirlos con `git add -f`, y revisar la cuota de LFS del remoto (el plan gratuito de GitHub da 1 GB de almacenamiento y 1 GB de transferencia al mes).
-- Si ya hubiera binarios grandes en el historial, no basta con añadir `.gitattributes`: hay que migrarlos con `git lfs migrate import --include="*.pt"`, lo que reescribe el historial.
+- **Sí:** código, tests, CSV/JSON de resultados (`reports/`), particiones y presupuestos, predicciones por imagen, figuras y las bitácoras.
+- **No (en `.gitignore`):** las imágenes y máscaras de BUS-BRA (`data/raw/`, se bajan con el comando de arriba), los pesos de los modelos (`checkpoints/`, se regeneran con `python -m src.q1.run_all`, ≈ 35 min) y los logs.
+- **Git LFS** queda configurado en `.gitattributes` (`*.pt`, `*.pth`, `*.ckpt`, `*.h5`, `*.zip` e imágenes bajo `data/raw/`) como red de seguridad: si alguien fuerza la subida de un binario pesado con `git add -f`, irá a LFS y no al historial normal. No hay ningún archivo en LFS hoy. Quien quiera usarlo: `git lfs install` una vez por equipo. El plan gratuito de GitHub da 1 GB de almacenamiento y 1 GB de transferencia al mes.
 
 ## Estructura
 
