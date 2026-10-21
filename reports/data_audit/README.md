@@ -6,6 +6,8 @@ originales de `data/raw/` (que no se versionan en git): todo esto son
 artefactos derivados, versionados, para que el equipo pueda revisar y
 reproducir los hallazgos sin tener que volver a ejecutar nada.
 
+> **Continuación (2026-10-20):** el preprocesamiento común de Q1 (letterbox, recorte de márgenes negros, normalización sin CLAHE), sus verificaciones y las particiones por paciente se documentan en [`../preprocessing/README.md`](../preprocessing/README.md).
+
 ## Cómo se generó cada archivo
 
 | Archivo | Generado por | Qué contiene |

@@ -1,0 +1,42 @@
+{
+  "n_imagenes": 1875,
+  "pasan_pct": {
+    "proporcion": 100.0,
+    "mascara_no_vacia": 100.0,
+    "area_lesion": 100.0,
+    "iou_ida_vuelta": 98.51,
+    "tensor_finito": 100.0
+  },
+  "iou_medio": 0.9326,
+  "iou_p5": 0.8806,
+  "tensor_media_canal": [
+    -1.009,
+    -0.902,
+    -0.676
+  ],
+  "tensor_std_canal": [
+    0.945,
+    0.966,
+    0.962
+  ],
+  "particiones": {
+    "pacientes_compartidos": 0,
+    "por_particion": {
+      "test": {
+        "imagenes": 280,
+        "pacientes": 159,
+        "malignos_pct": 31.4
+      },
+      "train": {
+        "imagenes": 1322,
+        "pacientes": 746,
+        "malignos_pct": 32.5
+      },
+      "val": {
+        "imagenes": 273,
+        "pacientes": 159,
+        "malignos_pct": 33.0
+      }
+    }
+  }
+}

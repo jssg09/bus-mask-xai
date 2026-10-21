@@ -1,0 +1,114 @@
+{
+  "0": {
+    "semillas": 3,
+    "mejor_epoca": [
+      4,
+      3,
+      5
+    ],
+    "val_cls_loss": {
+      "media": 0.3344,
+      "min": 0.3256,
+      "max": 0.3469
+    },
+    "val_auroc": {
+      "media": 0.922,
+      "min": 0.9166,
+      "max": 0.9302
+    },
+    "val_brier": {
+      "media": 0.1039,
+      "min": 0.1005,
+      "max": 0.1061
+    },
+    "val_dice": {
+      "media": 0.0617,
+      "min": 0.0228,
+      "max": 0.1095
+    }
+  },
+  "10": {
+    "semillas": 3,
+    "mejor_epoca": [
+      12,
+      11,
+      7
+    ],
+    "val_cls_loss": {
+      "media": 0.3129,
+      "min": 0.2902,
+      "max": 0.326
+    },
+    "val_auroc": {
+      "media": 0.9316,
+      "min": 0.925,
+      "max": 0.9434
+    },
+    "val_brier": {
+      "media": 0.0953,
+      "min": 0.0906,
+      "max": 0.0978
+    },
+    "val_dice": {
+      "media": 0.6484,
+      "min": 0.6245,
+      "max": 0.6731
+    }
+  },
+  "25": {
+    "semillas": 3,
+    "mejor_epoca": [
+      14,
+      7,
+      7
+    ],
+    "val_cls_loss": {
+      "media": 0.3146,
+      "min": 0.2978,
+      "max": 0.3237
+    },
+    "val_auroc": {
+      "media": 0.9307,
+      "min": 0.9249,
+      "max": 0.9412
+    },
+    "val_brier": {
+      "media": 0.0965,
+      "min": 0.0938,
+      "max": 0.0992
+    },
+    "val_dice": {
+      "media": 0.676,
+      "min": 0.6399,
+      "max": 0.7161
+    }
+  },
+  "100": {
+    "semillas": 3,
+    "mejor_epoca": [
+      12,
+      6,
+      6
+    ],
+    "val_cls_loss": {
+      "media": 0.318,
+      "min": 0.3029,
+      "max": 0.3349
+    },
+    "val_auroc": {
+      "media": 0.9286,
+      "min": 0.9192,
+      "max": 0.937
+    },
+    "val_brier": {
+      "media": 0.0977,
+      "min": 0.0895,
+      "max": 0.103
+    },
+    "val_dice": {
+      "media": 0.7289,
+      "min": 0.7096,
+      "max": 0.765
+    }
+  }
+}

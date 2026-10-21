@@ -1,0 +1,34 @@
+{
+  "seed": 20261020,
+  "fractions": {
+    "train": 0.7,
+    "test": 0.15,
+    "val": 0.15
+  },
+  "stratified_by": [
+    "Device",
+    "Pathology"
+  ],
+  "unit": "Case",
+  "pilot_patients_marked": 60,
+  "counts": {
+    "test": {
+      "imagenes": 280,
+      "pacientes": 159,
+      "malignos": 88,
+      "piloto_imagenes": 20
+    },
+    "train": {
+      "imagenes": 1322,
+      "pacientes": 746,
+      "malignos": 429,
+      "piloto_imagenes": 72
+    },
+    "val": {
+      "imagenes": 273,
+      "pacientes": 159,
+      "malignos": 90,
+      "piloto_imagenes": 15
+    }
+  }
+}

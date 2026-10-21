@@ -1,0 +1,57 @@
+{
+  "seed": 20261021,
+  "levels_pct": [
+    0,
+    10,
+    25,
+    100
+  ],
+  "unit": "Case",
+  "stratified_by": [
+    "Device",
+    "Pathology"
+  ],
+  "counts": {
+    "0": {
+      "pacientes": 0,
+      "imagenes": 0,
+      "malignas": 0
+    },
+    "10": {
+      "pacientes": 78,
+      "imagenes": 143,
+      "malignas": 48,
+      "pct_malignas": 33.6,
+      "pacientes_por_dispositivo": {
+        "GE Logiq 5 @10-12MHz": 35,
+        "GE Logiq 7 @10-14MHz": 35,
+        "Toshiba Aplio 300 @12-14 MHz": 6,
+        "U-Systems @10-14MHz": 2
+      }
+    },
+    "25": {
+      "pacientes": 191,
+      "imagenes": 342,
+      "malignas": 113,
+      "pct_malignas": 33.0,
+      "pacientes_por_dispositivo": {
+        "GE Logiq 5 @10-12MHz": 87,
+        "GE Logiq 7 @10-14MHz": 87,
+        "Toshiba Aplio 300 @12-14 MHz": 14,
+        "U-Systems @10-14MHz": 3
+      }
+    },
+    "100": {
+      "pacientes": 746,
+      "imagenes": 1322,
+      "malignas": 429,
+      "pct_malignas": 32.5,
+      "pacientes_por_dispositivo": {
+        "GE Logiq 5 @10-12MHz": 344,
+        "GE Logiq 7 @10-14MHz": 342,
+        "Toshiba Aplio 300 @12-14 MHz": 50,
+        "U-Systems @10-14MHz": 10
+      }
+    }
+  }
+}
