@@ -42,7 +42,7 @@ PNG original (gris, tamaño variable)
   → letterbox a 224×224 (proporción conservada, relleno 0)
   → /255 → 3 canales → media/desviación de ImageNet   (sin CLAHE ni ajuste de contraste, ver apartado 3)
   → flip horizontal p = 0,5 (solo entrenamiento)
-La máscara recibe el mismo recorte y letterbox (vecino más cercano, relleno 0) y es solo objetivo auxiliar, nunca entrada.
+La imagen se reduce con interpolación por área (cv2.INTER_AREA); la máscara recibe el mismo recorte y letterbox (vecino más cercano, relleno 0) y es solo objetivo auxiliar, nunca entrada.
 ```
 
 Código: `src/data/bus_bra/transforms.py`, `dataset.py`, `splits.py`, `border_audit.py`, `checks.py`; visor `src/viewer.py`.
@@ -51,7 +51,8 @@ Código: `src/data/bus_bra/transforms.py`, `dataset.py`, `splits.py`, `border_au
 
 - **Problema:** las imágenes tienen tamaños distintos (p. ej. 274×353, 387×405). Forzarlas a 224×224 las estira y deforma la lesión.
 - **Decisión:** reducir manteniendo la proporción hasta que el lado largo mida 224 y centrar sobre lienzo negro. La máscara usa la misma transformación con interpolación de vecino más cercano.
-- **Reversibilidad:** `LetterboxInfo` guarda escala, relleno y recorte; `unletterbox` devuelve un mapa 224×224 (p. ej. Grad-CAM) al espacio de la imagen original, necesario para las métricas de localización.
+- **Interpolación de la imagen (documentado el 21/10):** se usa interpolación por área (`cv2.INTER_AREA`) en lugar de la bilineal que proponía la revisión metodológica del 19/10. En BUS-BRA todas las imágenes se reducen (ninguna tiene el lado largo menor de 224), y para reducir el promedio por área evita el *aliasing* que produce la bilineal al saltarse píxeles, lo que conserva mejor el speckle. Es una desviación menor y favorable; se mantiene igual en BrEaST.
+- **Reversibilidad:** `LetterboxInfo` guarda escala, relleno y recorte; `unletterbox` devuelve un mapa 224×224 (p. ej. Grad-CAM) al espacio de la imagen original si se necesita. Las métricas de localización de Q1 (Dice) se calculan en el espacio 224×224, el mismo para los cuatro niveles; el relleno no las infla porque el Dice no cuenta el fondo.
 - **Evidencia:** `tests/test_transforms.py` (proporción, relleno centrado, máscara alineada, ida y vuelta) y las verificaciones del apartado 4.
 
 ## 2. Recorte conservador de márgenes negros (2026-10-20) — ADOPTADO
@@ -224,7 +225,7 @@ La supervisión espacial mejora claramente la **localización** y no produce un 
 
 - Una sola partición y un solo sorteo de presupuestos; la configuración se ajustó con el nivel 100 % y una semilla (apartado 9).
 - Prueba pequeña (159 pacientes, 88 imágenes malignas): intervalos anchos.
-- El Dice es el de la cabeza auxiliar de segmentación a umbral 0,5, no de Grad-CAM; no dice nada sobre explicaciones (Q2).
+- El Dice es el de la cabeza auxiliar de segmentación a umbral 0,5, calculado en el espacio 224×224 tras el letterbox (no en la resolución original), no de Grad-CAM; no dice nada sobre explicaciones (Q2).
 - No se evaluó dependencia de las cruces de medición ni rendimiento por ecógrafo.
 - La generalización externa (BrEaST) y la calibración posterior quedan pendientes: sin ellas, Q1 no está cerrado.
 
