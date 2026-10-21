@@ -19,6 +19,19 @@
     0.966,
     0.962
   ],
+  "relleno_letterbox": {
+    "fraccion_media_por_clase": {
+      "benigno": 0.217,
+      "maligno": 0.213
+    },
+    "auroc_relleno_vs_maligno": 0.498,
+    "auroc_por_ecografo": {
+      "GE Logiq 5 @10-12MHz": 0.546,
+      "GE Logiq 7 @10-14MHz": 0.505,
+      "Toshiba Aplio 300 @12-14 MHz": 0.485,
+      "U-Systems @10-14MHz": 0.331
+    }
+  },
   "particiones": {
     "pacientes_compartidos": 0,
     "por_particion": {

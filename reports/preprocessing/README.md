@@ -77,6 +77,7 @@ Sobre las 1.875 imágenes (`checks.json`, `python -m src.data.bus_bra.checks`). 
 | Área de lesión coherente (±15 %) | 100 % |
 | Alineación imagen–máscara (IoU de ida y vuelta ≥ 0,85) | 98,5 % (IoU medio 0,933; percentil 5: 0,881) |
 | Tensores sin NaN/infinitos | 100 % |
+| Relleno del letterbox sin patrón por clase (añadido el 21/10, lo pedía la revisión metodológica del 19/10) | fracción media 0,217 benignas / 0,213 malignas; AUROC del relleno para predecir malignidad 0,498 (por ecógrafo 0,49-0,55; U-Systems 0,33 con solo 25 imágenes) |
 
 El 1,5 % bajo 0,85 es pérdida de borde en lesiones pequeñas al reducir y ampliar, no un error de alineación. El tensor normalizado no queda centrado en 0 (media por canal ≈ −1,0/−0,9/−0,7) porque las ecografías son oscuras; es esperable.
 
