@@ -257,7 +257,7 @@ def seeds_effect_figure() -> pd.DataFrame:
             ax.tick_params(axis="x", labelsize=6.5)
             ax.xaxis.set_major_locator(mticker.MaxNLocator(5))
             ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:.3f}".replace(".", ",")))
-    fig.supxlabel("Diferencia emparejada aug_cruces − O (valores negativos: menor dependencia con aug_cruces)",
+    fig.supxlabel("Diferencia emparejada aug_cruces − O (valores negativos: menor sensibilidad a la retirada de cruces)",
                   fontsize=7)
     fig.tight_layout(pad=0.3, h_pad=0.6, w_pad=0.8)
     fig.savefig(OUT_DIR / "fig_piloto3_efectos.png", dpi=220)
