@@ -19,34 +19,35 @@ negativos son un resultado secundario, con denominadores explícitos.
 | Clasificador base | Serie principal de Q1 (aug_cruces), nivel 0 %, cinco semillas. Señales y AURC por semilla y su media. Elegido por diseño, no por rendimiento, y sin usar BrEaST: es el caso sin máscaras y separa Q2 de la intervención de Q1. |
 | Análisis exploratorio | Mismo procedimiento con el nivel 100 % de la serie principal; si la aportación de X cambia con la supervisión espacial. |
 | Modelo de desarrollo | Serie de control, 0 %, semilla 20261018 (y 100 % para pruebas), mientras no exista la serie principal. Sus pesos reproducen `reports/q1_runs/test_predictions.csv` (diferencia máxima de probabilidad < 0,001). |
-| Grad-CAM | Librería `grad-cam`, capa `layer4` (confirmada por Johan). Mapa en el espacio 224 × 224 del letterbox, normalizado a [0, 1], comparado solo dentro de la región con imagen. |
-| Perturbaciones | Brillo ±10 %, contraste ±10 %, speckle multiplicativo 0,05, resolución ×0,5, ganancia por profundidad (TGC) ±10 % y gamma 0,9/1,1. Se aplican tras el letterbox y solo dentro de la región, sin cambiar la geometría. No se eligen según el acierto ni la conservación de la clase. Magnitudes en `perturbation_magnitudes.csv` (SSIM mediano ≥ 0,88). |
+| Grad-CAM | Librería `grad-cam`, capa `layer4` (confirmada por Johan). Explica la **clase predicha** en la imagen original al umbral de decisión (logit si es maligna, −logit si es benigna) y mantiene esa clase en todas sus perturbaciones. Mapa en el espacio 224 × 224 del letterbox, normalizado a [0, 1], comparado solo dentro de la región con imagen. |
+| Umbral de decisión | El más alto que alcanza una **sensibilidad del 90 %** en validación, por modelo, con probabilidades calibradas; se aplica sin cambios a prueba y a BrEaST. Define la clase predicha, el error y U. Prioriza la sensibilidad, porque un falso negativo retrasa el diagnóstico de un cáncer, y deja todos los modelos (semillas y niveles) en el mismo punto de operación. El índice de Youden (Youden, 1950) se informa como análisis de sensibilidad. |
+| Perturbaciones | Brillo ±10 %, contraste ±10 %, speckle multiplicativo 0,05, resolución ×0,75, ganancia por profundidad (TGC) ±10 % y gamma 0,9/1,1. Se aplican tras el letterbox y solo dentro de la región, sin cambiar la geometría. No se eligen según el acierto ni la conservación de la clase. Magnitudes en `perturbation_magnitudes.csv`. |
 | Control aparte | La retirada de cruces (T frente a P) se mantiene como sonda de atajos, separada de estas perturbaciones. |
 | PΔ | Media sobre las perturbaciones de \|p perturbada − p original\|, con probabilidades calibradas. |
-| X | Media sobre las perturbaciones de la inestabilidad entre el mapa original y el perturbado. Se calculan dos variantes: 1 − IoU de los mapas binarizados al 50 % del máximo (`x_iou`) y 1 − correlación de Pearson (`x_corr`). |
+| X | Media sobre las perturbaciones de la inestabilidad entre el mapa original y el perturbado. **Principal: 1 − correlación de Pearson** entre mapas (`x_corr`), sin umbral. Sensibilidad: 1 − IoU de los mapas binarizados al 50 % del máximo (`x_iou`). |
+| Mapas degenerados | Mapa nulo o constante tras una perturbación: cuenta como inestabilidad máxima (1 − correlación = 1), porque la explicación ha desaparecido. Se informa su frecuencia y se repite el análisis sin esas imágenes como sensibilidad. En desarrollo: 0 mapas originales y 8 de 2.730 perturbados. |
 | Combinación | Regresión logística sobre señales estandarizadas, con como mucho tres coeficientes. Ajuste en validación con cross-fitting (5 pliegues agrupados por paciente y estratificados por error); el modelo final se ajusta en toda la validación y se aplica a prueba y a BrEaST. |
 | Particiones | Desarrollo solo con validación. La prueba interna y BrEaST se usan una vez cada una, con el procedimiento congelado. |
 | Incertidumbre | Diferencias de AURC con IC 95 % remuestreando pacientes; con cinco semillas, también las semillas. |
 | Ampliación aprobada | Inestabilidad de los mapas entre las cinco semillas, cuando estén los modelos de la serie principal. |
 
-## Pendiente de decidir
+## Implicaciones para Q1 (pendiente de que Johan las adopte)
 
-1. **Objetivo de Grad-CAM para las predicciones benignas.** Con el logit de malignidad, en validación el
-   15 % de los mapas originales sale vacío (41 de 273, todos benignos predichos como benignos) y en los
-   benignos bien clasificados el mapa apenas toca la lesión (Dice mediano 0). Opciones: mantener el logit
-   de malignidad; usar la clase predicha en la imagen original (−logit si es benigna), fija para sus
-   perturbaciones; o tratar los mapas vacíos como un caso aparte. Afecta también a la localización de Q1.
-2. **Magnitud de la pérdida de resolución.** Con ×0,5 el mapa cambia casi por completo (`x_iou` mediano
-   0,98), así que esa perturbación aporta poca variación entre imágenes.
-3. **Variante principal de X.** `x_iou` y `x_corr` están muy relacionadas (Spearman 0,93).
-4. **Regla del umbral que define el error.** Común con Q1 (regla pendiente con Johan).
-5. **Regla de los mapas degenerados.** Provisional: inestabilidad máxima.
+- **Umbral:** la sensibilidad y la especificidad de Q1 se calculan con la misma regla (sensibilidad del
+  90 % en validación, por modelo), con `src/q2/threshold.py`; Youden como sensibilidad.
+- **Localización con Grad-CAM en los cuatro niveles:** misma función (`src/q2/gradcam.py`, capa `layer4`,
+  clase predicha) y mismas métricas (`src/q2/maps.localization`: Dice e IoU del mapa binarizado al 50 % y
+  fracción de energía dentro de la lesión). No requiere reentrenar: Grad-CAM se calcula sobre los pesos.
+- **Memoria:** donde se dice que Grad-CAM se calcula sobre el logit de malignidad (fase 6 de 3.3 y
+  apartado 4.5.2) y donde el umbral aparece como "fijado en validación" sin regla (fase 5), cambiar a
+  lo anterior.
 
 ## Código y resultados
 
 | Archivo | Contenido |
 |---|---|
-| `src/q2/gradcam.py` | Grad-CAM sobre el logit del modelo de Q1 |
+| `src/q2/gradcam.py` | Grad-CAM de la clase predicha con el modelo de Q1 |
+| `src/q2/threshold.py` | Umbral de decisión (sensibilidad del 90 %) e índice de Youden para la sensibilidad |
 | `src/q2/maps.py` | Región válida, binarización, X y localización frente a la máscara |
 | `src/q2/perturbations.py` | Las diez perturbaciones, reproducibles por imagen |
 | `src/q2/extract.py` | Señales por imagen (probabilidad calibrada original y perturbada, PΔ, X, localización) |
@@ -58,3 +59,17 @@ negativos son un resultado secundario, con denominadores explícitos.
 ## Registro de cambios
 
 - 17/11/2026: nota inicial.
+- 17/11/2026: tras la primera extracción en validación con el modelo de desarrollo. Con el logit de
+  malignidad, 41 de 273 mapas salieron vacíos (todos benignos bien clasificados) y en los benignos el mapa
+  no tocaba la lesión (Dice mediano 0); se pasa a explicar la clase predicha, porque las predicciones
+  benignas incluyen los falsos negativos, que son los errores de mayor interés. La resolución ×0,5
+  saturaba X (`x_iou` mediano 0,98) y se suaviza a ×0,75. Se fijan X principal (`x_corr`), umbral
+  (sensibilidad del 90 %) y regla de mapas degenerados. Ninguna decisión usó la prueba ni BrEaST, ni
+  métricas de detección de errores. Para diagnosticar los mapas vacíos se miró en validación una tabla
+  descriptiva por clase real y predicha que incluía medianas de X y PΔ por grupo.
+- 17/11/2026: el umbral pasa de sensibilidad del 90 % a índice de Youden, por ser un criterio
+  estándar y citable; con el modelo de desarrollo ambos daban umbrales casi iguales en validación.
+- 17/11/2026: se vuelve a la sensibilidad del 90 % como regla principal. Youden da el mismo peso a
+  falsos negativos y positivos y su punto de operación puede variar entre semillas y niveles; la
+  sensibilidad fija prioriza no perder malignas y compara todos los modelos con el mismo tipo de
+  errores. Youden queda como análisis de sensibilidad. Se confirma la regla de mapas degenerados.

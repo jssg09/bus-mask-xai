@@ -4,29 +4,48 @@ import torch
 
 from src.data.bus_bra.transforms import letterbox_params
 from src.q1.model import ClassSegNet
-from src.q2.gradcam import MalignancyGradCAM
+from src.q2.gradcam import ClassGradCAM
 from src.q2.maps import instability, localization, valid_region
 from src.q2.perturbations import PERTURBATIONS, perturb, perturb_all
 from src.q2.selective import aurc, bootstrap_aurc_diff, crossfit_risk, risk_coverage
+from src.q2.threshold import threshold_for_sensitivity, youden_threshold
 
 
 def test_gradcam_shapes_range_and_logits():
     torch.manual_seed(0)
     model = ClassSegNet(pretrained=False)
     x = torch.randn(2, 3, 224, 224)
-    cams, logits, degenerate = MalignancyGradCAM(model)(x)
+    cams, logits, degenerate = ClassGradCAM(model)(x)
     assert cams.shape == (2, 224, 224) and cams.min() >= 0 and cams.max() <= 1 + 1e-6
     with torch.no_grad():
         expected = model.eval()(x)[0].numpy()
     np.testing.assert_allclose(logits, expected, rtol=1e-5, atol=1e-5)
     assert degenerate.dtype == bool
+    benign, _, _ = ClassGradCAM(model)(x, signs=[-1, -1])
+    assert not np.allclose(benign, cams)
 
 
 def test_gradcam_flags_degenerate_maps():
     model = ClassSegNet(pretrained=False)
     torch.nn.init.zeros_(model.cls.weight)
-    cams, _, degenerate = MalignancyGradCAM(model)(torch.randn(1, 3, 224, 224))
+    cams, _, degenerate = ClassGradCAM(model)(torch.randn(1, 3, 224, 224))
     assert degenerate.all() and cams.max() == 0
+
+
+def test_threshold_reaches_target_sensitivity():
+    y = np.array([1] * 10 + [0] * 10)
+    p = np.r_[np.linspace(0.95, 0.05, 10), np.linspace(0.5, 0.0, 10)]
+    t = threshold_for_sensitivity(y, p, 0.9)
+    assert (p[y == 1] >= t).mean() >= 0.9 and t == pytest.approx(p[8])
+
+
+def test_youden_threshold_maximizes_j():
+    y = np.array([0, 0, 0, 1, 0, 1, 1])
+    p = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
+    t = youden_threshold(y, p)
+    pred = p >= t
+    j = pred[y == 1].mean() - pred[y == 0].mean()
+    assert j == pytest.approx(0.75) and t == pytest.approx(0.4)
 
 
 def _letterboxed_image():
@@ -48,7 +67,7 @@ def test_perturbations_keep_padding_and_have_expected_effect():
     assert out["brillo_+10"][region].mean() == pytest.approx(mean * 1.1, rel=0.01)
     assert out["contraste_+10"][region].mean() == pytest.approx(mean, rel=0.01)
     assert out["contraste_+10"][region].std() > image[region].std()
-    assert out["resolucion_x0.5"][region].mean() == pytest.approx(mean, rel=0.02)
+    assert out["resolucion_x0.75"][region].mean() == pytest.approx(mean, rel=0.02)
     rows = np.flatnonzero(region.any(axis=1))
     top, bottom = slice(rows[0], rows[0] + 20), slice(rows[-1] - 19, rows[-1] + 1)
     tgc = out["tgc_+10"].astype(float)
@@ -113,7 +132,7 @@ def test_image_signals_returns_bounded_signals():
     image, region = _letterboxed_image()
     mask = np.zeros_like(image)
     mask[100:130, 90:140] = 1
-    row = image_signals(MalignancyGradCAM(ClassSegNet(pretrained=False)), image, mask, region, "bus_0001-l", 1.2)
-    assert 0 <= row["p_cal"] <= 1 and row["p_delta"] >= 0
+    row = image_signals(ClassGradCAM(ClassSegNet(pretrained=False)), image, mask, region, "bus_0001-l", 1.2, 0.5)
+    assert 0 <= row["p_cal"] <= 1 and row["p_delta"] >= 0 and row["pred"] in (0, 1)
     assert 0 <= row["x_iou"] <= 1 and 0 <= row["x_corr"] <= 2
     assert all(f"p_{name}" in row and f"x_iou_{name}" in row for name in PERTURBATIONS)

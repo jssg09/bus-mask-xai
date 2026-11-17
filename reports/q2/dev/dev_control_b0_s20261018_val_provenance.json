@@ -5,6 +5,9 @@
   "split": "val",
   "n_images": 273,
   "layer": "layer4",
+  "gradcam_target": "clase predicha en la imagen original (+logit maligna, -logit benigna)",
+  "threshold": 0.20654160467551824,
+  "threshold_rule": "sensibilidad_90 en validacion",
   "threshold_frac": 0.5,
   "perturbations": {
     "brillo_+10": [
@@ -27,9 +30,9 @@
       "speckle",
       0.05
     ],
-    "resolucion_x0.5": [
+    "resolucion_x0.75": [
       "resolution",
-      0.5
+      0.75
     ],
     "tgc_+10": [
       "tgc",

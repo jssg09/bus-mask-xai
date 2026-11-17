@@ -1,7 +1,7 @@
 """Perturbaciones de entrada para la estabilidad de las explicaciones (Q2).
 
 Conjunto aprobado: brillo y contraste de +-10 %, speckle multiplicativo de baja intensidad,
-perdida de resolucion (reducir a la mitad y volver al tamano) y, como ajustes propios del
+perdida de resolucion (reducir al 75 % y volver al tamano) y, como ajustes propios del
 ecografista, ganancia dependiente de la profundidad (TGC, +-10 % entre la parte superior y la
 inferior) y curva gamma (0,9 y 1,1). Se aplican sobre la imagen ya
 recortada y redimensionada con letterbox (uint8, 224x224), solo dentro de la region con imagen:
@@ -23,7 +23,7 @@ PERTURBATIONS: dict[str, tuple[str, float]] = {
     "contraste_+10": ("contrast", 0.10),
     "contraste_-10": ("contrast", -0.10),
     "speckle_0.05": ("speckle", 0.05),
-    "resolucion_x0.5": ("resolution", 0.5),
+    "resolucion_x0.75": ("resolution", 0.75),
     "tgc_+10": ("tgc", 0.10),
     "tgc_-10": ("tgc", -0.10),
     "gamma_0.9": ("gamma", 0.9),
