@@ -1,0 +1,301 @@
+verify_id,ID,Case,Device,Pathology,cruces_ia,senuelo
+V001,bus_0043-s,43,GE Logiq 7 @10-14MHz,malignant,no,False
+V002,bus_0958-l,958,GE Logiq 7 @10-14MHz,benign,no,False
+V003,bus_0320-r,320,GE Logiq 7 @10-14MHz,malignant,no,False
+V004,bus_0895-r,895,GE Logiq 7 @10-14MHz,benign,no,False
+V005,bus_0553-r,553,GE Logiq 5 @10-12MHz,benign,no,False
+V006,bus_0883-s,883,GE Logiq 7 @10-14MHz,benign,no,False
+V007,bus_1053-s,1053,Toshiba Aplio 300 @12-14 MHz,benign,no,False
+V008,bus_0341-l,341,GE Logiq 7 @10-14MHz,malignant,no,False
+V009,bus_0055-r,55,GE Logiq 7 @10-14MHz,benign,no,False
+V010,bus_0463-r,463,GE Logiq 5 @10-12MHz,benign,no,False
+V011,bus_0044-r,44,GE Logiq 7 @10-14MHz,benign,no,False
+V012,bus_0274-r,274,GE Logiq 7 @10-14MHz,benign,no,False
+V013,bus_0026-s,26,GE Logiq 7 @10-14MHz,benign,no,False
+V014,bus_0271-r,271,GE Logiq 7 @10-14MHz,malignant,no,False
+V015,bus_0995-l,995,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False
+V016,bus_0013-r,13,GE Logiq 7 @10-14MHz,benign,no,False
+V017,bus_0230-l,230,GE Logiq 7 @10-14MHz,malignant,no,False
+V018,bus_0230-r,230,GE Logiq 7 @10-14MHz,malignant,no,False
+V019,bus_0004-l,4,GE Logiq 7 @10-14MHz,benign,no,False
+V020,bus_1013-l,1013,Toshiba Aplio 300 @12-14 MHz,malignant,no,False
+V021,bus_0318-l,318,GE Logiq 7 @10-14MHz,malignant,si,True
+V022,bus_0884-l,884,GE Logiq 7 @10-14MHz,benign,si,True
+V023,bus_0858-l,858,U-Systems @10-14MHz,malignant,no,False
+V024,bus_0267-l,267,GE Logiq 7 @10-14MHz,malignant,no,False
+V025,bus_0487-r,487,GE Logiq 5 @10-12MHz,malignant,no,False
+V026,bus_0560-l,560,GE Logiq 5 @10-12MHz,malignant,no,False
+V027,bus_0137-r,137,GE Logiq 7 @10-14MHz,benign,si,True
+V028,bus_0134-r,134,GE Logiq 7 @10-14MHz,benign,si,True
+V029,bus_0187-r,187,GE Logiq 7 @10-14MHz,benign,no,False
+V030,bus_0104-s,104,GE Logiq 7 @10-14MHz,malignant,si,True
+V031,bus_0926-l,926,GE Logiq 7 @10-14MHz,benign,no,False
+V032,bus_0263-r,263,GE Logiq 7 @10-14MHz,malignant,no,False
+V033,bus_0031-s,31,GE Logiq 7 @10-14MHz,malignant,no,False
+V034,bus_0130-r,130,GE Logiq 7 @10-14MHz,malignant,no,False
+V035,bus_0856-r,856,U-Systems @10-14MHz,malignant,no,False
+V036,bus_0028-l,28,GE Logiq 7 @10-14MHz,benign,no,False
+V037,bus_0037-s,37,GE Logiq 7 @10-14MHz,malignant,no,False
+V038,bus_0295-r,295,GE Logiq 7 @10-14MHz,benign,si,True
+V039,bus_0296-l,296,GE Logiq 7 @10-14MHz,benign,no,False
+V040,bus_0970-s,970,GE Logiq 7 @10-14MHz,benign,no,False
+V041,bus_0178-r,178,GE Logiq 7 @10-14MHz,benign,no,False
+V042,bus_0874-r,874,GE Logiq 7 @10-14MHz,benign,si,True
+V043,bus_0857-l,857,U-Systems @10-14MHz,malignant,no,False
+V044,bus_0341-r,341,GE Logiq 7 @10-14MHz,malignant,no,False
+V045,bus_0851-s,851,U-Systems @10-14MHz,benign,no,False
+V046,bus_0217-r,217,GE Logiq 7 @10-14MHz,malignant,no,False
+V047,bus_0849-r,849,U-Systems @10-14MHz,benign,no,False
+V048,bus_0853-r,853,U-Systems @10-14MHz,malignant,no,False
+V049,bus_0973-l,973,GE Logiq 7 @10-14MHz,benign,si,True
+V050,bus_0529-r,529,GE Logiq 5 @10-12MHz,benign,ambiguo,False
+V051,bus_0288-l,288,GE Logiq 7 @10-14MHz,benign,no,False
+V052,bus_0034-r,34,GE Logiq 7 @10-14MHz,malignant,si,True
+V053,bus_0030-s,30,GE Logiq 7 @10-14MHz,malignant,no,False
+V054,bus_0320-l,320,GE Logiq 7 @10-14MHz,malignant,no,False
+V055,bus_0980-l,980,GE Logiq 7 @10-14MHz,malignant,no,False
+V056,bus_0861-l,861,U-Systems @10-14MHz,benign,no,False
+V057,bus_0645-l,645,GE Logiq 5 @10-12MHz,malignant,si,True
+V058,bus_0560-r,560,GE Logiq 5 @10-12MHz,malignant,no,False
+V059,bus_0045-l,45,GE Logiq 7 @10-14MHz,malignant,si,True
+V060,bus_0879-l,879,GE Logiq 7 @10-14MHz,benign,si,True
+V061,bus_0260-l,260,GE Logiq 7 @10-14MHz,malignant,no,False
+V062,bus_0406-r,406,GE Logiq 5 @10-12MHz,malignant,no,False
+V063,bus_0244-l,244,GE Logiq 7 @10-14MHz,benign,si,True
+V064,bus_0044-l,44,GE Logiq 7 @10-14MHz,benign,no,False
+V065,bus_0418-l,418,GE Logiq 5 @10-12MHz,benign,si,True
+V066,bus_0109-s,109,GE Logiq 7 @10-14MHz,malignant,no,False
+V067,bus_1063-r,1063,Toshiba Aplio 300 @12-14 MHz,malignant,ambiguo,False
+V068,bus_0968-l,968,GE Logiq 7 @10-14MHz,benign,si,True
+V069,bus_0232-r,232,GE Logiq 7 @10-14MHz,benign,no,False
+V070,bus_0870-r,870,GE Logiq 7 @10-14MHz,benign,no,False
+V071,bus_0195-r,195,GE Logiq 7 @10-14MHz,benign,no,False
+V072,bus_0322-s,322,GE Logiq 7 @10-14MHz,benign,no,False
+V073,bus_0133-l,133,GE Logiq 7 @10-14MHz,benign,no,False
+V074,bus_0280-r,280,GE Logiq 7 @10-14MHz,malignant,no,False
+V075,bus_0976-r,976,GE Logiq 7 @10-14MHz,benign,no,False
+V076,bus_0281-r,281,GE Logiq 7 @10-14MHz,malignant,no,False
+V077,bus_0258-r,258,GE Logiq 7 @10-14MHz,malignant,si,True
+V078,bus_0255-r,255,GE Logiq 7 @10-14MHz,benign,no,False
+V079,bus_0971-r,971,GE Logiq 7 @10-14MHz,benign,no,False
+V080,bus_0530-r,530,GE Logiq 5 @10-12MHz,malignant,no,False
+V081,bus_0040-s,40,GE Logiq 7 @10-14MHz,benign,si,True
+V082,bus_0251-r,251,GE Logiq 7 @10-14MHz,malignant,no,False
+V083,bus_0857-r,857,U-Systems @10-14MHz,malignant,no,False
+V084,bus_0976-l,976,GE Logiq 7 @10-14MHz,benign,no,False
+V085,bus_0406-l,406,GE Logiq 5 @10-12MHz,malignant,no,False
+V086,bus_0239-r,239,GE Logiq 7 @10-14MHz,malignant,no,False
+V087,bus_1014-l,1014,Toshiba Aplio 300 @12-14 MHz,malignant,ambiguo,False
+V088,bus_0155-l,155,GE Logiq 7 @10-14MHz,benign,no,False
+V089,bus_0299-r,299,GE Logiq 7 @10-14MHz,benign,si,True
+V090,bus_0056-l,56,GE Logiq 7 @10-14MHz,benign,si,True
+V091,bus_0253-r,253,GE Logiq 7 @10-14MHz,malignant,si,True
+V092,bus_0067-l,67,GE Logiq 7 @10-14MHz,benign,no,False
+V093,bus_0133-r,133,GE Logiq 7 @10-14MHz,benign,no,False
+V094,bus_0192-l,192,GE Logiq 7 @10-14MHz,benign,no,False
+V095,bus_0122-s,122,GE Logiq 7 @10-14MHz,benign,no,False
+V096,bus_0144-r,144,GE Logiq 7 @10-14MHz,benign,no,False
+V097,bus_0345-r,345,GE Logiq 7 @10-14MHz,benign,si,True
+V098,bus_0250-r,250,GE Logiq 7 @10-14MHz,malignant,no,False
+V099,bus_0899-s,899,GE Logiq 7 @10-14MHz,benign,no,False
+V100,bus_0074-s,74,GE Logiq 7 @10-14MHz,benign,no,False
+V101,bus_0664-s,664,GE Logiq 5 @10-12MHz,malignant,no,False
+V102,bus_0850-r,850,U-Systems @10-14MHz,benign,no,False
+V103,bus_0018-s,18,GE Logiq 7 @10-14MHz,malignant,no,False
+V104,bus_0432-l,432,GE Logiq 5 @10-12MHz,malignant,no,False
+V105,bus_0319-r,319,GE Logiq 7 @10-14MHz,malignant,si,True
+V106,bus_0876-l,876,GE Logiq 7 @10-14MHz,benign,no,False
+V107,bus_0735-s,735,GE Logiq 5 @10-12MHz,benign,ambiguo,False
+V108,bus_0211-r,211,GE Logiq 7 @10-14MHz,benign,no,False
+V109,bus_0098-r,98,GE Logiq 7 @10-14MHz,benign,no,False
+V110,bus_0004-r,4,GE Logiq 7 @10-14MHz,benign,no,False
+V111,bus_0861-r,861,U-Systems @10-14MHz,benign,no,False
+V112,bus_0427-l,427,GE Logiq 5 @10-12MHz,benign,no,False
+V113,bus_0487-l,487,GE Logiq 5 @10-12MHz,malignant,no,False
+V114,bus_0930-l,930,GE Logiq 7 @10-14MHz,benign,si,True
+V115,bus_0206-l,206,GE Logiq 7 @10-14MHz,malignant,si,True
+V116,bus_0067-r,67,GE Logiq 7 @10-14MHz,benign,no,False
+V117,bus_0214-l,214,GE Logiq 7 @10-14MHz,benign,no,False
+V118,bus_0860-r,860,U-Systems @10-14MHz,malignant,no,False
+V119,bus_0088-s,88,GE Logiq 7 @10-14MHz,benign,si,True
+V120,bus_0766-s,766,GE Logiq 5 @10-12MHz,malignant,no,False
+V121,bus_0856-l,856,U-Systems @10-14MHz,malignant,no,False
+V122,bus_0024-r,24,GE Logiq 7 @10-14MHz,benign,si,True
+V123,bus_0229-l,229,GE Logiq 7 @10-14MHz,benign,no,False
+V124,bus_0558-r,558,GE Logiq 5 @10-12MHz,benign,no,False
+V125,bus_0072-l,72,GE Logiq 7 @10-14MHz,benign,no,False
+V126,bus_0894-s,894,GE Logiq 7 @10-14MHz,benign,si,True
+V127,bus_0234-l,234,GE Logiq 7 @10-14MHz,malignant,no,False
+V128,bus_0850-l,850,U-Systems @10-14MHz,benign,no,False
+V129,bus_0922-l,922,GE Logiq 7 @10-14MHz,benign,si,True
+V130,bus_0296-r,296,GE Logiq 7 @10-14MHz,benign,no,False
+V131,bus_0288-r,288,GE Logiq 7 @10-14MHz,benign,no,False
+V132,bus_1063-l,1063,Toshiba Aplio 300 @12-14 MHz,malignant,ambiguo,False
+V133,bus_0428-l,428,GE Logiq 5 @10-12MHz,malignant,si,True
+V134,bus_0201-s,201,GE Logiq 7 @10-14MHz,malignant,si,True
+V135,bus_0344-r,344,GE Logiq 7 @10-14MHz,malignant,si,True
+V136,bus_0610-l,610,GE Logiq 5 @10-12MHz,malignant,no,False
+V137,bus_0278-s,278,GE Logiq 7 @10-14MHz,malignant,no,False
+V138,bus_0052-r,52,GE Logiq 7 @10-14MHz,malignant,si,True
+V139,bus_1008-r,1008,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False
+V140,bus_0558-l,558,GE Logiq 5 @10-12MHz,benign,no,False
+V141,bus_0246-l,246,GE Logiq 7 @10-14MHz,benign,no,False
+V142,bus_0535-r,535,GE Logiq 5 @10-12MHz,malignant,si,True
+V143,bus_0160-l,160,GE Logiq 7 @10-14MHz,benign,no,False
+V144,bus_0114-s,114,GE Logiq 7 @10-14MHz,malignant,no,False
+V145,bus_0308-l,308,GE Logiq 7 @10-14MHz,benign,si,True
+V146,bus_0852-s,852,U-Systems @10-14MHz,benign,no,False
+V147,bus_0267-r,267,GE Logiq 7 @10-14MHz,malignant,no,False
+V148,bus_0303-l,303,GE Logiq 7 @10-14MHz,malignant,no,False
+V149,bus_0940-s,940,GE Logiq 7 @10-14MHz,malignant,no,False
+V150,bus_0674-r,674,GE Logiq 5 @10-12MHz,malignant,no,False
+V151,bus_0085-r,85,GE Logiq 7 @10-14MHz,benign,no,False
+V152,bus_0860-l,860,U-Systems @10-14MHz,malignant,no,False
+V153,bus_0251-l,251,GE Logiq 7 @10-14MHz,malignant,no,False
+V154,bus_0179-l,179,GE Logiq 7 @10-14MHz,benign,no,False
+V155,bus_0076-l,76,GE Logiq 7 @10-14MHz,benign,no,False
+V156,bus_0570-l,570,GE Logiq 5 @10-12MHz,benign,no,False
+V157,bus_0010-l,10,GE Logiq 7 @10-14MHz,malignant,si,True
+V158,bus_0167-l,167,GE Logiq 7 @10-14MHz,benign,no,False
+V159,bus_0339-l,339,GE Logiq 7 @10-14MHz,benign,si,True
+V160,bus_0124-r,124,GE Logiq 7 @10-14MHz,malignant,no,False
+V161,bus_0943-s,943,GE Logiq 7 @10-14MHz,malignant,si,True
+V162,bus_0957-s,957,GE Logiq 7 @10-14MHz,benign,si,True
+V163,bus_0960-r,960,GE Logiq 7 @10-14MHz,benign,si,True
+V164,bus_0214-r,214,GE Logiq 7 @10-14MHz,benign,no,False
+V165,bus_0287-r,287,GE Logiq 7 @10-14MHz,malignant,no,False
+V166,bus_0083-r,83,GE Logiq 7 @10-14MHz,benign,no,False
+V167,bus_0610-r,610,GE Logiq 5 @10-12MHz,malignant,no,False
+V168,bus_0221-r,221,GE Logiq 7 @10-14MHz,benign,si,True
+V169,bus_0238-r,238,GE Logiq 7 @10-14MHz,malignant,no,False
+V170,bus_0897-r,897,GE Logiq 7 @10-14MHz,benign,si,True
+V171,bus_0179-r,179,GE Logiq 7 @10-14MHz,benign,no,False
+V172,bus_0255-l,255,GE Logiq 7 @10-14MHz,benign,no,False
+V173,bus_0330-r,330,GE Logiq 7 @10-14MHz,malignant,si,True
+V174,bus_0110-r,110,GE Logiq 7 @10-14MHz,benign,no,False
+V175,bus_0165-r,165,GE Logiq 7 @10-14MHz,malignant,no,False
+V176,bus_0156-r,156,GE Logiq 7 @10-14MHz,benign,no,False
+V177,bus_0020-r,20,GE Logiq 7 @10-14MHz,benign,si,True
+V178,bus_0178-l,178,GE Logiq 7 @10-14MHz,benign,no,False
+V179,bus_0035-l,35,GE Logiq 7 @10-14MHz,benign,no,False
+V180,bus_0195-l,195,GE Logiq 7 @10-14MHz,benign,no,False
+V181,bus_0167-r,167,GE Logiq 7 @10-14MHz,benign,no,False
+V182,bus_0282-l,282,GE Logiq 7 @10-14MHz,benign,si,True
+V183,bus_0234-r,234,GE Logiq 7 @10-14MHz,malignant,no,False
+V184,bus_0156-l,156,GE Logiq 7 @10-14MHz,benign,no,False
+V185,bus_0124-l,124,GE Logiq 7 @10-14MHz,malignant,no,False
+V186,bus_0854-s,854,U-Systems @10-14MHz,malignant,no,False
+V187,bus_1005-s,1005,Toshiba Aplio 300 @12-14 MHz,benign,si,True
+V188,bus_0674-l,674,GE Logiq 5 @10-12MHz,malignant,no,False
+V189,bus_1027-r,1027,Toshiba Aplio 300 @12-14 MHz,malignant,no,False
+V190,bus_1019-r,1019,Toshiba Aplio 300 @12-14 MHz,malignant,ambiguo,False
+V191,bus_0848-r,848,U-Systems @10-14MHz,benign,no,False
+V192,bus_0463-l,463,GE Logiq 5 @10-12MHz,benign,no,False
+V193,bus_0127-s,127,GE Logiq 7 @10-14MHz,benign,no,False
+V194,bus_0281-l,281,GE Logiq 7 @10-14MHz,malignant,no,False
+V195,bus_0512-l,512,GE Logiq 5 @10-12MHz,benign,si,True
+V196,bus_0091-r,91,GE Logiq 7 @10-14MHz,benign,no,False
+V197,bus_0855-r,855,U-Systems @10-14MHz,benign,no,False
+V198,bus_0886-s,886,GE Logiq 7 @10-14MHz,benign,no,False
+V199,bus_0121-s,121,GE Logiq 7 @10-14MHz,benign,si,True
+V200,bus_0981-r,981,GE Logiq 7 @10-14MHz,malignant,no,False
+V201,bus_0152-r,152,GE Logiq 7 @10-14MHz,benign,no,False
+V202,bus_1028-l,1028,Toshiba Aplio 300 @12-14 MHz,malignant,no,False
+V203,bus_1038-l,1038,Toshiba Aplio 300 @12-14 MHz,benign,si,True
+V204,bus_0006-s,6,GE Logiq 7 @10-14MHz,malignant,no,False
+V205,bus_0530-l,530,GE Logiq 5 @10-12MHz,malignant,no,False
+V206,bus_0380-r,380,GE Logiq 5 @10-12MHz,benign,si,True
+V207,bus_0855-l,855,U-Systems @10-14MHz,benign,no,False
+V208,bus_0859-r,859,U-Systems @10-14MHz,benign,no,False
+V209,bus_0238-l,238,GE Logiq 7 @10-14MHz,malignant,no,False
+V210,bus_0964-r,964,GE Logiq 7 @10-14MHz,benign,no,False
+V211,bus_0570-r,570,GE Logiq 5 @10-12MHz,benign,no,False
+V212,bus_0260-r,260,GE Logiq 7 @10-14MHz,malignant,no,False
+V213,bus_0055-l,55,GE Logiq 7 @10-14MHz,benign,no,False
+V214,bus_0160-r,160,GE Logiq 7 @10-14MHz,benign,no,False
+V215,bus_0016-r,16,GE Logiq 7 @10-14MHz,malignant,no,False
+V216,bus_0274-l,274,GE Logiq 7 @10-14MHz,benign,no,False
+V217,bus_0217-l,217,GE Logiq 7 @10-14MHz,malignant,no,False
+V218,bus_0128-s,128,GE Logiq 7 @10-14MHz,benign,no,False
+V219,bus_0297-r,297,GE Logiq 7 @10-14MHz,benign,si,True
+V220,bus_0936-l,936,GE Logiq 7 @10-14MHz,malignant,si,True
+V221,bus_0553-l,553,GE Logiq 5 @10-12MHz,benign,no,False
+V222,bus_0229-r,229,GE Logiq 7 @10-14MHz,benign,no,False
+V223,bus_0236-r,236,GE Logiq 7 @10-14MHz,benign,no,False
+V224,bus_0246-r,246,GE Logiq 7 @10-14MHz,benign,no,False
+V225,bus_0271-l,271,GE Logiq 7 @10-14MHz,malignant,no,False
+V226,bus_0498-l,498,GE Logiq 5 @10-12MHz,benign,si,True
+V227,bus_1049-r,1049,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False
+V228,bus_0173-r,173,GE Logiq 7 @10-14MHz,malignant,no,False
+V229,bus_0427-r,427,GE Logiq 5 @10-12MHz,benign,no,False
+V230,bus_0073-l,73,GE Logiq 7 @10-14MHz,benign,no,False
+V231,bus_0848-l,848,U-Systems @10-14MHz,benign,no,False
+V232,bus_0853-l,853,U-Systems @10-14MHz,malignant,no,False
+V233,bus_0981-l,981,GE Logiq 7 @10-14MHz,malignant,no,False
+V234,bus_1033-r,1033,Toshiba Aplio 300 @12-14 MHz,malignant,no,False
+V235,bus_1029-r,1029,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False
+V236,bus_0287-l,287,GE Logiq 7 @10-14MHz,malignant,no,False
+V237,bus_0085-l,85,GE Logiq 7 @10-14MHz,benign,no,False
+V238,bus_0176-r,176,GE Logiq 7 @10-14MHz,benign,no,False
+V239,bus_0895-l,895,GE Logiq 7 @10-14MHz,benign,no,False
+V240,bus_0324-s,324,GE Logiq 7 @10-14MHz,malignant,si,True
+V241,bus_0249-l,249,GE Logiq 7 @10-14MHz,malignant,no,False
+V242,bus_1027-l,1027,Toshiba Aplio 300 @12-14 MHz,malignant,no,False
+V243,bus_0143-r,143,GE Logiq 7 @10-14MHz,benign,si,True
+V244,bus_1064-r,1064,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False
+V245,bus_0337-l,337,GE Logiq 7 @10-14MHz,benign,si,True
+V246,bus_1038-r,1038,Toshiba Aplio 300 @12-14 MHz,benign,no,False
+V247,bus_0490-r,490,GE Logiq 5 @10-12MHz,malignant,si,True
+V248,bus_0192-r,192,GE Logiq 7 @10-14MHz,benign,no,False
+V249,bus_0432-r,432,GE Logiq 5 @10-12MHz,malignant,no,False
+V250,bus_0310-l,310,GE Logiq 7 @10-14MHz,malignant,si,True
+V251,bus_0068-r,68,GE Logiq 7 @10-14MHz,benign,no,False
+V252,bus_0140-r,140,GE Logiq 7 @10-14MHz,benign,no,False
+V253,bus_0343-r,343,GE Logiq 7 @10-14MHz,malignant,no,False
+V254,bus_0211-l,211,GE Logiq 7 @10-14MHz,benign,no,False
+V255,bus_0073-r,73,GE Logiq 7 @10-14MHz,benign,no,False
+V256,bus_1042-l,1042,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False
+V257,bus_0140-l,140,GE Logiq 7 @10-14MHz,benign,no,False
+V258,bus_1013-r,1013,Toshiba Aplio 300 @12-14 MHz,malignant,no,False
+V259,bus_1044-l,1044,Toshiba Aplio 300 @12-14 MHz,benign,si,True
+V260,bus_0187-l,187,GE Logiq 7 @10-14MHz,benign,no,False
+V261,bus_0083-l,83,GE Logiq 7 @10-14MHz,benign,no,False
+V262,bus_0868-l,868,GE Logiq 7 @10-14MHz,benign,no,False
+V263,bus_0017-s,17,GE Logiq 7 @10-14MHz,malignant,no,False
+V264,bus_0016-l,16,GE Logiq 7 @10-14MHz,malignant,no,False
+V265,bus_0249-r,249,GE Logiq 7 @10-14MHz,malignant,no,False
+V266,bus_0859-l,859,U-Systems @10-14MHz,benign,no,False
+V267,bus_1003-r,1003,Toshiba Aplio 300 @12-14 MHz,benign,si,True
+V268,bus_0280-l,280,GE Logiq 7 @10-14MHz,malignant,no,False
+V269,bus_0173-l,173,GE Logiq 7 @10-14MHz,malignant,no,False
+V270,bus_0076-r,76,GE Logiq 7 @10-14MHz,benign,no,False
+V271,bus_0144-l,144,GE Logiq 7 @10-14MHz,benign,no,False
+V272,bus_1058-r,1058,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False
+V273,bus_1051-r,1051,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False
+V274,bus_0165-l,165,GE Logiq 7 @10-14MHz,malignant,no,False
+V275,bus_0343-l,343,GE Logiq 7 @10-14MHz,malignant,no,False
+V276,bus_0072-r,72,GE Logiq 7 @10-14MHz,benign,no,False
+V277,bus_0994-l,994,Toshiba Aplio 300 @12-14 MHz,benign,si,True
+V278,bus_0110-l,110,GE Logiq 7 @10-14MHz,benign,no,False
+V279,bus_0932-r,932,GE Logiq 7 @10-14MHz,benign,si,True
+V280,bus_0036-l,36,GE Logiq 7 @10-14MHz,benign,si,True
+V281,bus_0152-l,152,GE Logiq 7 @10-14MHz,benign,no,False
+V282,bus_0170-l,170,GE Logiq 7 @10-14MHz,malignant,si,True
+V283,bus_0975-l,975,GE Logiq 7 @10-14MHz,benign,no,False
+V284,bus_0964-l,964,GE Logiq 7 @10-14MHz,benign,no,False
+V285,bus_0155-r,155,GE Logiq 7 @10-14MHz,benign,no,False
+V286,bus_0130-l,130,GE Logiq 7 @10-14MHz,malignant,no,False
+V287,bus_0354-s,354,GE Logiq 7 @10-14MHz,malignant,no,False
+V288,bus_0449-r,449,GE Logiq 5 @10-12MHz,benign,si,True
+V289,bus_0029-s,29,GE Logiq 7 @10-14MHz,malignant,no,False
+V290,bus_0028-r,28,GE Logiq 7 @10-14MHz,benign,no,False
+V291,bus_0239-l,239,GE Logiq 7 @10-14MHz,malignant,no,False
+V292,bus_0236-l,236,GE Logiq 7 @10-14MHz,benign,no,False
+V293,bus_1060-s,1060,Toshiba Aplio 300 @12-14 MHz,malignant,si,True
+V294,bus_0858-r,858,U-Systems @10-14MHz,malignant,no,False
+V295,bus_0098-l,98,GE Logiq 7 @10-14MHz,benign,no,False
+V296,bus_0091-l,91,GE Logiq 7 @10-14MHz,benign,no,False
+V297,bus_0014-s,14,GE Logiq 7 @10-14MHz,malignant,no,False
+V298,bus_0068-l,68,GE Logiq 7 @10-14MHz,benign,no,False
+V299,bus_0849-l,849,U-Systems @10-14MHz,benign,no,False
+V300,bus_0013-l,13,GE Logiq 7 @10-14MHz,benign,no,False

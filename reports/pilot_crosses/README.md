@@ -16,6 +16,7 @@ pacientes) no se abre hasta congelar parámetros.
 | R | Ediciones de relleno aleatorias para descorrelacionar la firma | implementado | `cross_treatment.random_edit_mask`, `treat_with_random_edits` |
 | 3 | Sensibilidad del modelo a las cruces (no estima el efecto de Q1) | ejecutado, 1 y 3 semillas | `model_probe.py`, `model_probe_seeds.py` |
 | — | Figuras para la memoria (sin entrenar) | hecho; el MAE de la figura sintética se calcula sobre las dos cruces insertadas, no solo la ampliada | `report_figures.py` → `figures/` |
+| V | Verificación manual a ciegas de las etiquetas de IA pedida por la directora: las 221 «sin cruces» y las 14 «ambiguas», mezcladas con 65 señuelos «con cruces» emparejados por dispositivo (300 imágenes, mismo criterio que la IA) | herramienta enviada a Gloria (16/11); pendiente de su CSV y de `analyze` | `label_verification.py` → `label_verification/` (clave: no abrir hasta terminar) |
 
 ## Incidencia: reserva de pacientes en los pilotos sintéticos (detectada el 20/10/2026)
 

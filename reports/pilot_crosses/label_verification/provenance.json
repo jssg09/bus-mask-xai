@@ -1,0 +1,13 @@
+{
+  "seed": 20261116,
+  "n_imagenes": 300,
+  "n_senuelos": 65,
+  "por_etiqueta_ia": {
+    "no": 221,
+    "si": 65,
+    "ambiguo": 14
+  },
+  "cross_labels_sha256": "5d19f42f29e428f1c422be8e6bec769b3ecf9b55b2cba55c1ce76d2efd452a6e",
+  "html": "verificacion_cruces.html",
+  "html_sha256": "1a312ddcac036c3e99a325cf32cc9891fcb4d9c841e0c941575ce45dbf2a1415"
+}
