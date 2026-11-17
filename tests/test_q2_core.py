@@ -1,0 +1,119 @@
+import numpy as np
+import pytest
+import torch
+
+from src.data.bus_bra.transforms import letterbox_params
+from src.q1.model import ClassSegNet
+from src.q2.gradcam import MalignancyGradCAM
+from src.q2.maps import instability, localization, valid_region
+from src.q2.perturbations import PERTURBATIONS, perturb, perturb_all
+from src.q2.selective import aurc, bootstrap_aurc_diff, crossfit_risk, risk_coverage
+
+
+def test_gradcam_shapes_range_and_logits():
+    torch.manual_seed(0)
+    model = ClassSegNet(pretrained=False)
+    x = torch.randn(2, 3, 224, 224)
+    cams, logits, degenerate = MalignancyGradCAM(model)(x)
+    assert cams.shape == (2, 224, 224) and cams.min() >= 0 and cams.max() <= 1 + 1e-6
+    with torch.no_grad():
+        expected = model.eval()(x)[0].numpy()
+    np.testing.assert_allclose(logits, expected, rtol=1e-5, atol=1e-5)
+    assert degenerate.dtype == bool
+
+
+def test_gradcam_flags_degenerate_maps():
+    model = ClassSegNet(pretrained=False)
+    torch.nn.init.zeros_(model.cls.weight)
+    cams, _, degenerate = MalignancyGradCAM(model)(torch.randn(1, 3, 224, 224))
+    assert degenerate.all() and cams.max() == 0
+
+
+def _letterboxed_image():
+    info = letterbox_params(100, 200)
+    region = valid_region(info)
+    image = np.zeros((224, 224), dtype=np.uint8)
+    image[region] = np.random.default_rng(0).integers(40, 200, region.sum())
+    return image, region
+
+
+def test_perturbations_keep_padding_and_have_expected_effect():
+    image, region = _letterboxed_image()
+    out = perturb_all(image, region, "bus_0001-l")
+    assert set(out) == set(PERTURBATIONS)
+    for name, pert in out.items():
+        assert pert.shape == image.shape and pert.dtype == np.uint8
+        assert (pert[~region] == 0).all() and not np.array_equal(pert, image), name
+    mean = image[region].mean()
+    assert out["brillo_+10"][region].mean() == pytest.approx(mean * 1.1, rel=0.01)
+    assert out["contraste_+10"][region].mean() == pytest.approx(mean, rel=0.01)
+    assert out["contraste_+10"][region].std() > image[region].std()
+    assert out["resolucion_x0.5"][region].mean() == pytest.approx(mean, rel=0.02)
+    rows = np.flatnonzero(region.any(axis=1))
+    top, bottom = slice(rows[0], rows[0] + 20), slice(rows[-1] - 19, rows[-1] + 1)
+    tgc = out["tgc_+10"].astype(float)
+    assert tgc[bottom].mean() > image[bottom].mean() and tgc[top].mean() < image[top].mean()
+    assert out["gamma_1.1"][region].mean() < mean < out["gamma_0.9"][region].mean()
+    assert np.array_equal(perturb(image, region, "gamma", 1.0), image)
+
+
+def test_speckle_is_reproducible_per_image():
+    image, region = _letterboxed_image()
+    a = perturb_all(image, region, "bus_0001-l")["speckle_0.05"]
+    assert np.array_equal(a, perturb_all(image, region, "bus_0001-l")["speckle_0.05"])
+    assert not np.array_equal(a, perturb_all(image, region, "bus_0002-l")["speckle_0.05"])
+    assert np.array_equal(perturb(image, region, "brightness", 0.0), image)
+
+
+def test_valid_region_excludes_letterbox_padding():
+    region = valid_region(letterbox_params(100, 200))
+    assert region.sum() == 224 * 112 and not region[0].any() and region[112].all()
+
+
+def test_instability_and_localization():
+    region = np.ones((10, 10), dtype=bool)
+    a = np.zeros((10, 10))
+    a[:5] = 1.0
+    b = np.zeros((10, 10))
+    b[5:] = 1.0
+    assert instability(a, a, region) == {"x_iou": 0.0, "x_corr": pytest.approx(0.0)}
+    assert instability(a, b, region)["x_iou"] == 1.0
+    assert instability(a, np.zeros((10, 10)), region)["x_iou"] == 1.0
+    loc = localization(a, a > 0, region)
+    assert loc["dice"] == 1.0 and loc["iou"] == 1.0 and loc["energy_in_mask"] == 1.0
+
+
+def test_aurc_known_values_and_ties():
+    error = np.array([0, 0, 1, 1])
+    cov, risk = risk_coverage(error, np.array([0, 1, 2, 3]))
+    np.testing.assert_allclose(cov, [0.25, 0.5, 0.75, 1.0])
+    assert aurc(error, np.array([0, 1, 2, 3])) == pytest.approx((0 + 0 + 1 / 3 + 1 / 2) / 4)
+    assert aurc(error, np.zeros(4)) == pytest.approx(0.5)
+    assert aurc(error, np.array([3, 2, 1, 0])) > aurc(error, np.array([0, 1, 2, 3]))
+
+
+def test_crossfit_informative_signal_beats_noise():
+    rng = np.random.default_rng(0)
+    n = 400
+    error = rng.random(n) < 0.2
+    groups = np.repeat(np.arange(n // 2), 2)
+    informative = np.c_[error + rng.normal(0, 0.5, n)]
+    noise = np.c_[rng.normal(0, 1, n)]
+    r_inf = crossfit_risk(informative, error, groups, seed=1)
+    r_noise = crossfit_risk(noise, error, groups, seed=1)
+    assert r_inf.shape == (n,) and np.array_equal(r_inf, crossfit_risk(informative, error, groups, seed=1))
+    res = bootstrap_aurc_diff(error, r_inf, r_noise, groups, n_boot=200, seed=0)
+    assert res["diff"] < 0 and res["ci95"][1] < 0
+
+
+def test_image_signals_returns_bounded_signals():
+    from src.q2.extract import image_signals
+
+    torch.manual_seed(0)
+    image, region = _letterboxed_image()
+    mask = np.zeros_like(image)
+    mask[100:130, 90:140] = 1
+    row = image_signals(MalignancyGradCAM(ClassSegNet(pretrained=False)), image, mask, region, "bus_0001-l", 1.2)
+    assert 0 <= row["p_cal"] <= 1 and row["p_delta"] >= 0
+    assert 0 <= row["x_iou"] <= 1 and 0 <= row["x_corr"] <= 2
+    assert all(f"p_{name}" in row and f"x_iou_{name}" in row for name in PERTURBATIONS)

@@ -1,0 +1,51 @@
+{
+  "ckpt": "q1_budget0_seed20261018.pt",
+  "ckpt_sha256": "f12f4ece560031c745ed1f17a79bb651bb35480ef86d8419f78426370ee7e245",
+  "temperature": 1.0045362153889605,
+  "split": "val",
+  "n_images": 273,
+  "layer": "layer4",
+  "threshold_frac": 0.5,
+  "perturbations": {
+    "brillo_+10": [
+      "brightness",
+      0.1
+    ],
+    "brillo_-10": [
+      "brightness",
+      -0.1
+    ],
+    "contraste_+10": [
+      "contrast",
+      0.1
+    ],
+    "contraste_-10": [
+      "contrast",
+      -0.1
+    ],
+    "speckle_0.05": [
+      "speckle",
+      0.05
+    ],
+    "resolucion_x0.5": [
+      "resolution",
+      0.5
+    ],
+    "tgc_+10": [
+      "tgc",
+      0.1
+    ],
+    "tgc_-10": [
+      "tgc",
+      -0.1
+    ],
+    "gamma_0.9": [
+      "gamma",
+      0.9
+    ],
+    "gamma_1.1": [
+      "gamma",
+      1.1
+    ]
+  }
+}
