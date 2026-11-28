@@ -60,6 +60,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="N imagenes por particion (depuracion)")
     ap.add_argument("--prefix", default="short", help="prefijo del JSON de salida (short = prueba corta)")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--cross-aug", action="store_true", help="serie principal: cruces sinteticas al azar en train (aug_cruces)")
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
@@ -68,7 +69,7 @@ def main() -> None:
     parts = {k: split[split.split == k] for k in ("train", "val")}
     if args.limit:
         parts = {k: v.sample(min(args.limit, len(v)), random_state=args.seed) for k, v in parts.items()}
-    train_dl = DataLoader(BusBraDataset(parts["train"], augment=True, seed=args.seed), batch_size=args.batch,
+    train_dl = DataLoader(BusBraDataset(parts["train"], augment=True, seed=args.seed, cross_aug=args.cross_aug), batch_size=args.batch,
                           shuffle=True, num_workers=0)
     val_dl = DataLoader(BusBraDataset(parts["val"]), batch_size=args.batch, num_workers=0)
 
@@ -82,9 +83,10 @@ def main() -> None:
     stem = f"{args.prefix}_budget{args.budget}{args.tag}_seed{args.seed}"
     best = None
     log = []
+    t_start = time.time()
     for epoch in range(args.epochs):
         model.train()
-        t0, acc = time.time(), {"loss": [], "cls": [], "seg": [], "n_sup": 0}
+        t0, acc = time.time(), {"loss": [], "cls": [], "seg": [], "n_sup": 0, "batches": 0, "batches_seg": 0}
         for b in train_dl:
             logit, seg = model(b["image"].to(device))
             loss, l_cls, l_seg = q1_loss(logit, seg, b["label"].to(device), b["mask"].to(device),
@@ -94,8 +96,11 @@ def main() -> None:
             opt.step()
             acc["loss"].append(loss.item()), acc["cls"].append(l_cls.item()), acc["seg"].append(l_seg.item())
             acc["n_sup"] += int(b["has_mask"].sum())
+            acc["batches"] += 1
+            acc["batches_seg"] += int(b["has_mask"].any())
         row = {"epoch": epoch + 1, "train_loss": float(np.mean(acc["loss"])), "train_cls": float(np.mean(acc["cls"])),
                "train_seg": float(np.mean(acc["seg"])), "imagenes_supervisadas": acc["n_sup"],
+               "lotes": acc["batches"], "lotes_con_seg": acc["batches_seg"], "epoca_s": round(time.time() - t0, 1),
                **evaluate(model, val_dl, device)}
         log.append(row)
         if best is None or row[SELECT_BY] < best[SELECT_BY]:
@@ -106,7 +111,7 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / f"{stem}.json").write_text(json.dumps(
         {"config": vars(args), "device": str(device), "train_images": len(parts["train"]), "supervised_images": n_sup,
-         "select_by": SELECT_BY, "best_epoch": best["epoch"], "best": best, "log": log}, indent=2), encoding="utf-8")
+         "select_by": SELECT_BY, "train_seconds": round(time.time() - t_start, 1), "best_epoch": best["epoch"], "best": best, "log": log}, indent=2), encoding="utf-8")
     print(f"mejor epoca {best['epoch']} ({SELECT_BY} = {best[SELECT_BY]:.4f}) -> {CKPT_DIR / (stem + '.pt')}")
 
 

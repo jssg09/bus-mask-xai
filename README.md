@@ -24,7 +24,7 @@ Dibujar máscaras de lesión es trabajo clínico caro. Q1 mide cuánto aporta es
 
 > Si solo una parte de los pacientes de entrenamiento tiene máscara, ¿empeoran la clasificación, la calibración de las probabilidades y la localización respecto a tener todas las máscaras? ¿Y respecto a no tener ninguna?
 
-Para responderlo se entrena el mismo modelo con cuatro niveles de supervisión espacial: **0 %, 10 %, 25 % y 100 %** de los pacientes de entrenamiento con máscara. En los pacientes sin máscara, la imagen sigue contando para la clasificación y solo se omite el término de segmentación de la pérdida. Cada nivel se repite con 3 semillas aleatorias (12 entrenamientos). La comparación principal es el error de calibración (Brier) entre el 100 % y el 0 %.
+Para responderlo se entrena el mismo modelo con cuatro niveles de supervisión espacial: **0 %, 10 %, 25 % y 100 %** de los pacientes de entrenamiento con máscara. En los pacientes sin máscara, la imagen sigue contando para la clasificación y solo se omite el término de segmentación de la pérdida. Cada nivel se repite con 5 semillas aleatorias (20 entrenamientos por serie). La comparación principal es el error de calibración (Brier) entre el 100 % y el 0 %.
 
 ### Datos
 
@@ -97,14 +97,17 @@ Un nivel de supervisión:
 
 Cada ejecución imprime por época la pérdida de entrenamiento (total, clasificación y segmentación) y, en validación, AUROC, Brier, pérdida de clasificación y Dice. Guarda el registro en `reports/q1_runs/<prefix>_budget<N>_seed<S>.json` (incluye `best_epoch`) y los pesos de la mejor época —la de menor pérdida de clasificación en validación— en `checkpoints/q1/<prefix>_budget<N>_seed<S>.pt` (ignorados por git).
 
-Los 12 entrenamientos (4 niveles × 3 semillas), uno tras otro y omitiendo los ya hechos, con la configuración fijada (15 épocas, lr 3e-5, λ = 1):
+Los 20 entrenamientos de cada serie (4 niveles × 5 semillas), uno tras otro y omitiendo los ya hechos, con la configuración fijada (15 épocas, lr 3e-5, λ = 1). `--series main` añade cruces sintéticas al azar en entrenamiento; `--series control` no:
 
 ```bash
-.venv/bin/python -m src.q1.run_all --dry-run   # lista lo que ejecutaría
-.venv/bin/python -m src.q1.run_all             # ~35-40 min en Mac con MPS
+.venv/bin/python -m src.q1.run_all --series main --dry-run   # lista lo que ejecutaría
+.venv/bin/python -m src.q1.run_all --series main             # unos 3 min por entrenamiento en Mac con MPS
+.venv/bin/python -m src.q1.run_all --series control
+.venv/bin/python -m src.q1.final_eval --series main --split val   # depuración; --split test --confirm-test: una sola vez
+.venv/bin/python -m src.q1.gradcam_loc --series main --split val
 ```
 
-Los archivos `q1_*` de `reports/q1_runs/` son los de la serie final; los `short_*` y `sweep_*` son pruebas y el barrido de configuración.
+Los archivos `q1aug_*` (serie principal) y `q1_*` (control) de `reports/q1_runs/` son los de la serie final; los `short_*` y `sweep_*` son pruebas y el barrido de configuración.
 
 ### 4. Visor del pipeline
 
@@ -135,15 +138,13 @@ reports/             resultados y documentación de cada etapa
 tests/               pruebas automáticas
 ```
 
-## Estado (20 oct 2026)
+## Estado (28 nov 2026)
 
-Hecho: auditoría de BUS-BRA, preprocesamiento y verificaciones, particiones por paciente (70/15/15, congeladas), presupuestos de supervisión anidados, configuración de entrenamiento fijada con validación, los 12 entrenamientos de la serie principal y su evaluación en prueba (una sola vez).
+Hecho: auditoría de BUS-BRA, preprocesamiento y verificaciones, particiones por paciente (70/15/15, congeladas), presupuestos anidados, configuración fijada con validación, y **dos series de 20 entrenamientos** (4 niveles × 5 semillas): la **principal con cruces sintéticas** y el **control sin cruces**. Ambas evaluadas una vez en prueba, con temperature scaling, umbral de sensibilidad del 90 % y Grad-CAM en los cuatro niveles (apartados 11 a 13 de la bitácora).
 
-Resultado interno de Q1 (detalle e intervalos en [reports/preprocessing/README.md](reports/preprocessing/README.md) apartado 11): la supervisión espacial mejora claramente la localización (Dice en prueba 0,06 → 0,63 → 0,65 → 0,71 con 0, 10, 25 y 100 % de máscaras) y no produce un cambio detectable en clasificación ni calibración (Brier 100 % − 0 %: −0,003, IC95 % −0,014 a +0,010).
+Resultado interno de Q1 (detalle e intervalos en [reports/preprocessing/README.md](reports/preprocessing/README.md) apartado 13): la supervisión espacial mejora claramente la localización de la cabeza de segmentación (Dice en prueba 0,07 → 0,58 → 0,64 → 0,68 con 0, 10, 25 y 100 % de máscaras) y apunta a una mejora pequeña de las métricas de probabilidad (Brier calibrado 100 % − 0 %: −0,008, IC95 % pacientes y semillas −0,024 a +0,006), no concluyente. La localización con Grad-CAM no mejora con la supervisión.
 
-Calibración posterior (apartado 12): temperature scaling por entrenamiento, ajustado en validación. Mejora el Brier ≈ 0,004 en los niveles con máscara y no cambia el del 0 %; la comparación principal tras calibrar sigue sin ser detectable (Brier 100 % − 0 %: −0,007, IC95 % −0,018 a +0,004).
-
-Pendiente: evaluación en BrEaST, análisis secundario con cruces sintéticas y Q2.
+Pendiente: evaluación en BrEaST (protocolo en [reports/breast_protocol/README.md](reports/breast_protocol/README.md)) y Q2.
 
 ## Documentación
 

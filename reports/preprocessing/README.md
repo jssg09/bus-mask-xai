@@ -285,8 +285,56 @@ Código: `src/q1/calibrate.py` (tests en `tests/test_q1_calibrate.py`). Archivo:
 
 **Limitaciones adicionales.** `T` se ajustó en el mismo conjunto de validación que eligió la mejor época; se reporta el resultado con ese diseño. Un solo parámetro no corrige descalibraciones que dependan de la zona de probabilidad. La prueba ya se había visto en el apartado 11. La calibración es un ajuste posterior a los modelos y no sustituye a medir la calibración del modelo sin ajustar, que se reporta aparte.
 
+## 13. Serie principal con cruces sintéticas, 5 semillas, umbral y Grad-CAM (2026-11-28)
+
+**Cambio de diseño respecto al apartado 10 (decisión 3), acordado con el equipo el 21/10/2026 y registrado aquí con fecha.** La serie **principal** pasa a ser `aug_cruces` (cruces sintéticas al azar en entrenamiento, con probabilidad 0,5 y 2 a 4 cruces, función `insert_random_crosses` del piloto 3) y la serie sin cruces del apartado 11 queda como **control**. Se entrenan **5 semillas por nivel** (20261018 a 20261020, 20261023 y 20261024) en ambas series: 40 entrenamientos, 20 por serie. Todo lo demás se mantiene (15 épocas, lr 3e-5, λ = 1, lote 32, AdamW, checkpoint de menor pérdida de clasificación en validación). Prefijos `q1aug_*` (principal) y `q1_*` (control). Código: `src/q1/run_all.py --series main|control`, `final_eval.py`, `gradcam_loc.py`.
+
+**Verificación previa a la prueba (solo con validación).** 40 JSON y 40 checkpoints, 15 épocas en todos, sin `nan` ni errores en el log. Tiempo por entrenamiento (guardado ahora en `train_seconds`): media de 181 s en la serie principal (20 entrenamientos, MPS, unos 11 s por época). Cada época registra `lotes` y `lotes_con_seg` (lotes con al menos una imagen con máscara): con el 0 % son 0 de 42, y con el 100 % son 42 de 42.
+
+**Evaluación (`final_eval.py`).** Cada serie se evaluó **una sola vez** en prueba (`--confirm-test`, se niega a repetirse). `T` por entrenamiento (temperature scaling en validación). Umbral por entrenamiento: el más alto con **sensibilidad del 90 % en validación** con probabilidades calibradas (regla común con Q2, `src/q2/threshold.py`); Youden se guarda como sensibilidad. Métricas: AUROC, AUPRC, Brier, ECE (10 intervalos), **NLL, sensibilidad y especificidad** y Dice. IC 95 % por bootstrap de 2.000 remuestreos que **remuestrean pacientes y semillas** (también se guarda el que solo remuestrea pacientes). Archivos: `reports/q1_runs/final_{main,control}_{val,test}_metrics.json`, `final_*_temperatures.json` y `final_*_predictions.csv` (formato largo: `ID, Case, split, y, serie, nivel, semilla, logit, T, p_cal, dice`, validación y prueba).
+
+**Resultados en prueba (280 imágenes, 159 pacientes, 88 malignas), media de 5 semillas, tras calibrar:**
+
+| Serie | Nivel | AUROC | Brier | ECE | NLL | Sens. | Espec. | Dice |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Principal (cruces) | 0 % | 0,873 | 0,134 | 0,074 | 0,423 | 0,834 | 0,717 | 0,069 |
+| | 10 % | 0,876 | 0,133 | 0,075 | 0,406 | 0,852 | 0,695 | 0,581 |
+| | 25 % | 0,884 | 0,129 | 0,073 | 0,397 | 0,839 | 0,740 | 0,643 |
+| | 100 % | 0,890 | 0,126 | 0,067 | 0,389 | 0,889 | 0,702 | 0,684 |
+| Control (sin cruces) | 0 % | 0,863 | 0,141 | 0,071 | 0,433 | 0,827 | 0,692 | 0,082 |
+| | 10 % | 0,865 | 0,140 | 0,077 | 0,432 | 0,825 | 0,720 | 0,612 |
+| | 25 % | 0,877 | 0,136 | 0,080 | 0,421 | 0,834 | 0,741 | 0,647 |
+| | 100 % | 0,881 | 0,130 | 0,062 | 0,407 | 0,848 | 0,744 | 0,696 |
+
+**Comparación principal (Brier calibrado, 100 % − 0 %).**
+
+| Serie | Diferencia | IC 95 % pacientes | IC 95 % pacientes y semillas |
+| --- | --- | --- | --- |
+| Principal | −0,0082 | [−0,0179, +0,0014] | [−0,0236, +0,0059] |
+| Control | −0,0113 | [−0,0212, −0,0007] | [−0,0250, +0,0024] |
+
+- **Dirección coherente, no concluyente.** En las dos series y en todas las métricas de probabilidad el 100 % queda mejor que el 0 %, y la pendiente del Brier frente al porcentaje de máscaras es negativa (principal −0,0075 por cada 100 % de máscaras, IC pacientes [−0,0147, −0,000003], IC pacientes y semillas [−0,0211, +0,0044]). El intervalo que solo remuestrea pacientes roza o excluye el cero en el control, pero **al incluir la variabilidad entre semillas todos los intervalos de Brier incluyen el cero**. Se informa como estimación del efecto, no como contraste.
+- **El valor de la serie de control cambió al pasar de 3 a 5 semillas** (Brier calibrado 100 % − 0 %: −0,0074 con 3 semillas, −0,0113 con 5). Es una muestra de la variabilidad entre entrenamientos que los intervalos solo de pacientes no recogían.
+- **NLL.** 100 % − 0 % en la serie principal: −0,034 [−0,062, −0,007] solo con pacientes y [−0,079, +0,007] con pacientes y semillas.
+- **La serie principal no empeora la clasificación respecto al control**: AUROC 0,873 a 0,890 frente a 0,863 a 0,881 (la comparación entre series es descriptiva, no preespecificada).
+- **Temperaturas.** Media 1,09 (0,83 a 1,32) en la serie principal y 1,16 (0,75 a 1,34) en el control.
+- **Sensibilidad y especificidad** con el umbral del 90 % de validación: en prueba la sensibilidad queda entre 0,83 y 0,89 (por debajo del 90 % buscado, es decir, el umbral de validación no se transfiere exactamente), con especificidad entre 0,69 y 0,74.
+
+**Localización con Grad-CAM (`gradcam_loc.py`)**, clase predicha, `layer4`, binarización al 50 % del máximo, comparada con la máscara dentro de la región con imagen (224 × 224). Prueba, serie principal, media de 5 semillas (IC pacientes y semillas):
+
+| Nivel | Dice del mapa | Energía dentro de la lesión |
+| --- | --- | --- |
+| 0 % | 0,279 [0,241, 0,318] | 0,174 [0,148, 0,201] |
+| 10 % | 0,252 [0,218, 0,288] | 0,157 [0,133, 0,184] |
+| 25 % | 0,267 [0,231, 0,304] | 0,160 [0,135, 0,187] |
+| 100 % | 0,275 [0,237, 0,313] | 0,164 [0,137, 0,192] |
+
+**La localización de Grad-CAM no mejora con la supervisión espacial** (100 % − 0 %: Dice −0,004 [−0,013, +0,005], energía −0,011 [−0,016, −0,006]). Es un resultado distinto del Dice de la cabeza de segmentación (0,07 a 0,68). El control da lo mismo (100 % − 0 %: Dice −0,007, energía −0,012). Una interpretación posible, no probada: la supervisión espacial enseña al tronco compartido a segmentar, pero la decisión de clasificación sigue apoyándose en regiones que Grad-CAM de `layer4` no concentra sobre la lesión. Hay entre 0 y 2 mapas degenerados por nivel en prueba. La energía esperable de un mapa uniforme sería la fracción de área de la lesión, que no se calculó y debería añadirse como referencia.
+
+**Limitaciones.** (1) Las dos series se evaluaron en prueba una vez cada una, tras fijar todo, pero la elección de la serie principal depende del piloto 3, de efecto pequeño e incierto. (2) El intervalo con semillas remuestrea 5 semillas con reemplazo, una aproximación. (3) El subconjunto de pacientes con máscara es un único sorteo (apartado 10, decisión 1). (4) El umbral del 90 % de sensibilidad no se mantuvo en prueba. (5) Las comparaciones entre niveles forman un conjunto sin corrección por comparaciones múltiples.
+
 ## Pendiente (siguiente en el plan)
 
-1. Evaluación en BrEaST, una sola vez, sin reentrenar y con las mismas `T` ajustadas en BUS-BRA (apartados 11 y 12). Reportar sin calibrar y calibrado.
-2. Análisis secundario: 0 % y 100 % con cruces sintéticas × 3 semillas (apartado 10, decisión 3).
-3. Informar a Elsa de las decisiones del apartado 10 y de los resultados de los apartados 11 y 12.
+1. Evaluación en BrEaST, una sola vez, con las 5 semillas y sin reentrenar, según `reports/breast_protocol/README.md` (falta la sección Q2 y el visto bueno del equipo). Reportar sin calibrar y calibrado.
+2. Escribir y probar el script de una sola pasada para BrEaST (`src/q1/breast_eval.py`), y comparar el Excel clínico nuevo con el descargado en octubre (su hash cambió).
+3. Informar a Elsa de las decisiones y resultados de los apartados 10 a 13.
