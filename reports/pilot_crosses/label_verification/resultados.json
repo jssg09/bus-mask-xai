@@ -1,0 +1,43 @@
+{
+  "tabla_ia_vs_humano": {
+    "ambiguo": {
+      "ambiguo": 5,
+      "no": 5,
+      "si": 4
+    },
+    "no": {
+      "ambiguo": 5,
+      "no": 214,
+      "si": 2
+    },
+    "si": {
+      "ambiguo": 8,
+      "no": 2,
+      "si": 55
+    }
+  },
+  "sin_cruces_ia_confirmadas_sin_cruces": 214,
+  "sin_cruces_ia_total": 221,
+  "sin_cruces_ia_confirmadas_ic95": [
+    0.9360747799393014,
+    0.98457393418101
+  ],
+  "ambiguas_ia_resueltas": {
+    "ambiguo": 5,
+    "no": 5,
+    "si": 4
+  },
+  "senuelos_confirmados_con_cruces": 55,
+  "senuelos_total": 65,
+  "senuelos_confirmados_ic95": [
+    0.7394468026298345,
+    0.9142290597250574
+  ],
+  "discordancias": 26,
+  "revision_utc": [
+    "2026-11-19T00:19:34.418000+00:00",
+    "2026-11-19T01:19:44.481000+00:00"
+  ],
+  "fuente_revision": "verificacion_cruces_gloria.csv",
+  "fuente_revision_sha256": "7001a59965802b263cb4a2d8b6b338dca765b6b5f61ab233c6dfa05777f27580"
+}

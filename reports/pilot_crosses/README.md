@@ -16,7 +16,7 @@ pacientes) no se abre hasta congelar parámetros.
 | R | Ediciones de relleno aleatorias para descorrelacionar la firma | implementado | `cross_treatment.random_edit_mask`, `treat_with_random_edits` |
 | 3 | Sensibilidad del modelo a las cruces (no estima el efecto de Q1) | ejecutado, 1 y 3 semillas | `model_probe.py`, `model_probe_seeds.py` |
 | — | Figuras para la memoria (sin entrenar) | hecho; el MAE de la figura sintética se calcula sobre las dos cruces insertadas, no solo la ampliada | `report_figures.py` → `figures/` |
-| V | Verificación manual a ciegas de las etiquetas de IA pedida por la directora: las 221 «sin cruces» y las 14 «ambiguas», mezcladas con 65 señuelos «con cruces» emparejados por dispositivo (300 imágenes, mismo criterio que la IA) | herramienta enviada a Gloria (16/11); pendiente de su CSV y de `analyze` | `label_verification.py` → `label_verification/` (clave: no abrir hasta terminar) |
+| V | Verificación manual a ciegas de las etiquetas de IA pedida por la directora: las 221 «sin cruces» y las 14 «ambiguas», mezcladas con 65 señuelos «con cruces» emparejados por dispositivo (300 imágenes, mismo criterio que la IA) | hecho (revisora: Gloria, 19/11/2026; analizado el 01/12/2026) | `label_verification.py` → `label_verification/` |
 
 ## Incidencia: reserva de pacientes en los pilotos sintéticos (detectada el 20/10/2026)
 
@@ -42,7 +42,8 @@ ampliación ×2 (columna `segunda_revision`; no es un segundo revisor humano) y 
 Intervención humana documentada: el usuario confirmó el criterio sobre ejemplos antes de aplicarlo;
 no revisó las 1.875 decisiones, los 34 ampliados ni las 221 "No". Comprobación posterior y separada:
 concordancia con las 100 etiquetas ciegas humanas de 87/92 en casos definidos en ambas fuentes; el
-"No" del Excel coincide con el humano en 25/26. No es una validación humana exhaustiva.
+"No" del Excel coincide con el humano en 25/26. No es una validación humana exhaustiva. Las 221 "No" y
+las 14 ambiguas se verificaron después a mano y a ciegas: ver "V — verificación ciega" más abajo.
 
 - 1.640 Sí / 221 No / 14 Ambiguo. U-Systems: 0 % con cruces; GE5 96,8 %; Toshiba 93,7 %; GE7 82,0 %.
 - Con etiquetas reales, las cruces son **más frecuentes en benignas** (90,0 % frente a 84,2 %), también
@@ -270,3 +271,49 @@ se registra aquí en lugar de cambiarlo a posteriori.
   aumentos; en Q1 cada semilla será una repetición emparejada entre los cuatro presupuestos.
 - La retirada de cruces (T frente a P) se mantiene como análisis específico de atajos, separado de
   las perturbaciones ordinarias de Q2.
+
+## V — verificación ciega de las etiquetas de IA (revisión del 19/11/2026)
+
+**Diseño.** Pedida por la directora. Se revisan a mano todas las imágenes que la IA clasificó "No"
+(221) o "Ambiguo" (14), mezcladas con 65 "Sí" como señuelos para que la revisora no pudiera deducir
+la etiqueta de la IA. Los señuelos se emparejan por dispositivo con las anteriores, salvo U-Systems,
+que no tiene ninguna "Sí" (semilla 20261116). Las 300 imágenes son las originales, sin máscara ni
+metadatos, con nombre anónimo y en orden aleatorio, en un HTML autónomo con el mismo criterio que se
+dio a la IA. La revisora (Gloria) no conocía la clave. Las 300 respuestas están en
+`verificacion_cruces_gloria.csv`, completas y sin notas, en una sesión de una hora el 19/11/2026.
+
+**Resultado** (`resultados.json`, `tabla_por_dispositivo.csv`, `discordancias.csv`, `resultado_por_imagen.csv`):
+
+| Etiqueta de la IA | n | Revisora: No | Sí | Ambiguo |
+|---|---|---|---|---|
+| No | 221 | **214** | 2 | 5 |
+| Ambiguo | 14 | 5 | 4 | 5 |
+| Sí (señuelos) | 65 | 2 | **55** | 8 |
+
+- **Las "No" de la IA se confirman en 214 de 221 (96,8 %; IC 95 % de Wilson 93,6–98,5 %).** Solo 2
+  (0,9 %) tienen una cruz clara para la revisora (`bus_0234-l`, GE Logiq 7; `bus_0850-l`, U-Systems);
+  las otras 5 quedan ambiguas.
+- Las 14 ambiguas de la IA se reparten en 5 "No", 4 "Sí" y 5 ambiguas, todas de Toshiba salvo dos de
+  GE Logiq 5: siguen siendo los casos dudosos, sin una tendencia clara.
+- Los señuelos "Sí" se confirman en 55 de 65 (84,6 %; IC 95 % 73,9–91,4 %); solo 2 son "No" claros
+  (3,1 %). Las 8 ambiguas son **8 de los 9 señuelos de GE Logiq 5**: en ese equipo la revisora no
+  reconoce con seguridad como cruz lo que la IA sí. En GE Logiq 7 coinciden 49 de 50.
+- 26 discordancias en total, ninguna de ellas en la muestra de los pilotos (`pilot_sample.csv`).
+
+**Alcance.** Las etiquetas de cruces solo se usan en los pilotos (disponibilidad, muestra y
+estratificación), no en el entrenamiento ni en la evaluación de Q1 y Q2: aug_cruces inserta cruces
+sintéticas al azar sin mirar estas etiquetas. Con 7 de 221 "No" discutibles, las cifras del piloto 0
+(1.640/221/14 y la asociación con la patología) no cambian de forma apreciable, y se mantienen las
+etiquetas de la IA sin sustituirlas. Los señuelos son una muestra pequeña y emparejada por
+dispositivo de las 1.640 "Sí", no una muestra aleatoria: el 84,6 % no estima la precisión de todas
+las "Sí", y el resultado de GE Logiq 5 (9 imágenes) es una señal para la limitación, no una medida.
+Una sola revisora y una sola pasada: no hay concordancia entre revisores humanos.
+
+**Redacción propuesta para la memoria.** "Las etiquetas de presencia de cruces se obtuvieron por
+inspección visual con un modelo de IA. A petición de la dirección, una integrante del equipo revisó
+a ciegas todas las imágenes etiquetadas sin cruces (221) o ambiguas (14), mezcladas con 65 imágenes
+con cruces como señuelos. Confirmó la ausencia de cruces en 214 de las 221 (96,8 %; IC 95 %
+93,6–98,5 %); solo 2 mostraban una cruz clara. Confirmó las cruces en 55 de los 65 señuelos; 8 de
+los 10 restantes, casi todos del equipo GE Logiq 5, le resultaron ambiguos. Como las etiquetas solo
+intervienen en los pilotos, se mantuvieron las de la IA; la revisión por una sola persona y el
+modelo de IA no registrado se declaran como limitaciones."

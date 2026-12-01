@@ -1,0 +1,301 @@
+verify_id,ID,Case,Device,Pathology,cruces_ia,senuelo,clasificacion,nota,fecha
+V001,bus_0043-s,43,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:19:34.418Z
+V002,bus_0958-l,958,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:19:54.672Z
+V003,bus_0320-r,320,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:20:07.558Z
+V004,bus_0895-r,895,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:20:15.270Z
+V005,bus_0553-r,553,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:20:23.449Z
+V006,bus_0883-s,883,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:20:41.449Z
+V007,bus_1053-s,1053,Toshiba Aplio 300 @12-14 MHz,benign,no,False,no,,2026-11-19T00:21:02.156Z
+V008,bus_0341-l,341,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:21:11.638Z
+V009,bus_0055-r,55,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:21:31.868Z
+V010,bus_0463-r,463,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:22:01.629Z
+V011,bus_0044-r,44,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:22:27.250Z
+V012,bus_0274-r,274,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:23:04.087Z
+V013,bus_0026-s,26,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:23:28.689Z
+V014,bus_0271-r,271,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:23:47.536Z
+V015,bus_0995-l,995,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False,ambiguo,,2026-11-19T00:23:55.883Z
+V016,bus_0013-r,13,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:24:12.646Z
+V017,bus_0230-l,230,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:24:40.533Z
+V018,bus_0230-r,230,GE Logiq 7 @10-14MHz,malignant,no,False,ambiguo,,2026-11-19T00:25:09.048Z
+V019,bus_0004-l,4,GE Logiq 7 @10-14MHz,benign,no,False,ambiguo,,2026-11-19T00:25:26.027Z
+V020,bus_1013-l,1013,Toshiba Aplio 300 @12-14 MHz,malignant,no,False,no,,2026-11-19T00:25:50.844Z
+V021,bus_0318-l,318,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:26:10.673Z
+V022,bus_0884-l,884,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:26:35.804Z
+V023,bus_0858-l,858,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:26:44.523Z
+V024,bus_0267-l,267,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:26:52.517Z
+V025,bus_0487-r,487,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:26:59.707Z
+V026,bus_0560-l,560,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:27:03.907Z
+V027,bus_0137-r,137,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:27:15.680Z
+V028,bus_0134-r,134,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:27:18.902Z
+V029,bus_0187-r,187,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:27:21.577Z
+V030,bus_0104-s,104,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:27:31.889Z
+V031,bus_0926-l,926,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:27:36.084Z
+V032,bus_0263-r,263,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:27:39.427Z
+V033,bus_0031-s,31,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:27:42.133Z
+V034,bus_0130-r,130,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:27:45.349Z
+V035,bus_0856-r,856,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:27:47.711Z
+V036,bus_0028-l,28,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:27:50.061Z
+V037,bus_0037-s,37,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:27:52.762Z
+V038,bus_0295-r,295,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:27:54.824Z
+V039,bus_0296-l,296,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:27:56.684Z
+V040,bus_0970-s,970,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:27:59.327Z
+V041,bus_0178-r,178,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:28:02.127Z
+V042,bus_0874-r,874,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:28:03.586Z
+V043,bus_0857-l,857,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:28:05.859Z
+V044,bus_0341-r,341,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:28:08.296Z
+V045,bus_0851-s,851,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:28:09.322Z
+V046,bus_0217-r,217,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:28:10.333Z
+V047,bus_0849-r,849,U-Systems @10-14MHz,benign,no,False,ambiguo,,2026-11-19T00:28:25.696Z
+V048,bus_0853-r,853,U-Systems @10-14MHz,malignant,no,False,ambiguo,,2026-11-19T00:28:30.931Z
+V049,bus_0973-l,973,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:28:33.492Z
+V050,bus_0529-r,529,GE Logiq 5 @10-12MHz,benign,ambiguo,False,ambiguo,,2026-11-19T00:28:42.427Z
+V051,bus_0288-l,288,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:28:44.458Z
+V052,bus_0034-r,34,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:28:45.911Z
+V053,bus_0030-s,30,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:28:47.884Z
+V054,bus_0320-l,320,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:28:53.495Z
+V055,bus_0980-l,980,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:28:56.172Z
+V056,bus_0861-l,861,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:28:58.732Z
+V057,bus_0645-l,645,GE Logiq 5 @10-12MHz,malignant,si,True,ambiguo,,2026-11-19T00:29:12.895Z
+V058,bus_0560-r,560,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:29:15.801Z
+V059,bus_0045-l,45,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:29:17.814Z
+V060,bus_0879-l,879,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:29:20.809Z
+V061,bus_0260-l,260,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:29:22.447Z
+V062,bus_0406-r,406,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:29:24.129Z
+V063,bus_0244-l,244,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:29:25.453Z
+V064,bus_0044-l,44,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:29:27.771Z
+V065,bus_0418-l,418,GE Logiq 5 @10-12MHz,benign,si,True,ambiguo,,2026-11-19T00:29:30.337Z
+V066,bus_0109-s,109,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:29:36.335Z
+V067,bus_1063-r,1063,Toshiba Aplio 300 @12-14 MHz,malignant,ambiguo,False,si,,2026-11-19T01:19:44.481Z
+V068,bus_0968-l,968,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:29:40.106Z
+V069,bus_0232-r,232,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:29:48.356Z
+V070,bus_0870-r,870,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:29:49.758Z
+V071,bus_0195-r,195,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:29:52.316Z
+V072,bus_0322-s,322,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:04.908Z
+V073,bus_0133-l,133,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:07.456Z
+V074,bus_0280-r,280,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:30:08.819Z
+V075,bus_0976-r,976,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:10.415Z
+V076,bus_0281-r,281,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:30:12.200Z
+V077,bus_0258-r,258,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:30:14.093Z
+V078,bus_0255-r,255,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:15.511Z
+V079,bus_0971-r,971,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:16.963Z
+V080,bus_0530-r,530,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:30:18.300Z
+V081,bus_0040-s,40,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:30:19.746Z
+V082,bus_0251-r,251,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:30:21.602Z
+V083,bus_0857-r,857,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:30:23.218Z
+V084,bus_0976-l,976,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:24.831Z
+V085,bus_0406-l,406,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:30:32.113Z
+V086,bus_0239-r,239,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:30:33.665Z
+V087,bus_1014-l,1014,Toshiba Aplio 300 @12-14 MHz,malignant,ambiguo,False,no,,2026-11-19T00:30:38.076Z
+V088,bus_0155-l,155,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:39.156Z
+V089,bus_0299-r,299,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:30:41.086Z
+V090,bus_0056-l,56,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:30:43.977Z
+V091,bus_0253-r,253,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:30:44.889Z
+V092,bus_0067-l,67,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:46.988Z
+V093,bus_0133-r,133,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:47.933Z
+V094,bus_0192-l,192,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:48.935Z
+V095,bus_0122-s,122,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:49.967Z
+V096,bus_0144-r,144,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:51.806Z
+V097,bus_0345-r,345,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:30:53.496Z
+V098,bus_0250-r,250,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:30:55.072Z
+V099,bus_0899-s,899,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:57.242Z
+V100,bus_0074-s,74,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:30:58.301Z
+V101,bus_0664-s,664,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:31:00.158Z
+V102,bus_0850-r,850,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:31:01.578Z
+V103,bus_0018-s,18,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:31:04.954Z
+V104,bus_0432-l,432,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:31:06.690Z
+V105,bus_0319-r,319,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:31:08.504Z
+V106,bus_0876-l,876,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:31:09.867Z
+V107,bus_0735-s,735,GE Logiq 5 @10-12MHz,benign,ambiguo,False,no,,2026-11-19T00:31:13.040Z
+V108,bus_0211-r,211,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:31:14.952Z
+V109,bus_0098-r,98,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:31:16.408Z
+V110,bus_0004-r,4,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:31:19.464Z
+V111,bus_0861-r,861,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:31:21.938Z
+V112,bus_0427-l,427,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:31:22.901Z
+V113,bus_0487-l,487,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:31:23.748Z
+V114,bus_0930-l,930,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T01:18:34.470Z
+V115,bus_0206-l,206,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:31:27.185Z
+V116,bus_0067-r,67,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:31:34.049Z
+V117,bus_0214-l,214,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:31:38.934Z
+V118,bus_0860-r,860,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:31:43.509Z
+V119,bus_0088-s,88,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:31:45.381Z
+V120,bus_0766-s,766,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:31:46.695Z
+V121,bus_0856-l,856,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:31:48.838Z
+V122,bus_0024-r,24,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:31:51.355Z
+V123,bus_0229-l,229,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:31:52.845Z
+V124,bus_0558-r,558,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:31:54.035Z
+V125,bus_0072-l,72,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:31:55.603Z
+V126,bus_0894-s,894,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:31:58.019Z
+V127,bus_0234-l,234,GE Logiq 7 @10-14MHz,malignant,no,False,si,,2026-11-19T01:16:54.996Z
+V128,bus_0850-l,850,U-Systems @10-14MHz,benign,no,False,si,,2026-11-19T01:16:57.395Z
+V129,bus_0922-l,922,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T01:16:58.874Z
+V130,bus_0296-r,296,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:32:04.406Z
+V131,bus_0288-r,288,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:32:06.107Z
+V132,bus_1063-l,1063,Toshiba Aplio 300 @12-14 MHz,malignant,ambiguo,False,no,,2026-11-19T00:32:09.640Z
+V133,bus_0428-l,428,GE Logiq 5 @10-12MHz,malignant,si,True,ambiguo,,2026-11-19T00:32:15.613Z
+V134,bus_0201-s,201,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:32:17.617Z
+V135,bus_0344-r,344,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:32:19.231Z
+V136,bus_0610-l,610,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:32:23.485Z
+V137,bus_0278-s,278,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:32:24.596Z
+V138,bus_0052-r,52,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:32:26.156Z
+V139,bus_1008-r,1008,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False,no,,2026-11-19T00:32:28.739Z
+V140,bus_0558-l,558,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:32:30.698Z
+V141,bus_0246-l,246,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:32:32.116Z
+V142,bus_0535-r,535,GE Logiq 5 @10-12MHz,malignant,si,True,ambiguo,,2026-11-19T00:32:42.743Z
+V143,bus_0160-l,160,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:32:44.462Z
+V144,bus_0114-s,114,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:32:45.942Z
+V145,bus_0308-l,308,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:32:48.572Z
+V146,bus_0852-s,852,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:32:51.655Z
+V147,bus_0267-r,267,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:32:53.529Z
+V148,bus_0303-l,303,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:32:54.712Z
+V149,bus_0940-s,940,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:32:55.672Z
+V150,bus_0674-r,674,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:32:56.564Z
+V151,bus_0085-r,85,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:32:57.341Z
+V152,bus_0860-l,860,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:32:58.038Z
+V153,bus_0251-l,251,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:32:59.227Z
+V154,bus_0179-l,179,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:00.042Z
+V155,bus_0076-l,76,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:00.924Z
+V156,bus_0570-l,570,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:33:01.688Z
+V157,bus_0010-l,10,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:33:03.465Z
+V158,bus_0167-l,167,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:04.835Z
+V159,bus_0339-l,339,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:33:06.365Z
+V160,bus_0124-r,124,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:33:07.564Z
+V161,bus_0943-s,943,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:33:10.053Z
+V162,bus_0957-s,957,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:33:11.346Z
+V163,bus_0960-r,960,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:33:12.183Z
+V164,bus_0214-r,214,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:13.343Z
+V165,bus_0287-r,287,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:33:14.341Z
+V166,bus_0083-r,83,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:15.063Z
+V167,bus_0610-r,610,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:33:16.937Z
+V168,bus_0221-r,221,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:33:18.318Z
+V169,bus_0238-r,238,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:33:20.474Z
+V170,bus_0897-r,897,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:33:22.035Z
+V171,bus_0179-r,179,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:23.314Z
+V172,bus_0255-l,255,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:24.393Z
+V173,bus_0330-r,330,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:33:25.778Z
+V174,bus_0110-r,110,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:26.861Z
+V175,bus_0165-r,165,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:33:28.575Z
+V176,bus_0156-r,156,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:30.423Z
+V177,bus_0020-r,20,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:33:32.202Z
+V178,bus_0178-l,178,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:33.438Z
+V179,bus_0035-l,35,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:36.811Z
+V180,bus_0195-l,195,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:45.744Z
+V181,bus_0167-r,167,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:48.305Z
+V182,bus_0282-l,282,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:33:49.883Z
+V183,bus_0234-r,234,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:33:51.390Z
+V184,bus_0156-l,156,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:33:52.800Z
+V185,bus_0124-l,124,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:33:54.745Z
+V186,bus_0854-s,854,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:33:56.154Z
+V187,bus_1005-s,1005,Toshiba Aplio 300 @12-14 MHz,benign,si,True,si,,2026-11-19T01:13:44.839Z
+V188,bus_0674-l,674,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:34:02.537Z
+V189,bus_1027-r,1027,Toshiba Aplio 300 @12-14 MHz,malignant,no,False,no,,2026-11-19T00:34:04.766Z
+V190,bus_1019-r,1019,Toshiba Aplio 300 @12-14 MHz,malignant,ambiguo,False,no,,2026-11-19T00:34:05.832Z
+V191,bus_0848-r,848,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:34:07.204Z
+V192,bus_0463-l,463,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:34:08.263Z
+V193,bus_0127-s,127,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:09.472Z
+V194,bus_0281-l,281,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:34:10.960Z
+V195,bus_0512-l,512,GE Logiq 5 @10-12MHz,benign,si,True,ambiguo,,2026-11-19T00:34:12.783Z
+V196,bus_0091-r,91,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:14.568Z
+V197,bus_0855-r,855,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:34:15.859Z
+V198,bus_0886-s,886,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:16.981Z
+V199,bus_0121-s,121,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:34:18.880Z
+V200,bus_0981-r,981,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:34:20.247Z
+V201,bus_0152-r,152,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:21.301Z
+V202,bus_1028-l,1028,Toshiba Aplio 300 @12-14 MHz,malignant,no,False,no,,2026-11-19T00:34:22.278Z
+V203,bus_1038-l,1038,Toshiba Aplio 300 @12-14 MHz,benign,si,True,si,,2026-11-19T00:34:25.613Z
+V204,bus_0006-s,6,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:34:26.975Z
+V205,bus_0530-l,530,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:34:28.461Z
+V206,bus_0380-r,380,GE Logiq 5 @10-12MHz,benign,si,True,ambiguo,,2026-11-19T00:34:30.299Z
+V207,bus_0855-l,855,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:34:31.747Z
+V208,bus_0859-r,859,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:34:33.798Z
+V209,bus_0238-l,238,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:34:36.590Z
+V210,bus_0964-r,964,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:39.113Z
+V211,bus_0570-r,570,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:34:40.330Z
+V212,bus_0260-r,260,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:34:41.347Z
+V213,bus_0055-l,55,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:42.497Z
+V214,bus_0160-r,160,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:43.335Z
+V215,bus_0016-r,16,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:34:44.382Z
+V216,bus_0274-l,274,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:45.165Z
+V217,bus_0217-l,217,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:34:45.833Z
+V218,bus_0128-s,128,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:46.527Z
+V219,bus_0297-r,297,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:34:48.504Z
+V220,bus_0936-l,936,GE Logiq 7 @10-14MHz,malignant,si,True,no,,2026-11-19T00:34:56.379Z
+V221,bus_0553-l,553,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:34:57.232Z
+V222,bus_0229-r,229,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:58.124Z
+V223,bus_0236-r,236,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:59.110Z
+V224,bus_0246-r,246,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:34:59.964Z
+V225,bus_0271-l,271,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:35:00.660Z
+V226,bus_0498-l,498,GE Logiq 5 @10-12MHz,benign,si,True,ambiguo,,2026-11-19T00:35:03.386Z
+V227,bus_1049-r,1049,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False,ambiguo,,2026-11-19T00:35:06.685Z
+V228,bus_0173-r,173,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:35:09.090Z
+V229,bus_0427-r,427,GE Logiq 5 @10-12MHz,benign,no,False,no,,2026-11-19T00:35:11.881Z
+V230,bus_0073-l,73,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:35:14.425Z
+V231,bus_0848-l,848,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:35:15.660Z
+V232,bus_0853-l,853,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:35:16.740Z
+V233,bus_0981-l,981,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:35:18.948Z
+V234,bus_1033-r,1033,Toshiba Aplio 300 @12-14 MHz,malignant,no,False,no,,2026-11-19T00:35:21.224Z
+V235,bus_1029-r,1029,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False,si,,2026-11-19T00:35:30.289Z
+V236,bus_0287-l,287,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:35:32.151Z
+V237,bus_0085-l,85,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:35:34.770Z
+V238,bus_0176-r,176,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:35:35.817Z
+V239,bus_0895-l,895,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:35:36.909Z
+V240,bus_0324-s,324,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:35:38.651Z
+V241,bus_0249-l,249,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:35:42.873Z
+V242,bus_1027-l,1027,Toshiba Aplio 300 @12-14 MHz,malignant,no,False,no,,2026-11-19T00:35:44.191Z
+V243,bus_0143-r,143,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:35:45.733Z
+V244,bus_1064-r,1064,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False,ambiguo,,2026-11-19T00:35:48.336Z
+V245,bus_0337-l,337,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:35:49.890Z
+V246,bus_1038-r,1038,Toshiba Aplio 300 @12-14 MHz,benign,no,False,no,,2026-11-19T00:35:52.325Z
+V247,bus_0490-r,490,GE Logiq 5 @10-12MHz,malignant,si,True,ambiguo,,2026-11-19T01:09:53.100Z
+V248,bus_0192-r,192,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:03.349Z
+V249,bus_0432-r,432,GE Logiq 5 @10-12MHz,malignant,no,False,no,,2026-11-19T00:36:08.044Z
+V250,bus_0310-l,310,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:36:09.739Z
+V251,bus_0068-r,68,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:11.320Z
+V252,bus_0140-r,140,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:12.224Z
+V253,bus_0343-r,343,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:36:13.939Z
+V254,bus_0211-l,211,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:15.917Z
+V255,bus_0073-r,73,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:16.901Z
+V256,bus_1042-l,1042,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False,ambiguo,,2026-11-19T01:09:19.486Z
+V257,bus_0140-l,140,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:28.101Z
+V258,bus_1013-r,1013,Toshiba Aplio 300 @12-14 MHz,malignant,no,False,no,,2026-11-19T00:36:29.048Z
+V259,bus_1044-l,1044,Toshiba Aplio 300 @12-14 MHz,benign,si,True,si,,2026-11-19T00:36:31.472Z
+V260,bus_0187-l,187,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:35.208Z
+V261,bus_0083-l,83,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:36.299Z
+V262,bus_0868-l,868,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:37.654Z
+V263,bus_0017-s,17,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:36:40.325Z
+V264,bus_0016-l,16,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:36:42.161Z
+V265,bus_0249-r,249,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T01:07:31.947Z
+V266,bus_0859-l,859,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:36:45.190Z
+V267,bus_1003-r,1003,Toshiba Aplio 300 @12-14 MHz,benign,si,True,si,,2026-11-19T00:36:48.947Z
+V268,bus_0280-l,280,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:36:50.298Z
+V269,bus_0173-l,173,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:36:51.171Z
+V270,bus_0076-r,76,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:52.285Z
+V271,bus_0144-l,144,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:53.338Z
+V272,bus_1058-r,1058,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False,si,,2026-11-19T01:07:08.326Z
+V273,bus_1051-r,1051,Toshiba Aplio 300 @12-14 MHz,benign,ambiguo,False,si,,2026-11-19T01:06:28.065Z
+V274,bus_0165-l,165,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:36:56.124Z
+V275,bus_0343-l,343,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:36:56.993Z
+V276,bus_0072-r,72,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:36:57.985Z
+V277,bus_0994-l,994,Toshiba Aplio 300 @12-14 MHz,benign,si,True,si,,2026-11-19T00:37:00.121Z
+V278,bus_0110-l,110,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:37:01.842Z
+V279,bus_0932-r,932,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:37:04.245Z
+V280,bus_0036-l,36,GE Logiq 7 @10-14MHz,benign,si,True,si,,2026-11-19T00:37:05.460Z
+V281,bus_0152-l,152,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T01:05:13.807Z
+V282,bus_0170-l,170,GE Logiq 7 @10-14MHz,malignant,si,True,si,,2026-11-19T00:37:10.219Z
+V283,bus_0975-l,975,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:37:12.555Z
+V284,bus_0964-l,964,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:37:14.108Z
+V285,bus_0155-r,155,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:37:15.061Z
+V286,bus_0130-l,130,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:37:16.234Z
+V287,bus_0354-s,354,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:37:17.047Z
+V288,bus_0449-r,449,GE Logiq 5 @10-12MHz,benign,si,True,si,,2026-11-19T00:37:19.339Z
+V289,bus_0029-s,29,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:37:22.046Z
+V290,bus_0028-r,28,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:37:24.531Z
+V291,bus_0239-l,239,GE Logiq 7 @10-14MHz,malignant,no,False,ambiguo,,2026-11-19T01:01:54.799Z
+V292,bus_0236-l,236,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:37:29.776Z
+V293,bus_1060-s,1060,Toshiba Aplio 300 @12-14 MHz,malignant,si,True,no,,2026-11-19T01:00:47.275Z
+V294,bus_0858-r,858,U-Systems @10-14MHz,malignant,no,False,no,,2026-11-19T00:37:42.889Z
+V295,bus_0098-l,98,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:37:44.313Z
+V296,bus_0091-l,91,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:37:45.224Z
+V297,bus_0014-s,14,GE Logiq 7 @10-14MHz,malignant,no,False,no,,2026-11-19T00:37:56.099Z
+V298,bus_0068-l,68,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:38:00.496Z
+V299,bus_0849-l,849,U-Systems @10-14MHz,benign,no,False,no,,2026-11-19T00:38:02.723Z
+V300,bus_0013-l,13,GE Logiq 7 @10-14MHz,benign,no,False,no,,2026-11-19T00:38:07.440Z

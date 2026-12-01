@@ -43,8 +43,54 @@ No se reentrena, no se cambia el umbral ni T, no se elige el nivel o la serie a 
 
 ## Sección Q2 (Pablo)
 
-_Pendiente de redactar por Pablo: clasificador base (aug_cruces, 0 %, 5 semillas), señales, AURC por semilla y media, y su única pasada sobre BrEaST._
+Redactada el **01/12/2026**, antes de calcular ningún AURC con los modelos de la serie principal (ni en validación) y antes de usar la prueba interna para Q2. Las decisiones de diseño y su historia están en `reports/q2/README.md`.
+
+### Pregunta y comparación principal
+
+¿Aporta la inestabilidad de los mapas de Grad-CAM (X) información para detectar errores una vez conocidas la confianza calibrada (U) y la variación de la probabilidad bajo las mismas perturbaciones (PΔ)? **Comparación principal prefijada: AURC(U+PΔ+X) − AURC(U+PΔ), serie principal (aug_cruces), nivel 0 %, media de las 5 semillas.** Un valor negativo indica que X mejora la ordenación de los errores. Se presenta como estimación con su intervalo, no como contraste de hipótesis.
+
+### Definiciones fijadas
+
+- **Error:** clase predicha distinta de la real. La clase predicha usa el umbral de sensibilidad del 90 % de cada modelo, fijado en la validación de BUS-BRA con la misma regla que Q1 y recalculado sobre las probabilidades del propio pipeline de Q2 (difieren de las de Q1 en menos de 0,01; la procedencia guarda ambos umbrales).
+- **U:** distancia entre el logit de la probabilidad calibrada y el logit del umbral, |logit(p) − logit(t)|; el riesgo es −U. Con un umbral cercano a 0,2, la probabilidad de la clase predicha no mide bien la cercanía a la decisión; la distancia en escala logit sí, y trata igual a los dos lados del umbral.
+- **Grad-CAM:** librería `grad-cam`, capa `layer4`, explica la clase predicha en la imagen original y mantiene esa clase en sus perturbaciones. Mapas en el espacio 224 × 224 del letterbox, comparados solo dentro de la región con imagen.
+- **Perturbaciones (10):** brillo ±10 %, contraste ±10 %, speckle 0,05, resolución ×0,75, TGC ±10 % y gamma 0,9/1,1, reproducibles por imagen.
+- **PΔ:** media de |p perturbada − p original|. **X:** media de 1 − correlación de Pearson entre el mapa original y cada perturbado; un mapa degenerado cuenta como 1.
+- **Combinación:** regresión logística sobre las señales estandarizadas (como mucho tres coeficientes), ajustada por modelo en toda la validación de BUS-BRA y aplicada sin cambios. U y X por separado se ordenan con su valor, sin ajuste.
+- **Abstención:** para cada modelo y conjunto de señales, el punto de corte del riesgo es el percentil 80 de su riesgo en validación (cobertura del 80 % en validación) y se aplica sin cambios; en BrEaST la cobertura obtenida puede ser otra y se informa.
+
+### Resultados secundarios prefijados
+
+1. AURC de U, X, U+X y U+PΔ, y la diferencia U+X − U.
+2. En el punto de abstención: cobertura obtenida, riesgo selectivo, errores rechazados y **falsos negativos rechazados**, con sus denominadores.
+3. Curvas riesgo–cobertura de los cinco conjuntos de señales.
+
+### Análisis de sensibilidad prefijados
+
+- X como 1 − IoU de los mapas binarizados al 50 % del máximo.
+- Sin las imágenes con algún mapa degenerado (se informa cuántas).
+- Umbral de Youden en lugar del de sensibilidad del 90 %; los mapas se recalculan para las imágenes cuya clase predicha cambia.
+- Solo lesiones con biopsia (197).
+- Intervalo que solo remuestrea pacientes, y valores de cada semilla.
+
+### Análisis exploratorios
+
+- Nivel 100 % de la serie principal con el mismo procedimiento.
+- Inestabilidad entre semillas: por imagen, media sobre los 10 pares de semillas de 1 − correlación entre los mapas originales (cada uno de la clase predicha por su modelo). Se compara U+σp+X_semillas con U+σp, donde σp es la desviación típica entre semillas de la probabilidad calibrada, con el mismo combinador y la misma abstención.
+
+### Incertidumbre
+
+Como en Q1: bootstrap de 2.000 remuestreos de **pacientes y semillas** (semillas con reemplazo), y también solo de pacientes. En BrEaST, una imagen por paciente. La precisión esperable se estimará con la prueba interna, que se evalúa una vez antes que BrEaST con este mismo procedimiento, y se añadirá al registro antes de abrir BrEaST.
+
+### Qué no se hará
+
+No se reajustan el combinador, el umbral, T, el punto de abstención ni las perturbaciones, no se cambia la definición de U ni de X a la vista de BrEaST y no se repite la evaluación. Si el script falla por un error de código antes de escribir resultados, se corrige y se registra aquí con fecha.
+
+### Ejecución
+
+`python -m src.q2.breast_signals --confirm-breast` (pendiente de escribir y de probar con datos sintéticos antes de abrir BrEaST): extrae las señales de los 10 modelos de la serie principal con el preprocesamiento común, se niega a ejecutarse si ya existen sus salidas y las escribe en `reports/q2/breast/`. Después, `python -m src.q2.analyze` sobre esas señales. Se ejecuta en la misma sesión que la sección Q1 y tras la comprobación del Excel clínico.
 
 ## Registro de cambios
 
 - 28/11/2026: protocolo inicial, sección Q1.
+- 01/12/2026: sección Q2 (Pablo).

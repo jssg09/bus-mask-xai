@@ -144,6 +144,14 @@ def prepare() -> None:
     print(pd.crosstab(sample["Device"], sample["cruces_ia"]))
 
 
+def wilson(k: int, n: int, z: float = 1.959964) -> list[float]:
+    """IC 95 % de Wilson para una proporción."""
+    p = k / n
+    centre = (p + z**2 / (2 * n)) / (1 + z**2 / n)
+    half = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+    return [float(centre - half), float(centre + half)]
+
+
 def analyze(review_csv: Path) -> dict:
     key = pd.read_csv(KEY_CSV)
     review = pd.read_csv(review_csv, dtype={"clasificacion": str}, keep_default_na=False)
@@ -153,14 +161,26 @@ def analyze(review_csv: Path) -> dict:
         raise ValueError(f"Faltan {missing} respuestas en {review_csv}")
     merged.to_csv(OUT_DIR / "resultado_por_imagen.csv", index=False)
     table = pd.crosstab(merged["cruces_ia"], merged["clasificacion"])
+    by_device = pd.crosstab([merged["Device"], merged["cruces_ia"]], merged["clasificacion"])
+    by_device.to_csv(OUT_DIR / "tabla_por_dispositivo.csv")
+    discord = merged[merged["cruces_ia"] != merged["clasificacion"]]
+    discord[["verify_id", "ID", "Case", "Device", "Pathology", "cruces_ia", "clasificacion", "nota"]].to_csv(
+        OUT_DIR / "discordancias.csv", index=False)
     no_ia = merged["cruces_ia"] == "no"
+    n_no, k_no = int(no_ia.sum()), int((no_ia & (merged["clasificacion"] == "no")).sum())
+    n_dec, k_dec = int(merged["senuelo"].sum()), int((merged["senuelo"] & (merged["clasificacion"] == "si")).sum())
+    dates = pd.to_datetime(merged["fecha"], utc=True)
     out = {
         "tabla_ia_vs_humano": {k: {c: int(v) for c, v in row.items()} for k, row in table.to_dict("index").items()},
-        "sin_cruces_ia_confirmadas_sin_cruces": int((no_ia & (merged["clasificacion"] == "no")).sum()),
-        "sin_cruces_ia_total": int(no_ia.sum()),
+        "sin_cruces_ia_confirmadas_sin_cruces": k_no,
+        "sin_cruces_ia_total": n_no,
+        "sin_cruces_ia_confirmadas_ic95": wilson(k_no, n_no),
         "ambiguas_ia_resueltas": merged.loc[merged["cruces_ia"] == "ambiguo", "clasificacion"].value_counts().to_dict(),
-        "senuelos_confirmados_con_cruces": int((merged["senuelo"] & (merged["clasificacion"] == "si")).sum()),
-        "senuelos_total": int(merged["senuelo"].sum()),
+        "senuelos_confirmados_con_cruces": k_dec,
+        "senuelos_total": n_dec,
+        "senuelos_confirmados_ic95": wilson(k_dec, n_dec),
+        "discordancias": len(discord),
+        "revision_utc": [dates.min().isoformat(), dates.max().isoformat()],
         "fuente_revision": review_csv.name, "fuente_revision_sha256": sha256_of_file(review_csv),
     }
     (OUT_DIR / "resultados.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")

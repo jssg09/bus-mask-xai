@@ -1,0 +1,10 @@
+Device,cruces_ia,ambiguo,no,si
+GE Logiq 5 @10-12MHz,ambiguo,1,1,0
+GE Logiq 5 @10-12MHz,no,0,26,0
+GE Logiq 5 @10-12MHz,si,8,0,1
+GE Logiq 7 @10-14MHz,no,3,158,1
+GE Logiq 7 @10-14MHz,si,0,1,49
+Toshiba Aplio 300 @12-14 MHz,ambiguo,4,4,4
+Toshiba Aplio 300 @12-14 MHz,no,0,8,0
+Toshiba Aplio 300 @12-14 MHz,si,0,1,5
+U-Systems @10-14MHz,no,2,22,1

@@ -125,6 +125,26 @@ def test_crossfit_informative_signal_beats_noise():
     assert res["diff"] < 0 and res["ci95"][1] < 0
 
 
+def test_abstention_counts_and_seed_bootstrap():
+    import pandas as pd
+
+    from src.q2.analyze import abstention, bootstrap_diff
+
+    ev = pd.DataFrame({"y": [1, 1, 0, 0], "pred": [0, 1, 1, 0], "error": [1, 0, 1, 0]})
+    res = abstention(ev, np.array([0.9, 0.1, 0.8, 0.2]), cutoff=0.5)
+    assert res["cobertura"] == 0.5 and res["riesgo_selectivo"] == 0.0
+    assert res["errores_rechazados"] == 2 and res["falsos_negativos"] == 1 and res["fn_rechazados"] == 1
+
+    rng = np.random.default_rng(0)
+    n, groups = 300, np.repeat(np.arange(150), 2)
+    error = [rng.random(n) < 0.2 for _ in range(3)]
+    risk = [{"a": e + rng.normal(0, 0.5, n), "b": rng.normal(0, 1, n)} for e in error]
+    keep = [np.ones(n, dtype=bool)] * 3
+    for resample_seeds in (True, False):
+        lo, hi = bootstrap_diff(error, risk, keep, groups, "a", "b", resample_seeds, n_boot=100)
+        assert lo <= hi < 0
+
+
 def test_image_signals_returns_bounded_signals():
     from src.q2.extract import image_signals
 

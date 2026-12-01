@@ -53,8 +53,12 @@ negativos son un resultado secundario, con denominadores explícitos.
 | `src/q2/extract.py` | Señales por imagen (probabilidad calibrada original y perturbada, PΔ, X, localización) |
 | `src/q2/magnitudes.py` | PSNR y SSIM de cada perturbación en validación, sin modelo |
 | `src/q2/selective.py` | Curva riesgo–cobertura, AURC, bootstrap por paciente y combinación con cross-fitting |
+| `src/q2/run_series.py` | Señales de los 10 modelos de la serie principal con las T y umbrales de Q1; comprueba que reproducen sus probabilidades |
+| `src/q2/analyze.py` | U, combinaciones, AURC por semilla y media, contrastes con bootstrap de pacientes y semillas, abstención |
 | `reports/q2/perturbation_magnitudes.csv` | Percentiles 10, 50 y 90 de PSNR y SSIM por perturbación |
 | `reports/q2/dev/` | Señales de validación con el modelo de desarrollo y su procedencia |
+| `reports/q2/signals/{sens90,youden}/` | Señales por imagen de la serie principal (0 % y 100 %, 5 semillas) y su procedencia |
+| `reports/q2/results/` | Resultados de `analyze` por partición y variante |
 
 ## Registro de cambios
 
@@ -73,3 +77,17 @@ negativos son un resultado secundario, con denominadores explícitos.
   falsos negativos y positivos y su punto de operación puede variar entre semillas y niveles; la
   sensibilidad fija prioriza no perder malignas y compara todos los modelos con el mismo tipo de
   errores. Youden queda como análisis de sensibilidad. Se confirma la regla de mapas degenerados.
+- 01/12/2026: llegan los pesos de la serie principal (0 % y 100 %, 5 semillas). Las temperaturas se
+  toman de `reports/q1_runs/final_main_temperatures.json`.
+  Nuestro preprocesamiento da exactamente las mismas probabilidades que `final_eval` de Johan en CPU; el
+  CSV de Johan difiere hasta 5·10⁻³ (mediana 2·10⁻⁷), y la comprobación exige diferencia < 0,01. Como
+  la regla del umbral devuelve la probabilidad de una imagen, esa imagen frontera cambiaba de clase con
+  el umbral de Johan en algunos modelos; el umbral (sensibilidad del 90 % y Youden) se recalcula con la
+  misma regla sobre nuestras probabilidades de validación, y la procedencia guarda el de Q1 y cuántas
+  clases difieren. Antes de calcular ningún AURC con estos modelos se
+  fijan: **U = |logit(p) − logit(umbral)|** (riesgo −U; con un umbral cercano a 0,2 la probabilidad de
+  la clase predicha no mide la cercanía a la decisión); **abstención** con el percentil 80 del riesgo en
+  validación de cada modelo y conjunto, aplicado sin cambios; **Youden** con mapas recalculados para las
+  imágenes cuya clase cambia; U y X solos se ordenan por su valor y las combinaciones con la regresión
+  logística. La validación queda solo como comprobación del pipeline. Sección Q2 del protocolo de BrEaST
+  redactada (`reports/breast_protocol/README.md`).

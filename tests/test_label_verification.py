@@ -2,7 +2,7 @@ import re
 
 import pandas as pd
 
-from src.pilot.label_verification import build_html, select_sample
+from src.pilot.label_verification import build_html, select_sample, wilson
 
 
 def _meta():
@@ -28,3 +28,9 @@ def test_sample_keeps_all_targets_and_device_matched_decoys():
 def test_html_does_not_leak_original_ids():
     html = build_html([("V001", b"\x89PNG fake"), ("V002", b"\x89PNG fake")])
     assert "V001" in html and not re.search(r"bus_\d", html) and "cruces_ia" not in html
+
+
+def test_wilson_interval():
+    lo, hi = wilson(214, 221)
+    assert lo < 214 / 221 < hi and abs(lo - 0.936) < 0.002 and abs(hi - 0.985) < 0.002
+    assert abs(wilson(0, 10)[0]) < 1e-12

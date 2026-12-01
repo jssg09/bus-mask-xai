@@ -1,0 +1,62 @@
+{
+  "ckpt": "q1aug_budget100_seed20261018.pt",
+  "ckpt_sha256": "fed2e0ff40e63ff7874f7fd10451422b5967cc1ae6ec2389244365300a6e83ec",
+  "serie": "main (aug_cruces)",
+  "nivel": 100,
+  "semilla": 20261018,
+  "split": "val",
+  "n_images": 273,
+  "temperature": 0.8729820885731444,
+  "threshold": 0.19236850945122602,
+  "threshold_rule": "sens90, recalculado en validación",
+  "threshold_q1": 0.19236861552843548,
+  "clases_distintas_vs_q1": 1,
+  "fuente_T": "reports/q1_runs/final_main_temperatures.json",
+  "max_diff_p_cal_vs_q1": 0.0016338106497783,
+  "imagenes_recalculadas": 273,
+  "layer": "layer4",
+  "gradcam_target": "clase predicha en la imagen original (+logit maligna, -logit benigna)",
+  "threshold_frac": 0.5,
+  "perturbations": {
+    "brillo_+10": [
+      "brightness",
+      0.1
+    ],
+    "brillo_-10": [
+      "brightness",
+      -0.1
+    ],
+    "contraste_+10": [
+      "contrast",
+      0.1
+    ],
+    "contraste_-10": [
+      "contrast",
+      -0.1
+    ],
+    "speckle_0.05": [
+      "speckle",
+      0.05
+    ],
+    "resolucion_x0.75": [
+      "resolution",
+      0.75
+    ],
+    "tgc_+10": [
+      "tgc",
+      0.1
+    ],
+    "tgc_-10": [
+      "tgc",
+      -0.1
+    ],
+    "gamma_0.9": [
+      "gamma",
+      0.9
+    ],
+    "gamma_1.1": [
+      "gamma",
+      1.1
+    ]
+  }
+}

@@ -72,6 +72,21 @@ def image_signals(cam: ClassGradCAM, image_u8: np.ndarray, mask: np.ndarray, reg
     return row
 
 
+def load_split(split_name: str):
+    split = pd.read_csv(BUDGET_CSV, dtype={"Case": str})
+    data = split[split.split == split_name].merge(pd.read_csv(MANIFEST_CSV)[["ID", "calc_image_relpath", "calc_mask_relpath"]],
+                                                  on="ID", validate="one_to_one").reset_index(drop=True)
+    root = busbra_io.default_busbra_root()
+    images = [load_image(root, r.calc_image_relpath, r.calc_mask_relpath) for r in data.itertuples()]
+    return data, images, data.Pathology.eq("malignant").astype(int).to_numpy()
+
+
+def load_cam(ckpt: Path) -> ClassGradCAM:
+    model = ClassSegNet(pretrained=False)
+    model.load_state_dict(torch.load(ckpt, map_location="cpu"))
+    return ClassGradCAM(model, LAYER)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", type=Path, required=True)
@@ -86,15 +101,8 @@ def main() -> None:
     if args.split != "val" and args.threshold is None:
         raise SystemExit("Fuera de validacion hay que pasar el umbral fijado en validacion (--threshold).")
 
-    split = pd.read_csv(BUDGET_CSV, dtype={"Case": str})
-    data = split[split.split == args.split].merge(pd.read_csv(MANIFEST_CSV)[["ID", "calc_image_relpath", "calc_mask_relpath"]],
-                                                  on="ID", validate="one_to_one").reset_index(drop=True)
-    model = ClassSegNet(pretrained=False)
-    model.load_state_dict(torch.load(args.ckpt, map_location="cpu"))
-    cam = ClassGradCAM(model, LAYER)
-    root = busbra_io.default_busbra_root()
-    images = [load_image(root, r.calc_image_relpath, r.calc_mask_relpath) for r in data.itertuples()]
-    y = data.Pathology.eq("malignant").astype(int).to_numpy()
+    data, images, y = load_split(args.split)
+    cam = load_cam(args.ckpt)
     threshold = args.threshold
     if threshold is None:
         threshold = threshold_for_sensitivity(y, [calibrated_p(cam, im, args.temperature) for im, _, _ in images])
