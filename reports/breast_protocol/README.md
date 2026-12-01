@@ -88,9 +88,10 @@ No se reajustan el combinador, el umbral, T, el punto de abstención ni las pert
 
 ### Ejecución
 
-`python -m src.q2.breast_signals --confirm-breast` (pendiente de escribir y de probar con datos sintéticos antes de abrir BrEaST): extrae las señales de los 10 modelos de la serie principal con el preprocesamiento común, se niega a ejecutarse si ya existen sus salidas y las escribe en `reports/q2/breast/`. Después, `python -m src.q2.analyze` sobre esas señales. Se ejecuta en la misma sesión que la sección Q1 y tras la comprobación del Excel clínico.
+`python -m src.q2.breast_signals --confirm-breast` (escrito y probado con datos sintéticos el 01/12/2026, `tests/test_q2_breast.py`; no se ha ejecutado sobre BrEaST): comprueba los SHA-256 de `reports/data_audit/provenance.json`, extrae las señales de los 10 modelos de la serie principal (umbral del 90 % y Youden) y la inestabilidad entre semillas con el preprocesamiento común, se niega a ejecutarse si ya existen sus salidas y las escribe en `reports/q2/breast/`. Después, `python -m src.q2.analyze --split breast --confirm-breast` (con `--biopsia`, `--x x_iou`, `--sin-degenerados`, `--rule youden`, `--level 100` y `--entre-semillas` para los análisis prefijados). Se ejecuta en la misma sesión que la sección Q1 y tras la comprobación del Excel clínico.
 
 ## Registro de cambios
 
 - 28/11/2026: protocolo inicial, sección Q1.
 - 01/12/2026: sección Q2 (Pablo).
+- 01/12/2026: script de Q2 para BrEaST escrito y probado con datos sintéticos. Comprobación previa sin modelo en la copia local de Pablo: el Excel clínico y el zip coinciden con los hashes registrados el 09/10/2026 (Excel `AB1E45DA…F50B`, 39.887 bytes), y el cargador encuentra 252 lesiones (197 con biopsia) con todas sus imágenes y máscaras. La versión recién descargada de TCIA (40.173 bytes) puede compararse con esta copia original.

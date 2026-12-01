@@ -55,6 +55,8 @@ negativos son un resultado secundario, con denominadores explícitos.
 | `src/q2/selective.py` | Curva riesgo–cobertura, AURC, bootstrap por paciente y combinación con cross-fitting |
 | `src/q2/run_series.py` | Señales de los 10 modelos de la serie principal con las T y umbrales de Q1; comprueba que reproducen sus probabilidades |
 | `src/q2/analyze.py` | U, combinaciones, AURC por semilla y media, contrastes con bootstrap de pacientes y semillas, abstención |
+| `src/q2/seed_instability.py` | Inestabilidad de los mapas entre las cinco semillas (X_semillas) y σp, por imagen |
+| `src/q2/breast_signals.py` | Pasada única sobre BrEaST (hashes, cohorte de 252 lesiones, señales y semillas); probado solo con datos sintéticos |
 | `reports/q2/perturbation_magnitudes.csv` | Percentiles 10, 50 y 90 de PSNR y SSIM por perturbación |
 | `reports/q2/dev/` | Señales de validación con el modelo de desarrollo y su procedencia |
 | `reports/q2/signals/{sens90,youden}/` | Señales por imagen de la serie principal (0 % y 100 %, 5 semillas) y su procedencia |

@@ -2,8 +2,9 @@
 
     python -m src.q2.analyze --split val                    # comprobación del pipeline (cross-fitting en validación)
     python -m src.q2.analyze --split test --confirm-test    # combinador y umbral de abstención ajustados en validación
+    python -m src.q2.analyze --split breast --confirm-breast [--biopsia]
 
-Opciones: --level 0|100, --rule sens90|youden, --x x_corr|x_iou, --sin-degenerados.
+Opciones: --level 0|100, --rule sens90|youden, --x x_corr|x_iou, --sin-degenerados, --entre-semillas.
 Señales: U = |logit(p_cal) − logit(umbral)| (riesgo = −U), PΔ y X; las combinaciones son regresiones
 logísticas. Resultado: AURC por semilla y media de las cinco; diferencias con IC 95 % por bootstrap de
 pacientes y semillas (y solo pacientes).
@@ -20,25 +21,37 @@ from scipy.special import logit
 
 from src.data import busbra_io
 
+from .run_series import BREAST_ROOT, SEEDS, THRESHOLD_KEY, model_threshold, output_csv
 from .run_series import OUT_ROOT as SIGNALS_ROOT
-from .run_series import SEEDS, THRESHOLD_KEY, model_threshold, output_csv
+from .seed_instability import seed_csv
 from .selective import aurc, crossfit_risk, fit_combiner
 
 RESULTS_DIR = busbra_io.REPO_ROOT / "reports" / "q2" / "results"
 SIGNAL_SETS = {"U": ["u"], "X": ["x"], "U+X": ["u", "x"], "U+PΔ": ["u", "p_delta"], "U+PΔ+X": ["u", "p_delta", "x"]}
 CONTRASTS = {"principal: U+PΔ+X − U+PΔ": ("U+PΔ+X", "U+PΔ"), "U+X − U": ("U+X", "U")}
+SEED_SETS = {"U": ["u"], "X_sem": ["x_sem"], "U+σp": ["u", "sigma_p"], "U+σp+X_sem": ["u", "sigma_p", "x_sem"]}
+SEED_CONTRASTS = {"exploratorio: U+σp+X_sem − U+σp": ("U+σp+X_sem", "U+σp")}
 TARGET_COVERAGE = 0.80
 N_BOOT = 2000
 EPS = 1e-12
 
 
-def load_signals(rule: str, level: int, seed: int, split: str, x_col: str, threshold: float) -> pd.DataFrame:
-    df = pd.read_csv(output_csv(rule, level, seed, split), dtype={"Case": str})
+def signals_root(split: str):
+    return BREAST_ROOT if split == "breast" else SIGNALS_ROOT
+
+
+def load_signals(rule: str, level: int, seed: int, split: str, x_col: str, threshold: float,
+                 between_seeds: bool = False) -> pd.DataFrame:
+    df = pd.read_csv(output_csv(rule, level, seed, split, signals_root(split)), dtype={"Case": str})
     p = df.p_cal.clip(EPS, 1 - EPS)
     df["u"] = np.abs(logit(p) - logit(threshold))
     df["x"] = df[x_col]
     df["error"] = (df.pred != df.y).astype(int)
     df["degenerado_alguno"] = df.degenerado | (df.n_degenerados_pert > 0)
+    if between_seeds:
+        sem = pd.read_csv(seed_csv(level, split, signals_root(split) / "semillas"))
+        sem["x_sem"] = sem["x_sem" if x_col == "x_corr" else "x_sem_iou"]
+        df = df.merge(sem[["ID", "sigma_p", "x_sem"]], on="ID", how="left", validate="one_to_one")
     return df
 
 
@@ -85,27 +98,42 @@ def bootstrap_diff(error, risk, keep, groups, a: str, b: str, resample_seeds: bo
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["val", "test"], required=True)
+    ap.add_argument("--split", choices=["val", "test", "breast"], required=True)
     ap.add_argument("--level", type=int, choices=[0, 100], default=0)
     ap.add_argument("--rule", choices=list(THRESHOLD_KEY), default="sens90")
     ap.add_argument("--x", dest="x_col", choices=["x_corr", "x_iou"], default="x_corr")
     ap.add_argument("--sin-degenerados", action="store_true", help="excluye imágenes con algún mapa degenerado")
+    ap.add_argument("--entre-semillas", action="store_true", help="exploratorio: U+σp+X_semillas frente a U+σp")
+    ap.add_argument("--biopsia", action="store_true", help="BrEaST: solo lesiones confirmadas por biopsia")
     ap.add_argument("--confirm-test", action="store_true")
+    ap.add_argument("--confirm-breast", action="store_true")
     args = ap.parse_args()
     if args.split == "test" and not args.confirm_test:
         raise SystemExit("El análisis de prueba es con el procedimiento congelado: añade --confirm-test.")
+    if args.split == "breast" and not args.confirm_breast:
+        raise SystemExit("El análisis de BrEaST es con el procedimiento congelado: añade --confirm-breast.")
+    if args.biopsia and args.split != "breast":
+        raise SystemExit("--biopsia solo se aplica a BrEaST.")
+    signal_sets, contrast_sets = (SEED_SETS, SEED_CONTRASTS) if args.entre_semillas else (SIGNAL_SETS, CONTRASTS)
+    biopsy = None
+    if args.biopsia:
+        cohort = pd.read_csv(BREAST_ROOT / "cohorte.csv")
+        biopsy = dict(zip(cohort.ID, cohort.biopsia.astype(bool)))
 
     per_seed, error, risk, keep = {}, [], [], []
     for seed in SEEDS:
         threshold = model_threshold(args.rule, args.level, seed)
-        dev = load_signals(args.rule, args.level, seed, "val", args.x_col, threshold)
-        ev = None if args.split == "val" else load_signals(args.rule, args.level, seed, args.split, args.x_col, threshold)
+        dev = load_signals(args.rule, args.level, seed, "val", args.x_col, threshold, args.entre_semillas)
+        ev = None if args.split == "val" else load_signals(args.rule, args.level, seed, args.split, args.x_col,
+                                                         threshold, args.entre_semillas)
         target = dev if ev is None else ev
         # Las imágenes excluidas se marcan en `keep` y no se quitan, para que todas las semillas compartan pacientes.
         k = ~target.degenerado_alguno.to_numpy() if args.sin_degenerados else np.ones(len(target), dtype=bool)
+        if biopsy is not None:
+            k &= target.ID.map(biopsy).to_numpy(dtype=bool)
         dev_fit = dev[~dev.degenerado_alguno].reset_index(drop=True) if args.sin_degenerados else dev
         r_seed, rows = {}, {}
-        for name, cols in SIGNAL_SETS.items():
+        for name, cols in signal_sets.items():
             r_dev, r_ev = risks(dev_fit, ev, cols)
             if ev is None:
                 r_ev = np.full(len(target), np.nan)
@@ -119,23 +147,25 @@ def main() -> None:
         keep.append(k)
         groups = target.Case.to_numpy()
 
-    mean_aurc = {name: float(np.mean([per_seed[s]["conjuntos"][name]["aurc"] for s in SEEDS])) for name in SIGNAL_SETS}
+    mean_aurc = {name: float(np.mean([per_seed[s]["conjuntos"][name]["aurc"] for s in SEEDS])) for name in signal_sets}
     contrasts = {}
-    for label, (a, b) in CONTRASTS.items():
+    for label, (a, b) in contrast_sets.items():
         per = [per_seed[s]["conjuntos"][a]["aurc"] - per_seed[s]["conjuntos"][b]["aurc"] for s in SEEDS]
         contrasts[label] = {
             "diferencia_media": float(np.mean(per)), "por_semilla": dict(zip(map(str, SEEDS), per)),
             "ic95_pacientes_y_semillas": bootstrap_diff(error, risk, keep, groups, a, b, resample_seeds=True),
             "ic95_pacientes": bootstrap_diff(error, risk, keep, groups, a, b, resample_seeds=False)}
 
-    variant = f"b{args.level}_{args.rule}_{args.x_col}" + ("_sin_degenerados" if args.sin_degenerados else "")
+    variant = (f"b{args.level}_{args.rule}_{args.x_col}" + ("_sin_degenerados" if args.sin_degenerados else "")
+               + ("_entre_semillas" if args.entre_semillas else "") + ("_biopsia" if args.biopsia else ""))
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"{args.split}_{variant}.json"
     out.write_text(json.dumps({
         "split": args.split, "nivel": args.level, "regla_umbral": args.rule, "x": args.x_col,
-        "sin_degenerados": args.sin_degenerados, "cobertura_objetivo": TARGET_COVERAGE, "n_boot": N_BOOT,
+        "sin_degenerados": args.sin_degenerados, "entre_semillas": args.entre_semillas, "biopsia": args.biopsia,
+        "cobertura_objetivo": TARGET_COVERAGE, "n_boot": N_BOOT,
         "riesgo": "validación fuera de pliegue (cross-fitting)" if args.split == "val" else "combinador ajustado en toda la validación",
-        "fuente_senales": str(SIGNALS_ROOT.relative_to(busbra_io.REPO_ROOT)),
+        "fuente_senales": str(signals_root(args.split).relative_to(busbra_io.REPO_ROOT)),
         "aurc_media": mean_aurc, "contrastes": contrasts, "por_semilla": per_seed,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"-> {out}")

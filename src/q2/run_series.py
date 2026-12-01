@@ -30,6 +30,7 @@ from .threshold import threshold_for_sensitivity, youden_threshold
 
 RUNS_DIR = busbra_io.REPO_ROOT / "reports" / "q1_runs"
 OUT_ROOT = busbra_io.REPO_ROOT / "reports" / "q2" / "signals"
+BREAST_ROOT = busbra_io.REPO_ROOT / "reports" / "q2" / "breast"
 PREFIX = "q1aug"
 SEEDS = (20261018, 20261019, 20261020, 20261023, 20261024)
 THRESHOLD_KEY = {"sens90": "threshold_sens90", "youden": "threshold_youden"}
@@ -38,12 +39,12 @@ THRESHOLD_FN = {"sens90": threshold_for_sensitivity, "youden": youden_threshold}
 MAX_P_DIFF = 1e-2
 
 
-def output_csv(rule: str, budget: int, seed: int, split: str):
-    return OUT_ROOT / rule / f"{PREFIX}_budget{budget}_seed{seed}_{split}.csv"
+def output_csv(rule: str, budget: int, seed: int, split: str, root=OUT_ROOT):
+    return root / rule / f"{PREFIX}_budget{budget}_seed{seed}_{split}.csv"
 
 
-def provenance_json(rule: str, budget: int, seed: int, split: str):
-    out_csv = output_csv(rule, budget, seed, split)
+def provenance_json(rule: str, budget: int, seed: int, split: str, root=OUT_ROOT):
+    out_csv = output_csv(rule, budget, seed, split, root)
     return out_csv.with_name(out_csv.stem + "_provenance.json")
 
 
@@ -67,10 +68,23 @@ def run_model(budget: int, seed: int, split: str, rule: str, data, images, y, ca
     threshold = THRESHOLD_FN[rule](y, p) if split == "val" else model_threshold(rule, budget, seed)
     flips = int(((p >= threshold) != (p_ref >= threshold_q1)).sum())
 
-    # Con Youden, las imágenes que conservan la clase predicha tienen las mismas señales que con el umbral principal.
     reuse = None
     if rule != "sens90":
         reuse = pd.read_csv(output_csv("sens90", budget, seed, split), dtype={"Case": str}).set_index("ID")
+    rows, recomputed = extract_signals(cam, data, images, y, split, temperature, threshold, p, reuse)
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    rows.to_csv(out_csv, index=False)
+    provenance_json(rule, budget, seed, split).write_text(json.dumps({
+        **provenance(ckpt, budget, seed, split, len(rows), temperature, threshold, rule, recomputed),
+        "threshold_q1": threshold_q1, "clases_distintas_vs_q1": flips, "max_diff_p_cal_vs_q1": p_diff,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"{ckpt.name}: umbral {threshold:.6f} (Q1 {threshold_q1:.6f}), dif. p {p_diff:.1e}, "
+          f"{flips} clases distintas de Q1, {recomputed} recalculadas -> {out_csv.name}")
+
+
+def extract_signals(cam, data, images, y, split: str, temperature: float, threshold: float, p: np.ndarray,
+                    reuse: pd.DataFrame | None = None) -> tuple[pd.DataFrame, int]:
+    """Señales por imagen; con `reuse` (umbral principal), copia las imágenes que conservan la clase predicha."""
     rows, recomputed = [], 0
     for i, (r, (image, mask, region)) in enumerate(zip(data.itertuples(), images)):
         if reuse is not None and reuse.at[r.ID, "pred"] == int(p[i] >= threshold):
@@ -81,21 +95,19 @@ def run_model(budget: int, seed: int, split: str, rule: str, data, images, y, ca
         recomputed += 1
         if recomputed % 50 == 0:
             print(f"  {recomputed} imágenes")
+    return pd.DataFrame(rows), recomputed
 
-    out_csv.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_csv(out_csv, index=False)
-    provenance_json(rule, budget, seed, split).write_text(json.dumps({
+
+def provenance(ckpt, budget: int, seed: int, split: str, n: int, temperature: float, threshold: float,
+               rule: str, recomputed: int) -> dict:
+    return {
         "ckpt": ckpt.name, "ckpt_sha256": hashlib.sha256(ckpt.read_bytes()).hexdigest(),
-        "serie": "main (aug_cruces)", "nivel": budget, "semilla": seed, "split": split, "n_images": len(rows),
+        "serie": "main (aug_cruces)", "nivel": budget, "semilla": seed, "split": split, "n_images": n,
         "temperature": temperature, "threshold": threshold, "threshold_rule": f"{rule}, recalculado en validación",
-        "threshold_q1": threshold_q1, "clases_distintas_vs_q1": flips,
-        "fuente_T": "reports/q1_runs/final_main_temperatures.json",
-        "max_diff_p_cal_vs_q1": p_diff, "imagenes_recalculadas": recomputed, "layer": LAYER,
-        "gradcam_target": "clase predicha en la imagen original (+logit maligna, -logit benigna)",
+        "fuente_T": "reports/q1_runs/final_main_temperatures.json", "imagenes_recalculadas": recomputed,
+        "layer": LAYER, "gradcam_target": "clase predicha en la imagen original (+logit maligna, -logit benigna)",
         "threshold_frac": THRESHOLD_FRAC, "perturbations": PERTURBATIONS,
-    }, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"{ckpt.name}: umbral {threshold:.6f} (Q1 {threshold_q1:.6f}), dif. p {p_diff:.1e}, "
-          f"{flips} clases distintas de Q1, {recomputed} recalculadas -> {out_csv.name}")
+    }
 
 
 def main() -> None:
