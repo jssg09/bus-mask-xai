@@ -5,8 +5,11 @@
 Simula cohortes con los riesgos de la validación de BUS-BRA (fuera de pliegue) o, cuando exista, de la
 prueba interna: del tamaño de BrEaST (252
 pacientes con una imagen al azar cada uno) y de la prueba interna (159 pacientes con todas sus imágenes),
-remuestreando pacientes y semillas con reemplazo. Da la semianchura del IC 95 % (1,96 · DE) y el efecto
-mínimo detectable con potencia del 80 % (2,80 · DE). Supone que la cohorte se parece a la validación en
+remuestreando pacientes y semillas con reemplazo. En cada cohorte simulada se calcula la diferencia emparejada
+AURC(U+PΔ+X) − AURC(U+PΔ) sobre las mismas imágenes y semillas, promediada entre semillas. Con α = 0,05
+bilateral, la semianchura del IC 95 % es 1,96 · DE y el efecto mínimo detectable con potencia del 80 % es
+(1,96 + 0,84) · DE, donde DE es la desviación típica de esa diferencia entre simulaciones (aproximación
+normal). Supone que la cohorte se parece a la validación en
 tasa de error y en la relación entre señales; con desplazamiento de dominio puede ser otra.
 """
 
