@@ -62,8 +62,9 @@ Redactada el **01/12/2026**, antes de calcular ningún AURC con los modelos de l
 ### Resultados secundarios prefijados
 
 1. AURC de U, X, U+X y U+PΔ, y la diferencia U+X − U.
-2. En el punto de abstención: cobertura obtenida, riesgo selectivo, errores rechazados y **falsos negativos rechazados**, con sus denominadores.
-3. Curvas riesgo–cobertura de los cinco conjuntos de señales.
+2. Discriminación del error por cada conjunto de señales: AUROC y AUPRC de detección de errores (añadido el 01/12/2026, ver registro).
+3. En el punto de abstención: cobertura obtenida, riesgo selectivo, errores rechazados y **falsos negativos rechazados**, con sus denominadores.
+4. Curvas riesgo–cobertura de los cinco conjuntos de señales.
 
 ### Análisis de sensibilidad prefijados
 
@@ -96,3 +97,4 @@ No se reajustan el combinador, el umbral, T, el punto de abstención ni las pert
 - 01/12/2026: sección Q2 (Pablo).
 - 01/12/2026: script de Q2 para BrEaST escrito y probado con datos sintéticos. Comprobación previa sin modelo en la copia local de Pablo: el Excel clínico y el zip coinciden con los hashes registrados el 09/10/2026 (Excel `AB1E45DA…F50B`, 39.887 bytes), y el cargador encuentra 252 lesiones (197 con biopsia) con todas sus imágenes y máscaras. La versión recién descargada de TCIA (40.173 bytes) puede compararse con esta copia original.
 - 01/12/2026: **precisión esperable del contraste principal de Q2** (`src/q2/precision.py`, `reports/q2/results/precision_esperable_val.json`). Como la prueba interna de Q2 no se abrirá hasta el visto bueno, se estima con los riesgos fuera de pliegue de la validación, simulando cohortes del tamaño de BrEaST (252 pacientes, una imagen cada uno) y remuestreando pacientes y semillas. Semianchura del IC 95 % en BrEaST de unos ±0,005 en AURC y efecto mínimo detectable (potencia 80 %) de unos 0,008, frente a un AURC de U+PΔ de 0,059 en validación (alrededor de un 13 % relativo). En la prueba interna, ±0,005 y 0,007. Supone una tasa de error y una relación entre señales parecidas a las de validación; con desplazamiento de dominio puede empeorar. Se recalculará con la prueba interna antes de abrir BrEaST. Un intervalo que incluya el cero no se interpreta como ausencia de efecto.
+- 01/12/2026: se añaden a los resultados secundarios de Q2 el AUROC y el AUPRC de detección de errores de cada conjunto de señales, que la memoria (apartado 2.9 y Tabla 3) ya preveía y faltaban en esta sección. No cambia el resultado principal ni ningún otro análisis; la prueba interna y BrEaST siguen sin abrir.

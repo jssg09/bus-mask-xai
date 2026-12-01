@@ -95,3 +95,5 @@ negativos son un resultado secundario, con denominadores explícitos.
   imágenes cuya clase cambia; U y X solos se ordenan por su valor y las combinaciones con la regresión
   logística. La validación queda solo como comprobación del pipeline. Sección Q2 del protocolo de BrEaST
   redactada (`reports/breast_protocol/README.md`).
+- 01/12/2026: añadidos el AUROC y el AUPRC de detección de errores como resultados secundarios, prometidos en la
+  memoria (2.9 y Tabla 3); registrado en el protocolo antes de abrir la prueba y BrEaST.

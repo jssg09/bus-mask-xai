@@ -43,6 +43,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.05878780246652758,
+          "auroc_deteccion": 0.8001340739321969,
+          "auprc_deteccion": 0.45061124140022785,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.10550458715596331,
           "errores": 46,
@@ -53,6 +55,8 @@
         },
         "X_sem": {
           "aurc": 0.07724672885627734,
+          "auroc_deteccion": 0.7325225052671902,
+          "auprc_deteccion": 0.3256972357268162,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 46,
@@ -63,6 +67,8 @@
         },
         "U+σp": {
           "aurc": 0.05218499350205459,
+          "auroc_deteccion": 0.8225435740279641,
+          "auprc_deteccion": 0.4215838507434176,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.09174311926605505,
           "errores": 46,
@@ -73,6 +79,8 @@
         },
         "U+σp+X_sem": {
           "aurc": 0.053236128662440416,
+          "auroc_deteccion": 0.817946753495499,
+          "auprc_deteccion": 0.42146212084476714,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.09174311926605505,
           "errores": 46,
@@ -89,6 +97,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.08775939147337532,
+          "auroc_deteccion": 0.7594848590323703,
+          "auprc_deteccion": 0.40839538555842275,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 52,
@@ -99,6 +109,8 @@
         },
         "X_sem": {
           "aurc": 0.0785737849479088,
+          "auroc_deteccion": 0.7743647754959971,
+          "auprc_deteccion": 0.43781557455384035,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 52,
@@ -109,6 +121,8 @@
         },
         "U+σp": {
           "aurc": 0.05946473456961421,
+          "auroc_deteccion": 0.837191089453533,
+          "auprc_deteccion": 0.4911743380707937,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.10550458715596331,
           "errores": 52,
@@ -119,6 +133,8 @@
         },
         "U+σp+X_sem": {
           "aurc": 0.06004046272036015,
+          "auroc_deteccion": 0.8304907761921336,
+          "auprc_deteccion": 0.5021408039290748,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.10550458715596331,
           "errores": 52,
@@ -135,6 +151,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.09142762046479691,
+          "auroc_deteccion": 0.7446205170975813,
+          "auprc_deteccion": 0.4185679180289542,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12844036697247707,
           "errores": 55,
@@ -145,6 +163,8 @@
         },
         "X_sem": {
           "aurc": 0.08180066112850322,
+          "auroc_deteccion": 0.7793994995829858,
+          "auprc_deteccion": 0.42087292532035064,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 55,
@@ -155,6 +175,8 @@
         },
         "U+σp": {
           "aurc": 0.06309285732576161,
+          "auroc_deteccion": 0.8268557130942452,
+          "auprc_deteccion": 0.48476711371771747,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.13302752293577982,
           "errores": 55,
@@ -165,6 +187,8 @@
         },
         "U+σp+X_sem": {
           "aurc": 0.06407213415123487,
+          "auroc_deteccion": 0.8200166805671393,
+          "auprc_deteccion": 0.4758771580553137,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.13761467889908258,
           "errores": 55,
@@ -181,6 +205,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.10903172230458118,
+          "auroc_deteccion": 0.7179629336290195,
+          "auprc_deteccion": 0.39404842509901133,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.14678899082568808,
           "errores": 59,
@@ -191,6 +217,8 @@
         },
         "X_sem": {
           "aurc": 0.08189958696391787,
+          "auroc_deteccion": 0.8073023918897513,
+          "auprc_deteccion": 0.5298820832476218,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 59,
@@ -201,6 +229,8 @@
         },
         "U+σp": {
           "aurc": 0.06865351860050734,
+          "auroc_deteccion": 0.8313004910502138,
+          "auprc_deteccion": 0.48548272666295256,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.13302752293577982,
           "errores": 59,
@@ -211,6 +241,8 @@
         },
         "U+σp+X_sem": {
           "aurc": 0.06612058465243635,
+          "auroc_deteccion": 0.8367654047204183,
+          "auprc_deteccion": 0.502188463412811,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 59,
@@ -227,6 +259,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.10700097253035105,
+          "auroc_deteccion": 0.6882176293941,
+          "auprc_deteccion": 0.3389811704968454,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.14678899082568808,
           "errores": 51,
@@ -237,6 +271,8 @@
         },
         "X_sem": {
           "aurc": 0.07935295248082741,
+          "auroc_deteccion": 0.7635576753223813,
+          "auprc_deteccion": 0.40901332074824753,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.13302752293577982,
           "errores": 51,
@@ -247,6 +283,8 @@
         },
         "U+σp": {
           "aurc": 0.06532083749569847,
+          "auroc_deteccion": 0.8038332450097155,
+          "auprc_deteccion": 0.4139864573039875,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11926605504587157,
           "errores": 51,
@@ -257,6 +295,8 @@
         },
         "U+σp+X_sem": {
           "aurc": 0.06270630281701266,
+          "auroc_deteccion": 0.8039215686274509,
+          "auprc_deteccion": 0.44163595282161244,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11009174311926606,
           "errores": 51,

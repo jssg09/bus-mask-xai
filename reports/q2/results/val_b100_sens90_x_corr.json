@@ -62,6 +62,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.05878780246652758,
+          "auroc_deteccion": 0.8001340739321969,
+          "auprc_deteccion": 0.45061124140022785,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.10550458715596331,
           "errores": 46,
@@ -72,6 +74,8 @@
         },
         "X": {
           "aurc": 0.0864951985598723,
+          "auroc_deteccion": 0.7088680329438805,
+          "auprc_deteccion": 0.36849212804658243,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11467889908256881,
           "errores": 46,
@@ -82,6 +86,8 @@
         },
         "U+X": {
           "aurc": 0.06098860239090363,
+          "auroc_deteccion": 0.7936219115112048,
+          "auprc_deteccion": 0.4514495493746273,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.09174311926605505,
           "errores": 46,
@@ -92,6 +98,8 @@
         },
         "U+PΔ": {
           "aurc": 0.05046815662753157,
+          "auroc_deteccion": 0.8359509672476537,
+          "auprc_deteccion": 0.545113161747217,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.09174311926605505,
           "errores": 46,
@@ -102,6 +110,8 @@
         },
         "U+PΔ+X": {
           "aurc": 0.05135853753233855,
+          "auroc_deteccion": 0.8316414479984677,
+          "auprc_deteccion": 0.5469423861316777,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.09174311926605505,
           "errores": 46,
@@ -118,6 +128,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.08775939147337532,
+          "auroc_deteccion": 0.7594848590323703,
+          "auprc_deteccion": 0.40839538555842275,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 52,
@@ -128,6 +140,8 @@
         },
         "X": {
           "aurc": 0.09505994573461715,
+          "auroc_deteccion": 0.7478245736164288,
+          "auprc_deteccion": 0.45261176751716076,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 52,
@@ -138,6 +152,8 @@
         },
         "U+X": {
           "aurc": 0.0805968449734774,
+          "auroc_deteccion": 0.7865471632439958,
+          "auprc_deteccion": 0.48803339823738545,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 52,
@@ -148,6 +164,8 @@
         },
         "U+PΔ": {
           "aurc": 0.07659132715087168,
+          "auroc_deteccion": 0.7945527323355377,
+          "auprc_deteccion": 0.47742588581630485,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11926605504587157,
           "errores": 52,
@@ -158,6 +176,8 @@
         },
         "U+PΔ+X": {
           "aurc": 0.07412509418238913,
+          "auroc_deteccion": 0.8073442394709364,
+          "auprc_deteccion": 0.4926107232531716,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11009174311926606,
           "errores": 52,
@@ -174,6 +194,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.09142762046479691,
+          "auroc_deteccion": 0.7446205170975813,
+          "auprc_deteccion": 0.4185679180289542,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12844036697247707,
           "errores": 55,
@@ -184,6 +206,8 @@
         },
         "X": {
           "aurc": 0.083819165998658,
+          "auroc_deteccion": 0.778231859883236,
+          "auprc_deteccion": 0.5641931764256524,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11467889908256881,
           "errores": 55,
@@ -194,6 +218,8 @@
         },
         "U+X": {
           "aurc": 0.07434087850368826,
+          "auroc_deteccion": 0.8125938281901585,
+          "auprc_deteccion": 0.5943922271981423,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11009174311926606,
           "errores": 55,
@@ -204,6 +230,8 @@
         },
         "U+PΔ": {
           "aurc": 0.06386994149852127,
+          "auroc_deteccion": 0.8402835696413677,
+          "auprc_deteccion": 0.5719324699901343,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12385321100917432,
           "errores": 55,
@@ -214,6 +242,8 @@
         },
         "U+PΔ+X": {
           "aurc": 0.06408035117062424,
+          "auroc_deteccion": 0.8461217681401167,
+          "auprc_deteccion": 0.6110124124858005,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11926605504587157,
           "errores": 55,
@@ -230,6 +260,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.10903172230458118,
+          "auroc_deteccion": 0.7179629336290195,
+          "auprc_deteccion": 0.39404842509901133,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.14678899082568808,
           "errores": 59,
@@ -240,6 +272,8 @@
         },
         "X": {
           "aurc": 0.10159514325096593,
+          "auroc_deteccion": 0.7534452716616505,
+          "auprc_deteccion": 0.45200006753402533,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.14678899082568808,
           "errores": 59,
@@ -250,6 +284,8 @@
         },
         "U+X": {
           "aurc": 0.08185056144942972,
+          "auroc_deteccion": 0.7985110090289879,
+          "auprc_deteccion": 0.5658482899792894,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12844036697247707,
           "errores": 59,
@@ -260,6 +296,8 @@
         },
         "U+PΔ": {
           "aurc": 0.07462741778463841,
+          "auroc_deteccion": 0.8297956597497228,
+          "auprc_deteccion": 0.5619699306090588,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.13302752293577982,
           "errores": 59,
@@ -270,6 +308,8 @@
         },
         "U+PΔ+X": {
           "aurc": 0.07080147853862079,
+          "auroc_deteccion": 0.8327261207033105,
+          "auprc_deteccion": 0.5748757094684821,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.12844036697247707,
           "errores": 59,
@@ -286,6 +326,8 @@
       "conjuntos": {
         "U": {
           "aurc": 0.10700097253035105,
+          "auroc_deteccion": 0.6882176293941,
+          "auprc_deteccion": 0.3389811704968454,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.14678899082568808,
           "errores": 51,
@@ -296,6 +338,8 @@
         },
         "X": {
           "aurc": 0.11513463808690215,
+          "auroc_deteccion": 0.6824765942413002,
+          "auprc_deteccion": 0.35582174803968114,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.14220183486238533,
           "errores": 51,
@@ -306,6 +350,8 @@
         },
         "U+X": {
           "aurc": 0.11011817701357465,
+          "auroc_deteccion": 0.6829182123299771,
+          "auprc_deteccion": 0.35308747568064675,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.14220183486238533,
           "errores": 51,
@@ -316,6 +362,8 @@
         },
         "U+PΔ": {
           "aurc": 0.07077597160486582,
+          "auroc_deteccion": 0.8101925454866632,
+          "auprc_deteccion": 0.475302179201364,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11009174311926606,
           "errores": 51,
@@ -326,6 +374,8 @@
         },
         "U+PΔ+X": {
           "aurc": 0.07113971245760252,
+          "auroc_deteccion": 0.8041865394806571,
+          "auprc_deteccion": 0.4563523236300402,
           "cobertura": 0.7985347985347986,
           "riesgo_selectivo": 0.11467889908256881,
           "errores": 51,

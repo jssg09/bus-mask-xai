@@ -55,6 +55,8 @@ def signal_table(res: dict) -> pd.DataFrame:
         rows.append({
             "Señales": name, "AURC (media)": fmt(np.mean(aurcs)),
             "AURC (rango semillas)": f"{fmt(min(aurcs))}–{fmt(max(aurcs))}",
+            "AUROC detección": fmt(np.mean([c["auroc_deteccion"] for c in sets])),
+            "AUPRC detección": fmt(np.mean([c["auprc_deteccion"] for c in sets])),
             "Cobertura": fmt(np.mean([c["cobertura"] for c in sets]), 2),
             "Riesgo selectivo": fmt(np.mean([c["riesgo_selectivo"] for c in sets])),
             "Errores rechazados": f"{fmt(np.mean([c['errores_rechazados'] for c in sets]), 1)} de "

@@ -18,6 +18,7 @@ import json
 import numpy as np
 import pandas as pd
 from scipy.special import logit
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 from src.data import busbra_io
 
@@ -70,6 +71,14 @@ def risks(dev: pd.DataFrame, ev: pd.DataFrame | None, cols: list[str]) -> tuple[
         return r, r
     model = fit_combiner(dev[cols].to_numpy(), dev.error.to_numpy())
     return model.predict_proba(dev[cols].to_numpy())[:, 1], model.predict_proba(ev[cols].to_numpy())[:, 1]
+
+
+def detection(error: np.ndarray, risk: np.ndarray) -> dict:
+    """Discriminación del error por el riesgo: AUROC y AUPRC (precisión media) de detección."""
+    if error.min() == error.max():
+        return {"auroc_deteccion": None, "auprc_deteccion": None}
+    return {"auroc_deteccion": float(roc_auc_score(error, risk)),
+            "auprc_deteccion": float(average_precision_score(error, risk))}
 
 
 def abstention(ev: pd.DataFrame, risk: np.ndarray, cutoff: float) -> dict:
@@ -144,6 +153,7 @@ def main() -> None:
                 r_ev[k] = r_dev
             r_seed[name] = r_ev
             rows[name] = {"aurc": aurc(target.error.to_numpy()[k], r_ev[k]),
+                          **detection(target.error.to_numpy()[k], r_ev[k]),
                           **abstention(target[k], r_ev[k], float(np.quantile(r_dev, TARGET_COVERAGE)))}
         per_seed[seed] = {"n": int(k.sum()), "errores": int(target.error.to_numpy()[k].sum()), "conjuntos": rows}
         error.append(target.error.to_numpy())
