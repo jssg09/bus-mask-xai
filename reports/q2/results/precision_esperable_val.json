@@ -1,0 +1,23 @@
+{
+  "fuente": "riesgos de val (b0_sens90_x_corr; validación fuera de pliegue (cross-fitting))",
+  "contraste": "U+PΔ+X − U+PΔ",
+  "n_sim": 2000,
+  "aurc_referencia": 0.059440401969636424,
+  "diferencia_observada": -0.002241658524637452,
+  "escenarios": {
+    "breast": {
+      "pacientes": 252,
+      "una_imagen_por_paciente": true,
+      "de": 0.0027798070616431784,
+      "semianchura_ic95": 0.005448321767766411,
+      "efecto_minimo_detectable_80": 0.007787865766793605
+    },
+    "prueba_interna": {
+      "pacientes": 159,
+      "una_imagen_por_paciente": false,
+      "de": 0.002374206094366805,
+      "semianchura_ic95": 0.004653358473539541,
+      "efecto_minimo_detectable_80": 0.006651540180886626
+    }
+  }
+}

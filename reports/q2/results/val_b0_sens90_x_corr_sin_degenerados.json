@@ -4,6 +4,8 @@
   "regla_umbral": "sens90",
   "x": "x_corr",
   "sin_degenerados": true,
+  "entre_semillas": false,
+  "biopsia": false,
   "cobertura_objetivo": 0.8,
   "n_boot": 2000,
   "riesgo": "validación fuera de pliegue (cross-fitting)",

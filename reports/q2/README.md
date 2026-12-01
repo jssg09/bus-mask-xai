@@ -57,6 +57,8 @@ negativos son un resultado secundario, con denominadores explícitos.
 | `src/q2/analyze.py` | U, combinaciones, AURC por semilla y media, contrastes con bootstrap de pacientes y semillas, abstención |
 | `src/q2/seed_instability.py` | Inestabilidad de los mapas entre las cinco semillas (X_semillas) y σp, por imagen |
 | `src/q2/breast_signals.py` | Pasada única sobre BrEaST (hashes, cohorte de 252 lesiones, señales y semillas); probado solo con datos sintéticos |
+| `src/q2/report.py` | Tablas (CSV y Markdown con coma decimal) y curvas riesgo–cobertura por partición y variante → `tables/`, `figures/` |
+| `src/q2/precision.py` | Precisión esperable del contraste principal en BrEaST y en la prueba interna, por simulación |
 | `reports/q2/perturbation_magnitudes.csv` | Percentiles 10, 50 y 90 de PSNR y SSIM por perturbación |
 | `reports/q2/dev/` | Señales de validación con el modelo de desarrollo y su procedencia |
 | `reports/q2/signals/{sens90,youden}/` | Señales por imagen de la serie principal (0 % y 100 %, 5 semillas) y su procedencia |

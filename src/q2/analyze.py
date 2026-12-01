@@ -40,6 +40,10 @@ def signals_root(split: str):
     return BREAST_ROOT if split == "breast" else SIGNALS_ROOT
 
 
+def risks_csv(split: str, variant: str):
+    return RESULTS_DIR / f"{split}_{variant}_riesgos.csv"
+
+
 def load_signals(rule: str, level: int, seed: int, split: str, x_col: str, threshold: float,
                  between_seeds: bool = False) -> pd.DataFrame:
     df = pd.read_csv(output_csv(rule, level, seed, split, signals_root(split)), dtype={"Case": str})
@@ -120,7 +124,7 @@ def main() -> None:
         cohort = pd.read_csv(BREAST_ROOT / "cohorte.csv")
         biopsy = dict(zip(cohort.ID, cohort.biopsia.astype(bool)))
 
-    per_seed, error, risk, keep = {}, [], [], []
+    per_seed, error, risk, keep, per_image = {}, [], [], [], []
     for seed in SEEDS:
         threshold = model_threshold(args.rule, args.level, seed)
         dev = load_signals(args.rule, args.level, seed, "val", args.x_col, threshold, args.entre_semillas)
@@ -146,6 +150,8 @@ def main() -> None:
         risk.append(r_seed)
         keep.append(k)
         groups = target.Case.to_numpy()
+        per_image.append(pd.DataFrame({"semilla": seed, "ID": target.ID, "Case": target.Case, "y": target.y,
+                                       "pred": target.pred, "error": target.error, "incluida": k, **r_seed}))
 
     mean_aurc = {name: float(np.mean([per_seed[s]["conjuntos"][name]["aurc"] for s in SEEDS])) for name in signal_sets}
     contrasts = {}
@@ -168,6 +174,7 @@ def main() -> None:
         "fuente_senales": str(signals_root(args.split).relative_to(busbra_io.REPO_ROOT)),
         "aurc_media": mean_aurc, "contrastes": contrasts, "por_semilla": per_seed,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
+    pd.concat(per_image, ignore_index=True).to_csv(risks_csv(args.split, variant), index=False)
     print(f"-> {out}")
 
 

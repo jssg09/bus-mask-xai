@@ -145,6 +145,21 @@ def test_abstention_counts_and_seed_bootstrap():
         assert lo <= hi < 0
 
 
+def test_precision_simulation_shrinks_with_cohort_size():
+    import pandas as pd
+
+    from src.q2.precision import simulate
+
+    rng = np.random.default_rng(1)
+    n = 200
+    error = (rng.random(n) < 0.2).astype(int)
+    per_image = pd.concat([pd.DataFrame({"semilla": s, "ID": np.arange(n), "Case": np.arange(n) // 2, "error": error,
+                                         "a": error + rng.normal(0, 1, n), "b": rng.normal(0, 1, n)}) for s in (1, 2)])
+    small = simulate(per_image, "a", "b", 50, True, n_sim=200)
+    large = simulate(per_image, "a", "b", 400, True, n_sim=200)
+    assert small.mean() < 0 and large.std() < small.std()
+
+
 def test_image_signals_returns_bounded_signals():
     from src.q2.extract import image_signals
 
