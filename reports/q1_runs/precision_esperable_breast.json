@@ -1,0 +1,10 @@
+{
+  "fuente": "prueba interna, serie principal, p calibrada",
+  "contraste": "Brier 100 % - 0 %",
+  "pacientes": 252,
+  "n_sim": 4000,
+  "diferencia_observada": -0.008162726204709904,
+  "de": 0.005372774438163378,
+  "semianchura_ic95": 0.010530444478920448,
+  "efecto_minimo_detectable_80": 0.01505228427434195
+}
