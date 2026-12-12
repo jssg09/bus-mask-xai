@@ -36,6 +36,40 @@ import cv2
 KEYS = ("dice", "iou", "energy_in_mask")
 
 
+def summarize_localization(df: pd.DataFrame, n_boot: int) -> dict:
+    """Media de semillas por nivel y diferencias entre niveles, con IC por paciente y por paciente y semilla."""
+    by_case = {c: g for c, g in df.groupby("Case")}
+    cases = np.array(list(by_case))
+    rng = np.random.default_rng(BOOT_SEED)
+    # tabla (imagen, nivel, semilla) -> metricas; remuestreo de pacientes y de semillas
+    piv = {k: df.pivot_table(index=["Case", "ID"], columns=["nivel", "semilla"], values=k) for k in KEYS}
+    case_rows = {c: np.where(piv[KEYS[0]].index.get_level_values(0) == c)[0] for c in cases}
+    arrays = {k: piv[k].reindex(columns=pd.MultiIndex.from_product([BUDGETS, SEEDS])).to_numpy() for k in KEYS}
+    n_col = {(b, s): j for j, (b, s) in enumerate((b, s) for b in BUDGETS for s in SEEDS)}
+    reps = {k: {b: [] for b in BUDGETS} for k in KEYS}
+    reps_seed = {k: {b: [] for b in BUDGETS} for k in KEYS}
+    for _ in range(n_boot):
+        idx = np.concatenate([case_rows[c] for c in cases[rng.integers(0, len(cases), len(cases))]])
+        for k in KEYS:
+            per_seed = {b: np.array([arrays[k][idx, n_col[(b, s)]].mean() for s in SEEDS]) for b in BUDGETS}
+            for b in BUDGETS:
+                reps[k][b].append(per_seed[b].mean())
+                reps_seed[k][b].append(per_seed[b][rng.integers(0, len(SEEDS), len(SEEDS))].mean())
+    out = {"degenerate_maps": {str(b): int(df[df.nivel == b].degenerado.sum()) for b in BUDGETS},
+           "levels": {}, "comparisons": {}}
+    for b in BUDGETS:
+        out["levels"][str(b)] = {k: {"mean": float(df[df.nivel == b].groupby("semilla")[k].mean().mean()),
+                                     "ci95_patients": ci(reps[k][b]), "ci95_patients_seeds": ci(reps_seed[k][b]),
+                                     "per_seed": {str(s): float(df[(df.nivel == b) & (df.semilla == s)][k].mean()) for s in SEEDS}}
+                                 for k in KEYS}
+    for a, c in ((100, 0), (25, 0), (10, 0), (100, 10), (100, 25)):
+        out["comparisons"][f"{a}_vs_{c}"] = {k: {
+            "diff": out["levels"][str(a)][k]["mean"] - out["levels"][str(c)][k]["mean"],
+            "ci95_patients": ci(np.array(reps[k][a]) - np.array(reps[k][c])),
+            "ci95_patients_seeds": ci(np.array(reps_seed[k][a]) - np.array(reps_seed[k][c]))} for k in KEYS}
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--series", choices=list(SERIES), required=True)
@@ -87,37 +121,9 @@ def main() -> None:
     df = pd.DataFrame(rows)
     df.to_csv(OUT_DIR / f"gradcam_{args.series}_{args.split}_per_image.csv", index=False)
 
-    by_case = {c: g for c, g in df.groupby("Case")}
-    cases = np.array(list(by_case))
-    rng = np.random.default_rng(BOOT_SEED)
-    # tabla (imagen, nivel, semilla) -> metricas; remuestreo de pacientes y de semillas
-    piv = {k: df.pivot_table(index=["Case", "ID"], columns=["nivel", "semilla"], values=k) for k in KEYS}
-    case_rows = {c: np.where(piv[KEYS[0]].index.get_level_values(0) == c)[0] for c in cases}
-    arrays = {k: piv[k].reindex(columns=pd.MultiIndex.from_product([BUDGETS, SEEDS])).to_numpy() for k in KEYS}
-    n_col = {(b, s): j for j, (b, s) in enumerate((b, s) for b in BUDGETS for s in SEEDS)}
-    reps = {k: {b: [] for b in BUDGETS} for k in KEYS}
-    reps_seed = {k: {b: [] for b in BUDGETS} for k in KEYS}
-    for _ in range(args.n_boot):
-        idx = np.concatenate([case_rows[c] for c in cases[rng.integers(0, len(cases), len(cases))]])
-        for k in KEYS:
-            per_seed = {b: np.array([arrays[k][idx, n_col[(b, s)]].mean() for s in SEEDS]) for b in BUDGETS}
-            for b in BUDGETS:
-                reps[k][b].append(per_seed[b].mean())
-                reps_seed[k][b].append(per_seed[b][rng.integers(0, len(SEEDS), len(SEEDS))].mean())
     out = {"series": args.series, "split": args.split, "n_images": len(data), "n_patients": int(data.Case.nunique()),
            "binarization": "50 % del maximo", "layer": "layer4", "target": "clase predicha (sens 90 %)",
-           "degenerate_maps": {str(b): int(df[df.nivel == b].degenerado.sum()) for b in BUDGETS},
-           "levels": {}, "comparisons": {}}
-    for b in BUDGETS:
-        out["levels"][str(b)] = {k: {"mean": float(df[df.nivel == b].groupby("semilla")[k].mean().mean()),
-                                     "ci95_patients": ci(reps[k][b]), "ci95_patients_seeds": ci(reps_seed[k][b]),
-                                     "per_seed": {str(s): float(df[(df.nivel == b) & (df.semilla == s)][k].mean()) for s in SEEDS}}
-                                 for k in KEYS}
-    for a, c in ((100, 0), (25, 0), (10, 0), (100, 10), (100, 25)):
-        out["comparisons"][f"{a}_vs_{c}"] = {k: {
-            "diff": out["levels"][str(a)][k]["mean"] - out["levels"][str(c)][k]["mean"],
-            "ci95_patients": ci(np.array(reps[k][a]) - np.array(reps[k][c])),
-            "ci95_patients_seeds": ci(np.array(reps_seed[k][a]) - np.array(reps_seed[k][c]))} for k in KEYS}
+           **summarize_localization(df, args.n_boot)}
     out_json.write_text(json.dumps(out, indent=2), encoding="utf-8")
     for b in BUDGETS:
         print(b, {k: round(out["levels"][str(b)][k]["mean"], 3) for k in KEYS}, "degenerados", out["degenerate_maps"][str(b)])
