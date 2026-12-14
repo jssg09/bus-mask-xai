@@ -2,7 +2,8 @@
 
     python -m src.q2.breast_signals --confirm-breast
 
-Antes de nada comprueba los SHA-256 de BrEaST registrados en reports/data_audit/provenance.json. Excluye
+Antes de nada comprueba los SHA-256 de BrEaST registrados en reports/data_audit/provenance.json y escribe
+registro.json con los hashes de los 10 modelos, sus temperaturas y sus umbrales. Excluye
 los casos normales (sin lesión ni máscara) y aplica a las 252 lesiones, sin reajustar nada, los 10
 modelos de la serie principal con sus T y sus umbrales de validación de BUS-BRA: señales con el umbral
 de sensibilidad del 90 % y con Youden, e inestabilidad entre semillas. Se niega a ejecutarse si ya
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -71,6 +73,14 @@ def run(out_root: Path, cohort: pd.DataFrame, images_dir: Path, ckpt_dir: Path, 
                          "registrar el fallo en el protocolo antes de borrar la carpeta.")
     out_root.mkdir(parents=True, exist_ok=True)
     started = datetime.now(timezone.utc).isoformat()
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=busbra_io.REPO_ROOT, capture_output=True,
+                            text=True).stdout.strip()
+    (out_root / "registro.json").write_text(json.dumps({
+        "fecha_utc": started, "commit": commit, "archivos_verificados_sha256": checked_files,
+        "modelos": [{"checkpoint": (ck := ckpt_dir / f"{PREFIX}_budget{b}_seed{s}.pt").name,
+                     "sha256": sha256_of_file(ck), "nivel": b, "semilla": s, "temperatura": temperatures[(b, s)],
+                     **{f"umbral_{r}": thresholds[(r, b, s)] for r in RULES}} for b in levels for s in seeds],
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
     cohort[["ID", "Case", "y", "biopsia"]].to_csv(out_root / "cohorte.csv", index=False)
     images = [load_image(images_dir, r.image_rel, r.mask_rel) for r in cohort.itertuples()]
     y = cohort.y.to_numpy()

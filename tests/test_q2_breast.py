@@ -65,6 +65,8 @@ def test_single_pass_on_synthetic_breast(tmp_path):
     run(out, load_cohort(clinical, images_dir), images_dir, ckpt_dir, (0,), seeds, temps, thresholds, [])
 
     assert len(pd.read_csv(out / "cohorte.csv")) == 3
+    reg = json.loads((out / "registro.json").read_text(encoding="utf-8"))
+    assert len(reg["modelos"]) == 2 and all(len(m["sha256"]) == 64 and "umbral_youden" in m for m in reg["modelos"])
     for rule in ("sens90", "youden"):
         df = pd.read_csv(out / rule / "q1aug_budget0_seed1_breast.csv")
         assert len(df) == 3 and df.split.eq("breast").all() and df.x_corr.between(0, 2).all()

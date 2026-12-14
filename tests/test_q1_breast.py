@@ -1,4 +1,5 @@
 import json
+import os
 
 import pandas as pd
 import pytest
@@ -21,7 +22,11 @@ def _fake_models(tmp_path):
     for series in SERIES:
         for b in BUDGETS:
             for s in SEEDS:
-                checkpoint_path(ckpt_dir, series, b, s).symlink_to(base)
+                link = checkpoint_path(ckpt_dir, series, b, s)
+                try:
+                    link.symlink_to(base)
+                except OSError:  # Windows sin permisos de enlace simbólico
+                    os.link(base, link)
     return ckpt_dir
 
 
