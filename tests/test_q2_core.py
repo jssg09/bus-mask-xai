@@ -160,6 +160,17 @@ def test_precision_simulation_shrinks_with_cohort_size():
     assert small.mean() < 0 and large.std() < small.std()
 
 
+def test_compare_q1_counts_class_differences():
+    import pandas as pd
+
+    from src.q2.compare_q1 import compare
+
+    q1 = pd.DataFrame({"ID": ["a", "b", "c"], "p_cal": [0.30, 0.2000001, 0.10]})
+    q2 = pd.DataFrame({"ID": ["a", "b", "c"], "p_cal": [0.30, 0.2000001, 0.10], "pred": [1, 0, 0]})
+    res = compare(q1, q2, threshold_q1=0.2)
+    assert res["clases_distintas"] == 1 and res["ids_distintos"] == ["b"] and res["max_diff_p_cal"] == 0
+
+
 def test_image_signals_returns_bounded_signals():
     from src.q2.extract import image_signals
 

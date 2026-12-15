@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import torch
 
 from src.data import busbra_io
 from src.data.hashing import sha256_of_file
@@ -76,7 +77,8 @@ def run(out_root: Path, cohort: pd.DataFrame, images_dir: Path, ckpt_dir: Path, 
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=busbra_io.REPO_ROOT, capture_output=True,
                             text=True).stdout.strip()
     (out_root / "registro.json").write_text(json.dumps({
-        "fecha_utc": started, "commit": commit, "archivos_verificados_sha256": checked_files,
+        "fecha_utc": started, "commit": commit, "dispositivo": "cpu", "torch": torch.__version__,
+        "archivos_verificados_sha256": checked_files,
         "modelos": [{"checkpoint": (ck := ckpt_dir / f"{PREFIX}_budget{b}_seed{s}.pt").name,
                      "sha256": sha256_of_file(ck), "nivel": b, "semilla": s, "temperatura": temperatures[(b, s)],
                      **{f"umbral_{r}": thresholds[(r, b, s)] for r in RULES}} for b in levels for s in seeds],

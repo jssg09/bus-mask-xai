@@ -19,6 +19,7 @@ import json
 
 import numpy as np
 import pandas as pd
+import torch
 
 from src.data import busbra_io
 from src.q1.train import CKPT_DIR
@@ -106,7 +107,8 @@ def provenance(ckpt, budget: int, seed: int, split: str, n: int, temperature: fl
         "temperature": temperature, "threshold": threshold, "threshold_rule": f"{rule}, recalculado en validación",
         "fuente_T": "reports/q1_runs/final_main_temperatures.json", "imagenes_recalculadas": recomputed,
         "layer": LAYER, "gradcam_target": "clase predicha en la imagen original (+logit maligna, -logit benigna)",
-        "threshold_frac": THRESHOLD_FRAC, "perturbations": PERTURBATIONS,
+        "threshold_frac": THRESHOLD_FRAC, "perturbations": PERTURBATIONS, "dispositivo": "cpu",
+        "torch": torch.__version__,
     }
 
 

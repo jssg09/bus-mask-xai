@@ -42,7 +42,6 @@ from src.q2.breast_signals import IMAGES_DIR, load_cohort, verify_hashes
 from src.q2.extract import load_image
 from src.q2.gradcam import ClassGradCAM
 from src.q2.maps import localization
-from src.train import pick_device
 
 BATCH = 32
 DONE = "breast_ejecucion.json"
@@ -78,6 +77,7 @@ def build_register(ckpt_dir: Path, calibration: dict, checked_files: list[str], 
             models.append({"serie": series, "nivel": b, "semilla": s, "checkpoint": ckpt.name,
                            "sha256": sha256_of_file(ckpt), "temperatura": t, "umbral_sens90": thr})
     return {"fecha_utc": datetime.now(timezone.utc).isoformat(), "git": git_state(),
+            "dispositivo": "cpu", "torch": torch.__version__,
             "archivos_verificados_sha256": checked_files, "n_lesiones": len(cohort),
             "n_biopsia": int(cohort.biopsia.sum()), "n_malignas": int(cohort.y.sum()), "modelos": models}
 
@@ -88,7 +88,7 @@ def infer(out_dir: Path, cohort: pd.DataFrame, images_dir: Path, ckpt_dir: Path,
     items = [{"id": i, "image": x[k], "mask": torch.from_numpy(loaded[k][1]).float().unsqueeze(0)}
              for k, i in enumerate(cohort.ID)]
     loader = DataLoader(items, batch_size=BATCH, num_workers=0)
-    device = pick_device()
+    device = torch.device("cpu")  # condición de la directora (15/12): Q1 y Q2 en el mismo dispositivo, CPU
     info = cohort[["ID", "Case", "y", "biopsia"]]
 
     for series, values in calibration.items():
