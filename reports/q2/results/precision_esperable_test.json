@@ -1,0 +1,23 @@
+{
+  "fuente": "riesgos de test (b0_sens90_x_corr; combinador ajustado en toda la validación)",
+  "contraste": "U+PΔ+X − U+PΔ",
+  "n_sim": 2000,
+  "aurc_referencia": 0.09373713114967858,
+  "diferencia_observada": -0.0027415631237759585,
+  "escenarios": {
+    "breast": {
+      "pacientes": 252,
+      "una_imagen_por_paciente": true,
+      "de": 0.0032439335857559533,
+      "semianchura_ic95": 0.006357993046472581,
+      "efecto_minimo_detectable_80": 0.009088155674850093
+    },
+    "prueba_interna": {
+      "pacientes": 159,
+      "una_imagen_por_paciente": false,
+      "de": 0.0029106225384572873,
+      "semianchura_ic95": 0.005704715392964898,
+      "efecto_minimo_detectable_80": 0.00815435644440386
+    }
+  }
+}

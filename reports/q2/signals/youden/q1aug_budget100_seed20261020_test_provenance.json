@@ -1,0 +1,64 @@
+{
+  "ckpt": "q1aug_budget100_seed20261020.pt",
+  "ckpt_sha256": "99c3323ce2f537f93deb308b4b6a3187dd8c0abdb344814ef82833a7fc57bab3",
+  "serie": "main (aug_cruces)",
+  "nivel": 100,
+  "semilla": 20261020,
+  "split": "test",
+  "n_images": 280,
+  "temperature": 1.065139032244482,
+  "threshold": 0.30097884639896505,
+  "threshold_rule": "youden, recalculado en validación",
+  "fuente_T": "reports/q1_runs/final_main_temperatures.json",
+  "imagenes_recalculadas": 23,
+  "layer": "layer4",
+  "gradcam_target": "clase predicha en la imagen original (+logit maligna, -logit benigna)",
+  "threshold_frac": 0.5,
+  "perturbations": {
+    "brillo_+10": [
+      "brightness",
+      0.1
+    ],
+    "brillo_-10": [
+      "brightness",
+      -0.1
+    ],
+    "contraste_+10": [
+      "contrast",
+      0.1
+    ],
+    "contraste_-10": [
+      "contrast",
+      -0.1
+    ],
+    "speckle_0.05": [
+      "speckle",
+      0.05
+    ],
+    "resolucion_x0.75": [
+      "resolution",
+      0.75
+    ],
+    "tgc_+10": [
+      "tgc",
+      0.1
+    ],
+    "tgc_-10": [
+      "tgc",
+      -0.1
+    ],
+    "gamma_0.9": [
+      "gamma",
+      0.9
+    ],
+    "gamma_1.1": [
+      "gamma",
+      1.1
+    ]
+  },
+  "dispositivo": "cpu",
+  "torch": "2.14.1+cpu",
+  "threshold_q1": 0.30097892881242927,
+  "clases_distintas_vs_q1": 0,
+  "max_diff_p_cal_vs_q1": 0.002176674578177995
+}
