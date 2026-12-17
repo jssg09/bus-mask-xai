@@ -1,0 +1,66 @@
+{
+  "split": "breast",
+  "total_clases_distintas": 0,
+  "por_modelo": {
+    "0_20261018": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 8.369765724935974e-08
+    },
+    "0_20261019": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 7.16032175773762e-08
+    },
+    "0_20261020": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 7.483823916132337e-08
+    },
+    "0_20261023": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 7.387458600405239e-08
+    },
+    "0_20261024": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 8.169802023783035e-08
+    },
+    "100_20261018": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 7.648733058029933e-08
+    },
+    "100_20261019": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 7.620170039412955e-08
+    },
+    "100_20261020": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 7.712837757356539e-08
+    },
+    "100_20261023": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 7.04494450554094e-08
+    },
+    "100_20261024": {
+      "n": 252,
+      "clases_distintas": 0,
+      "ids_distintos": [],
+      "max_diff_p_cal": 8.737789825019604e-08
+    }
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "split": "breast",
+  "nivel": 0,
+  "regla_umbral": "sens90",
+  "x": "x_iou",
+  "sin_degenerados": false,
+  "entre_semillas": false,
+  "biopsia": false,
+  "cobertura_objetivo": 0.8,
+  "n_boot": 2000,
+  "riesgo": "combinador ajustado en toda la validación",
+  "fuente_senales": "reports\\q2\\breast",
+  "aurc_media": {
+    "U": 0.22578537630533607,
+    "X": 0.21755279960444923,
+    "U+X": 0.21481900643687957,
+    "U+PΔ": 0.19738628671534536,
+    "U+PΔ+X": 0.19645248899166662
+  },
+  "contrastes": {
+    "principal: U+PΔ+X − U+PΔ": {
+      "diferencia_media": -0.0009337977236787476,
+      "por_semilla": {
+        "20261018": -0.006298295889093863,
+        "20261019": -0.0057934569360804655,
+        "20261020": 0.0006024972450961452,
+        "20261023": -0.005208719067047091,
+        "20261024": 0.012028986028731536
+      },
+      "ic95_pacientes_y_semillas": [
+        -0.010021073993937606,
+        0.008155929420688294
+      ],
+      "ic95_pacientes": [
+        -0.006083021158378873,
+        0.004219237422345121
+      ]
+    },
+    "U+X − U": {
+      "diferencia_media": -0.010966369868456532,
+      "por_semilla": {
+        "20261018": -0.006363423207565361,
+        "20261019": -0.019756384557577666,
+        "20261020": -0.019324757339923282,
+        "20261023": -0.014633858586484139,
+        "20261024": 0.005246574349267785
+      },
+      "ic95_pacientes_y_semillas": [
+        -0.027476945707558823,
+        0.0014826893361434962
+      ],
+      "ic95_pacientes": [
+        -0.022708415227169428,
+        -0.0005121054692079948
+      ]
+    }
+  },
+  "por_semilla": {
+    "20261018": {
+      "n": 252,
+      "errores": 76,
+      "conjuntos": {
+        "U": {
+          "aurc": 0.2178618949360641,
+          "auroc_deteccion": 0.6150568181818182,
+          "auprc_deteccion": 0.4537539299462199,
+          "cobertura": 0.7261904761904762,
+          "riesgo_selectivo": 0.2677595628415301,
+          "errores": 76,
+          "errores_rechazados": 27,
+          "falsos_negativos": 18,
+          "fn_rechazados": 3,
+          "aciertos_rechazados": 42
+        },
+        "X": {
+          "aurc": 0.20597758526557572,
+          "auroc_deteccion": 0.6644736842105263,
+          "auprc_deteccion": 0.42953656570111154,
+          "cobertura": 0.7698412698412699,
+          "riesgo_selectivo": 0.25773195876288657,
+          "errores": 76,
+          "errores_rechazados": 26,
+          "falsos_negativos": 18,
+          "fn_rechazados": 3,
+          "aciertos_rechazados": 32
+        },
+        "U+X": {
+          "aurc": 0.21149847172849873,
+          "auroc_deteccion": 0.6270933014354066,
+          "auprc_deteccion": 0.4412527212200613,
+          "cobertura": 0.753968253968254,
+          "riesgo_selectivo": 0.2631578947368421,
+          "errores": 76,
+          "errores_rechazados": 26,
+          "falsos_negativos": 18,
+          "fn_rechazados": 2,
+          "aciertos_rechazados": 36
+        },
+        "U+PΔ": {
+          "aurc": 0.20418640148703876,
+          "auroc_deteccion": 0.6366626794258373,
+          "auprc_deteccion": 0.41403448605631643,
+          "cobertura": 0.8174603174603174,
+          "riesgo_selectivo": 0.25728155339805825,
+          "errores": 76,
+          "errores_rechazados": 23,
+          "falsos_negativos": 18,
+          "fn_rechazados": 2,
+          "aciertos_rechazados": 23
+        },
+        "U+PΔ+X": {
+          "aurc": 0.1978881055979449,
+          "auroc_deteccion": 0.6491477272727273,
+          "auprc_deteccion": 0.4144182964434745,
+          "cobertura": 0.8293650793650794,
+          "riesgo_selectivo": 0.2727272727272727,
+          "errores": 76,
+          "errores_rechazados": 19,
+          "falsos_negativos": 18,
+          "fn_rechazados": 0,
+          "aciertos_rechazados": 24
+        }
+      }
+    },
+    "20261019": {
+      "n": 252,
+      "errores": 82,
+      "conjuntos": {
+        "U": {
+          "aurc": 0.22525683905474855,
+          "auroc_deteccion": 0.63012912482066,
+          "auprc_deteccion": 0.4382620663538548,
+          "cobertura": 0.7420634920634921,
+          "riesgo_selectivo": 0.2887700534759358,
+          "errores": 82,
+          "errores_rechazados": 28,
+          "falsos_negativos": 15,
+          "fn_rechazados": 7,
+          "aciertos_rechazados": 37
+        },
+        "X": {
+          "aurc": 0.20814794015408314,
+          "auroc_deteccion": 0.6834289813486369,
+          "auprc_deteccion": 0.48507607966581,
+          "cobertura": 0.7896825396825397,
+          "riesgo_selectivo": 0.271356783919598,
+          "errores": 82,
+          "errores_rechazados": 28,
+          "falsos_negativos": 15,
+          "fn_rechazados": 3,
+          "aciertos_rechazados": 25
+        },
+        "U+X": {
+          "aurc": 0.2055004544971709,
+          "auroc_deteccion": 0.6842898134863702,
+          "auprc_deteccion": 0.4908052124851836,
+          "cobertura": 0.7301587301587301,
+          "riesgo_selectivo": 0.2608695652173913,
+          "errores": 82,
+          "errores_rechazados": 34,
+          "falsos_negativos": 15,
+          "fn_rechazados": 4,
+          "aciertos_rechazados": 34
+        },
+        "U+PΔ": {
+          "aurc": 0.18593084006137806,
+          "auroc_deteccion": 0.6976327116212337,
+          "auprc_deteccion": 0.46080510383682577,
+          "cobertura": 0.8611111111111112,
+          "riesgo_selectivo": 0.2857142857142857,
+          "errores": 82,
+          "errores_rechazados": 20,
+          "falsos_negativos": 15,
+          "fn_rechazados": 2,
+          "aciertos_rechazados": 15
+        },
+        "U+PΔ+X": {
+          "aurc": 0.1801373831252976,
+          "auroc_deteccion": 0.7121951219512196,
+          "auprc_deteccion": 0.489490860696148,
+          "cobertura": 0.8412698412698413,
+          "riesgo_selectivo": 0.3018867924528302,
+          "errores": 82,
+          "errores_rechazados": 18,
+          "falsos_negativos": 15,
+          "fn_rechazados": 1,
+          "aciertos_rechazados": 22
+        }
+      }
+    },
+    "20261020": {
+      "n": 252,
+      "errores": 66,
+      "conjuntos": {
+        "U": {
+          "aurc": 0.1925172715361197,
+          "auroc_deteccion": 0.625366568914956,
+          "auprc_deteccion": 0.3337958072091332,
+          "cobertura": 0.7261904761904762,
+          "riesgo_selectivo": 0.22404371584699453,
+          "errores": 66,
+          "errores_rechazados": 25,
+          "falsos_negativos": 19,
+          "fn_rechazados": 10,
+          "aciertos_rechazados": 44
+        },
+        "X": {
+          "aurc": 0.17727339670053807,
+          "auroc_deteccion": 0.6676441837732161,
+          "auprc_deteccion": 0.4488378931590669,
+          "cobertura": 0.7896825396825397,
+          "riesgo_selectivo": 0.21105527638190955,
+          "errores": 66,
+          "errores_rechazados": 24,
+          "falsos_negativos": 19,
+          "fn_rechazados": 0,
+          "aciertos_rechazados": 29
+        },
+        "U+X": {
+          "aurc": 0.1731925141961964,
+          "auroc_deteccion": 0.6832844574780058,
+          "auprc_deteccion": 0.4466986475119755,
+          "cobertura": 0.7698412698412699,
+          "riesgo_selectivo": 0.211340206185567,
+          "errores": 66,
+          "errores_rechazados": 25,
+          "falsos_negativos": 19,
+          "fn_rechazados": 1,
+          "aciertos_rechazados": 33
+        },
+        "U+PΔ": {
+          "aurc": 0.1578478136471259,
+          "auroc_deteccion": 0.6978657543173673,
+          "auprc_deteccion": 0.41052052359103397,
+          "cobertura": 0.8095238095238095,
+          "riesgo_selectivo": 0.23529411764705882,
+          "errores": 66,
+          "errores_rechazados": 18,
+          "falsos_negativos": 19,
+          "fn_rechazados": 1,
+          "aciertos_rechazados": 30
+        },
+        "U+PΔ+X": {
+          "aurc": 0.15845031089222206,
+          "auroc_deteccion": 0.7128543499511242,
+          "auprc_deteccion": 0.4486921546084602,
+          "cobertura": 0.7896825396825397,
+          "riesgo_selectivo": 0.21105527638190955,
+          "errores": 66,
+          "errores_rechazados": 24,
+          "falsos_negativos": 19,
+          "fn_rechazados": 0,
+          "aciertos_rechazados": 29
+        }
+      }
+    },
+    "20261023": {
+      "n": 252,
+      "errores": 87,
+      "conjuntos": {
+        "U": {
+          "aurc": 0.23734249001583707,
+          "auroc_deteccion": 0.6568443051201672,
+          "auprc_deteccion": 0.47025820870431084,
+          "cobertura": 0.8095238095238095,
+          "riesgo_selectivo": 0.30392156862745096,
+          "errores": 87,
+          "errores_rechazados": 25,
+          "falsos_negativos": 23,
+          "fn_rechazados": 6,
+          "aciertos_rechazados": 23
+        },
+        "X": {
+          "aurc": 0.24109291434934244,
+          "auroc_deteccion": 0.6505050505050505,
+          "auprc_deteccion": 0.5213983930603308,
+          "cobertura": 0.7301587301587301,
+          "riesgo_selectivo": 0.28804347826086957,
+          "errores": 87,
+          "errores_rechazados": 34,
+          "falsos_negativos": 23,
+          "fn_rechazados": 2,
+          "aciertos_rechazados": 34
+        },
+        "U+X": {
+          "aurc": 0.22270863142935293,
+          "auroc_deteccion": 0.6845698362939743,
+          "auprc_deteccion": 0.5475712140811108,
+          "cobertura": 0.7658730158730159,
+          "riesgo_selectivo": 0.27979274611398963,
+          "errores": 87,
+          "errores_rechazados": 33,
+          "falsos_negativos": 23,
+          "fn_rechazados": 4,
+          "aciertos_rechazados": 26
+        },
+        "U+PΔ": {
+          "aurc": 0.21919069660877294,
+          "auroc_deteccion": 0.6644374782305817,
+          "auprc_deteccion": 0.4457875509187307,
+          "cobertura": 0.8055555555555556,
+          "riesgo_selectivo": 0.31527093596059114,
+          "errores": 87,
+          "errores_rechazados": 23,
+          "falsos_negativos": 23,
+          "fn_rechazados": 5,
+          "aciertos_rechazados": 26
+        },
+        "U+PΔ+X": {
+          "aurc": 0.21398197754172585,
+          "auroc_deteccion": 0.6845698362939743,
+          "auprc_deteccion": 0.520819133813293,
+          "cobertura": 0.8214285714285714,
+          "riesgo_selectivo": 0.3140096618357488,
+          "errores": 87,
+          "errores_rechazados": 22,
+          "falsos_negativos": 23,
+          "fn_rechazados": 2,
+          "aciertos_rechazados": 23
+        }
+      }
+    },
+    "20261024": {
+      "n": 252,
+      "errores": 97,
+      "conjuntos": {
+        "U": {
+          "aurc": 0.2559483859839111,
+          "auroc_deteccion": 0.6803458596607915,
+          "auprc_deteccion": 0.5524594277522323,
+          "cobertura": 0.6706349206349206,
+          "riesgo_selectivo": 0.3076923076923077,
+          "errores": 97,
+          "errores_rechazados": 45,
+          "falsos_negativos": 9,
+          "fn_rechazados": 7,
+          "aciertos_rechazados": 38
+        },
+        "X": {
+          "aurc": 0.25527216155270677,
+          "auroc_deteccion": 0.6666444961755902,
+          "auprc_deteccion": 0.5703414042115151,
+          "cobertura": 0.7738095238095238,
+          "riesgo_selectivo": 0.3128205128205128,
+          "errores": 97,
+          "errores_rechazados": 36,
+          "falsos_negativos": 9,
+          "fn_rechazados": 0,
+          "aciertos_rechazados": 21
+        },
+        "U+X": {
+          "aurc": 0.2611949603331789,
+          "auroc_deteccion": 0.6637845028267376,
+          "auprc_deteccion": 0.5040790515541897,
+          "cobertura": 0.6785714285714286,
+          "riesgo_selectivo": 0.30994152046783624,
+          "errores": 97,
+          "errores_rechazados": 44,
+          "falsos_negativos": 9,
+          "fn_rechazados": 7,
+          "aciertos_rechazados": 37
+        },
+        "U+PΔ": {
+          "aurc": 0.21977568177241114,
+          "auroc_deteccion": 0.7569670768207516,
+          "auprc_deteccion": 0.659371634842447,
+          "cobertura": 0.8015873015873016,
+          "riesgo_selectivo": 0.30198019801980197,
+          "errores": 97,
+          "errores_rechazados": 36,
+          "falsos_negativos": 9,
+          "fn_rechazados": 2,
+          "aciertos_rechazados": 14
+        },
+        "U+PΔ+X": {
+          "aurc": 0.23180466780114267,
+          "auroc_deteccion": 0.7256401729298303,
+          "auprc_deteccion": 0.6291033713808782,
+          "cobertura": 0.8055555555555556,
+          "riesgo_selectivo": 0.30049261083743845,
+          "errores": 97,
+          "errores_rechazados": 36,
+          "falsos_negativos": 9,
+          "fn_rechazados": 5,
+          "aciertos_rechazados": 13
+        }
+      }
+    }
+  }
+}

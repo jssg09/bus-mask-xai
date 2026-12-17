@@ -1,0 +1,26 @@
+{
+  "inicio_utc": "2026-12-17T10:35:09.206086+00:00",
+  "fin_utc": "2026-12-17T11:55:09.026456+00:00",
+  "n_lesiones": 252,
+  "n_biopsia": 197,
+  "n_malignas": 98,
+  "niveles": [
+    0,
+    100
+  ],
+  "semillas": [
+    20261018,
+    20261019,
+    20261020,
+    20261023,
+    20261024
+  ],
+  "reglas_umbral": [
+    "sens90",
+    "youden"
+  ],
+  "archivos_verificados_sha256": [
+    "breast_external/BrEaST-Lesions-USG-clinical-data-Dec-15-2023.xlsx",
+    "breast_external/BrEaST-Lesions_USG-images_and_masks-Dec-15-2023.zip"
+  ]
+}
